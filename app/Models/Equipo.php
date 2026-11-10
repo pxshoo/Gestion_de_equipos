@@ -9,7 +9,27 @@ class Equipo extends Model
 {
     use HasFactory;
 
+    public function fotos()
+    {
+        return $this->hasMany(EquipoFoto::class)->orderBy('id');
+    }
+
+    public function ultimaReasignacion()
+    {
+        return $this->hasOne(Reasignacion::class)->ofMany([
+            'fecha_reasignacion' => 'max',
+            'id' => 'max',
+        ]);
+    }
+
+    public function getExEquipoDeAttribute($value): ?string
+    {
+        return $value ?? $this->ultimaReasignacion?->asignado_anterior;
+    }
+
     protected $fillable = [
+        'ex_equipo_de',
+        'departamento',
         'categoria',
         'codigo_inventario',
         'tipo',

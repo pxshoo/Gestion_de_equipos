@@ -7,7 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg?v=2') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     @php
-        $assetVersion = '10';
+        $assetVersion = '11';
     @endphp
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -1017,8 +1017,12 @@
             transform: rotate(0deg);
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/inventory.css?v=1') }}">
+    @include('layouts.theme-assets')
+    <link rel="stylesheet" href="{{ asset('css/dashboard-pro.css?v=3') }}">
+    <script src="{{ asset('js/equipo-photo-picker.js?v=1') }}"></script>
 </head>
-<body>
+<body class="app-page inventory-page pro-dashboard">
     <div id="pageLoader" aria-live="polite" aria-busy="true">
         <div class="loader-card">
             <div class="loader-orb" aria-hidden="true">
@@ -1050,6 +1054,9 @@
     <div class="container-fluid py-4 app-shell">
         @if (session('status'))
             <div class="alert alert-success border-0 shadow-sm rounded-4 mb-4">{{ session('status') }}</div>
+        @endif
+        @if ($errors->getBag('fotos')->any())
+            <div class="alert alert-danger rounded-4" role="alert"><strong>No pudimos guardar las fotos.</strong><ul class="mb-0">@foreach ($errors->getBag('fotos')->all() as $error)<li>{{ $error }}</li>@endforeach</ul><div class="small mt-2">Abre el detalle del equipo y vuelve a seleccionar las fotos.</div></div>
         @endif
 
         <div class="topbar rounded-4 p-3 mb-4">
@@ -1094,50 +1101,17 @@
             </div>
         </div>
 
-        <div class="card hero rounded-4 mb-4 position-relative">
-            <div class="card-body p-4 p-lg-5">
-                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-3">
-                    <div class="hero-note">
-                        <span class="badge rounded-pill mb-3">Inventario TI</span>
-                        <h1 class="display-6 fw-bold mb-2">Gestión profesional de activos</h1>
-                        <p class="mb-3 hero-text-soft">Una vista principal más ordenada, limpia y preparada para integrarse con la identidad visual de la empresa.</p>
-                        <div class="hero-kpis">
-                            <div class="hero-kpi">
-                                <div class="label">Total equipos</div>
-                                <div class="value">{{ $totalEquipos }}</div>
-                            </div>
-                            <div class="hero-kpi">
-                                <div class="label">Valor total</div>
-                                <div class="value">$ {{ number_format($valorTotal, 0, ',', '.') }}</div>
-                            </div>
-                            <div class="hero-kpi">
-                                <div class="label">Valor actual</div>
-                                <div class="value">$ {{ number_format($valorActual, 0, ',', '.') }}</div>
-                            </div>
-                            <div class="hero-kpi">
-                                <div class="label">Última carga</div>
-                                <div class="value">OK</div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="text-lg-end">
-                        <div class="subtle-label hero-text-soft">Última actualización</div>
-                        <div class="fs-5 fw-semibold">{{ now()->format('d/m/Y H:i') }}</div>
-                        <div class="brand-subtle mt-1">Plantilla lista para branding corporativo</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        @include('Equipos.partials.overview')
 
-        <div class="card soft-card rounded-4 mb-4">
+        <section class="card soft-card rounded-4 mb-4 metrics-panel" aria-labelledby="metricsTitle">
             <div class="card-body p-4">
                 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-3">
                     <div>
-                        <div class="section-chip mb-2"><i class="bi bi-grid-1x2"></i> Panel personalizable</div>
-                        <h5 class="fw-bold mb-1">Métricas del inventario</h5>
+
+                        <h2 class="fw-bold mb-1" id="metricsTitle">Métricas del inventario</h2>
                         <div class="subtle-label">
-                            Arrastra, redimensiona o quita paneles a tu gusto. Los ajustes se guardan en este navegador.
-                            <span id="metricsUpdatedAt" class="fw-semibold text-nowrap"></span>
+                            Resumen de los equipos de esta vista.
+                            <span id="metricsUpdatedAt" class="metrics-updated" role="status" aria-live="polite"></span>
                         </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2">
@@ -1149,47 +1123,63 @@
                         </button>
                     </div>
                 </div>
-                <div class="grid-stack" id="metricsGrid"></div>
+                <p class="visually-hidden" id="metricKeyboardHelp">Usa Control y las flechas para mover un panel. Usa Control, Mayús y las flechas para cambiar su tamaño.</p>
+                <div class="grid-stack" id="metricsGrid" aria-label="Panel de métricas personalizable"></div>
             </div>
-        </div>
+        </section>
+
+        @include('Equipos.partials.departments')
 
         <div class="card soft-card rounded-4 mb-4 filter-panel">
             <div class="card-body p-4">
                 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
                     <div>
-                        <h5 class="fw-bold mb-1">Filtros</h5>
-                        <div class="subtle-label">Busca por nombre asignado, marca, modelo o serie.</div>
+                        <h2 class="inventory-section-title"><i class="bi bi-search me-2" aria-hidden="true"></i>Encuentra tu equipo</h2>
+                        <div class="subtle-label">Escribe un nombre o código. También puedes buscar por marca, modelo o serie.</div>
                     </div>
-                    <a href="{{ url()->current() }}" class="btn btn-outline-secondary btn-sm">Limpiar filtros</a>
+                    @if ($search !== '' || $estadoSeleccionado !== '' || $tipoSeleccionado !== '' || $departamentoSeleccionado !== '')
+                        <a href="{{ url()->current() }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Ver todos los equipos</a>
+                    @endif
                 </div>
 
-                <form method="GET" action="{{ url()->current() }}" class="row g-3">
+                <form method="GET" action="{{ url()->current() }}" class="row g-3" role="search">
+                    <input type="hidden" name="departamento" value="{{ $departamentoSeleccionado }}">
                     <div class="col-lg-5">
-                        <label class="form-label">Buscar</label>
-                        <input type="text" name="search" class="form-control" value="{{ $search }}" placeholder="Nombre asignado, código, marca, modelo, serie...">
+                        <label class="form-label" for="inventorySearch">¿Qué equipo buscas?</label>
+                        <input type="search" id="inventorySearch" name="search" class="form-control" value="{{ $search }}" placeholder="Ej.: Javiera, EQ-0001 o Lenovo">
                     </div>
                     <div class="col-lg-3">
-                        <label class="form-label">Estado</label>
-                        <select name="estado" class="form-select">
-                            <option value="">Todos</option>
+                        <label class="form-label" for="inventoryEstado">Estado del equipo</label>
+                        <select name="estado" id="inventoryEstado" class="form-select">
+                            <option value="">Cualquier estado</option>
                             @foreach (['Excelente', 'Bueno', 'Regular', 'Malo', 'De Baja'] as $estado)
                                 <option value="{{ $estado }}" @selected($estadoSeleccionado === $estado)>{{ $estado }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-lg-2">
-                        <label class="form-label">Tipo</label>
-                        <select name="tipo" class="form-select">
-                            <option value="">Todos</option>
+                        <label class="form-label" for="inventoryTipo">Tipo de equipo</label>
+                        <select name="tipo" id="inventoryTipo" class="form-select">
+                            <option value="">Todos los tipos</option>
                             @foreach ($tiposDisponibles as $tipo)
                                 <option value="{{ $tipo }}" @selected($tipoSeleccionado === $tipo)>{{ $tipo }}</option>
                             @endforeach
                         </select>
                     </div>
                     <div class="col-lg-2 d-flex align-items-end">
-                        <button type="submit" class="btn btn-primary w-100">Aplicar</button>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-search me-2" aria-hidden="true"></i>Buscar equipos</button>
                     </div>
                 </form>
+                @if ($search !== '' || $estadoSeleccionado !== '' || $tipoSeleccionado !== '' || $departamentoSeleccionado !== '')
+                    <div class="inventory-active-filters" aria-label="Filtros aplicados">
+                        <span>Estás viendo:</span>
+                        @foreach (['search' => $search, 'estado' => $estadoSeleccionado, 'tipo' => $tipoSeleccionado, 'departamento' => $departamentoSeleccionado] as $filterKey => $filterValue)
+                            @if ($filterValue !== '')
+                                <a href="{{ request()->fullUrlWithQuery([$filterKey => '']) }}" class="inventory-filter-chip" aria-label="Quitar filtro: {{ $filterValue === '__sin_departamento__' ? 'Sin departamento' : $filterValue }}">{{ $filterValue === '__sin_departamento__' ? 'Sin departamento' : $filterValue }}<i class="bi bi-x-lg" aria-hidden="true"></i></a>
+                            @endif
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
 
@@ -1197,11 +1187,12 @@
             <div class="card-header bg-transparent border-0 pt-4 px-4 pb-0">
                 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
                     <div>
-                        <h5 class="fw-bold mb-1">Listado de equipos</h5>
-                        <div class="subtle-label">Ordenado por nombre asignado</div>
+                        <h2 class="inventory-section-title">Tus equipos <span class="inventory-result-count">{{ $equipos->count() }}</span></h2>
+                        <div class="subtle-label">Consulta sus detalles o cambia la persona responsable.</div>
                     </div>
                     <div class="d-flex flex-wrap align-items-center justify-content-end gap-2">
                         <form method="GET" action="{{ url()->current() }}" class="sort-toolbar">
+                            <input type="hidden" name="departamento" value="{{ $departamentoSeleccionado }}">
                             <input type="hidden" name="search" value="{{ $search }}">
                             <input type="hidden" name="estado" value="{{ $estadoSeleccionado }}">
                             <input type="hidden" name="tipo" value="{{ $tipoSeleccionado }}">
@@ -1218,7 +1209,11 @@
                             </select>
                             <button type="submit" class="sort-toolbar-submit" title="Aplicar ordenamiento" aria-label="Aplicar ordenamiento"><i class="bi bi-arrow-right"></i></button>
                         </form>
-                        <div class="subtle-label">{{ $equipos->count() }} registros visibles</div>
+                        @if (auth()->user()?->puedeEditar())
+                            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#reasignarEquipoModal">
+                                <i class="bi bi-person-up me-1" aria-hidden="true"></i> Reasignar equipo
+                            </button>
+                        @endif
                         <button type="button" class="btn btn-outline-secondary btn-sm" id="openExportModalButton" data-bs-toggle="modal" data-bs-target="#exportEquiposModal">
                             <i class="bi bi-file-earmark-spreadsheet"></i> Exportar a Excel
                         </button>
@@ -1230,7 +1225,7 @@
             </div>
             <div class="card-body px-0 pt-3">
                 <div class="table-responsive">
-                    <table class="table table-hover align-middle mb-0 table-borderless">
+                    <table class="table table-hover align-middle mb-0 table-borderless inventory-equipment-table" role="table">
                         <thead class="table-light">
                             <tr>
                                 <th>Código</th>
@@ -1245,13 +1240,28 @@
                             </tr>
                         </thead>
                         <tbody>
+                            @php
+                                $departamentoAnterior = null;
+                            @endphp
                             @forelse($equipos as $equipo)
+                                @if ($loop->first || $departamentoAnterior !== $equipo->departamento)
+                                    <tr class="table-light department-row">
+                                        <th colspan="9" scope="rowgroup" class="px-4 py-3">
+                                            <i class="bi bi-building me-2" aria-hidden="true"></i>{{ $equipo->departamento ?? 'Sin departamento' }}
+                                            <span class="badge text-bg-secondary ms-2">{{ $equipos->where('departamento', $equipo->departamento)->count() }}</span>
+                                        </th>
+                                    </tr>
+                                @endif
                                 @php
+                                    $departamentoAnterior = $equipo->departamento;
                                     $equipoDetail = [
                                         'id' => $equipo->id,
+                                        'fotos' => $equipo->fotos->map(fn ($foto) => ['id' => $foto->id, 'url' => route('equipos.fotos.show', [$equipo, $foto]), 'delete_url' => route('equipos.fotos.destroy', [$equipo, $foto])])->values()->all(),
+                                        'departamento' => $equipo->departamento,
                                         'codigo' => $equipo->codigo_inventario,
                                         'nombre' => $equipo->nombre,
                                         'asignado_a' => $equipo->asignado_a,
+                                        'ex_equipo_de' => $equipo->ex_equipo_de,
                                         'categoria' => $equipo->categoria,
                                         'tipo' => $equipo->tipo,
                                         'marca' => $equipo->marca,
@@ -1284,18 +1294,19 @@
                                         'observaciones' => $equipo->observaciones,
                                     ];
                                 @endphp
-                                <tr>
-                                    <td class="fw-semibold">{{ $equipo->codigo_inventario }}</td>
-                                    <td>
-                                        <div class="fw-semibold">{{ $equipo->nombre ?? $equipo->asignado_a ?? 'Sin nombre' }}</div>
+                                <tr class="equipment-row" role="row">
+                                    <td class="fw-semibold equipment-code" role="cell" data-label="Código">{{ $equipo->codigo_inventario }}@if ($equipo->fotos->isNotEmpty())<div class="small text-muted mt-1"><i class="bi bi-images me-1" aria-hidden="true"></i>{{ $equipo->fotos->count() }} {{ $equipo->fotos->count() === 1 ? 'foto' : 'fotos' }}</div>@endif</td>
+                                    <td class="inventory-person-cell" role="cell" data-label="Responsable">
+                                        <div class="inventory-person"><span class="inventory-avatar {{ blank($equipo->asignado_a) ? 'is-unassigned' : '' }}" aria-hidden="true">@if (filled($equipo->asignado_a)){{ mb_strtoupper(mb_substr(trim($equipo->asignado_a), 0, 1)) }}@else<i class="bi bi-person"></i>@endif</span><div class="fw-semibold">{{ $equipo->asignado_a ?: 'Sin asignar' }}</div></div>
+                                        <div class="small text-muted mt-1">Ex equipo de: {{ $equipo->ex_equipo_de ?: 'Sin registro anterior' }}</div>
                                         <div class="small text-muted">{{ $equipo->categoria }}</div>
                                     </td>
-                                    <td><span class="badge text-bg-secondary">{{ $equipo->tipo }}</span></td>
-                                    <td>{{ $equipo->marca }} {{ $equipo->modelo }}</td>
-                                    <td class="fw-semibold">$ {{ number_format((float) $equipo->valoracion_equipo_actual_numero, 0, ',', '.') }}</td>
-                                    <td><code>{{ $equipo->numero_serie }}</code></td>
-                                    <td>{{ $equipo->ubicacion ?? 'Sin ubicación' }}</td>
-                                    <td>
+                                    <td role="cell" data-label="Tipo"><span class="badge text-bg-secondary">{{ $equipo->tipo }}</span></td>
+                                    <td role="cell" data-label="Marca / Modelo">{{ $equipo->marca }} {{ $equipo->modelo }}</td>
+                                    <td class="fw-semibold" role="cell" data-label="Costo actual">$ {{ number_format((float) $equipo->valoracion_equipo_actual_numero, 0, ',', '.') }}</td>
+                                    <td role="cell" data-label="Nº Serie"><code>{{ $equipo->numero_serie ?: 'Sin registro' }}</code></td>
+                                    <td role="cell" data-label="Ubicación">{{ $equipo->ubicacion ?? 'Sin ubicación' }}</td>
+                                    <td role="cell" data-label="Estado">
                                         <span class="badge rounded-pill estado-badge
                                             @if($equipo->estado == 'Excelente') estado-excelente
                                             @elseif($equipo->estado == 'Bueno') estado-bueno
@@ -1304,7 +1315,7 @@
                                             {{ $equipo->estado }}
                                         </span>
                                     </td>
-                                    <td class="text-end table-actions">
+                                    <td class="text-end table-actions" role="cell" data-label="Acciones">
                                     <button
                                         type="button"
                                         class="btn btn-sm btn-outline-primary open-equipo-modal"
@@ -1314,6 +1325,9 @@
                                         Ver detalle
                                     </button>
                                     @if (auth()->user()?->puedeEditar())
+                                        <button type="button" class="btn btn-sm btn-primary ms-1" data-bs-toggle="modal" data-bs-target="#reasignarEquipoModal" data-equipo-id="{{ $equipo->id }}">
+                                            <i class="bi bi-person-up" aria-hidden="true"></i> Reasignar
+                                        </button>
                                         <button
                                             type="button"
                                             class="btn btn-sm btn-outline-secondary ms-1 open-equipo-form"
@@ -1334,7 +1348,7 @@
                                 </tr>
                             @empty
                                 <tr>
-                                <td colspan="9" class="text-center text-muted py-5">No hay resultados con los filtros seleccionados.</td>
+                                <td colspan="9" class="text-center text-muted py-5"><div class="inventory-empty-icon" aria-hidden="true"><i class="bi bi-search"></i></div><div class="fw-semibold mb-2">No encontramos equipos con estos filtros</div><p class="mb-3 small">Prueba con otro nombre, código o marca, o vuelve a ver el inventario completo.</p><a href="{{ url()->current() }}" class="btn btn-outline-secondary btn-sm">Ver todos los equipos</a></td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -1343,6 +1357,48 @@
             </div>
         </div>
     </div>
+
+    @if (auth()->user()?->puedeEditar())
+        <div class="modal fade" id="reasignarEquipoModal" tabindex="-1" aria-labelledby="reasignarEquipoTitle" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <form method="POST" id="reasignarEquipoForm" class="modal-content border-0 rounded-4">
+                    @csrf
+                    @method('PATCH')
+                    <div class="modal-header border-0 px-4 pt-4">
+                        <h5 class="modal-title fw-bold" id="reasignarEquipoTitle">Reasignar equipo</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body px-4">
+                        <p class="subtle-label">El nuevo responsable aparecerá en el listado. El cambio quedará guardado en el historial.</p>
+                        @if ($errors->getBag('reasignacion')->any())
+                            <div class="alert alert-danger" role="alert">
+                                @foreach ($errors->getBag('reasignacion')->all() as $error)
+                                    <div>{{ $error }}</div>
+                                @endforeach
+                            </div>
+                        @endif
+                        <label for="reasignarEquipoSelect" class="form-label">Equipo</label>
+                        <select id="reasignarEquipoSelect" name="equipo_id" class="form-select mb-3" required>
+                            <option value="">Selecciona un equipo del listado</option>
+                            @foreach ($equipos as $equipo)
+                                <option value="{{ $equipo->id }}" data-responsable="{{ $equipo->asignado_a }}" @selected((string) old('equipo_id') === (string) $equipo->id)>{{ $equipo->codigo_inventario }} — {{ $equipo->marca }} {{ $equipo->modelo }}</option>
+                            @endforeach
+                        </select>
+                        <div class="p-3 rounded-3 bg-body-tertiary mb-3">
+                            <div class="subtle-label small">Responsable actual</div>
+                            <div class="fw-semibold" id="reasignarResponsableActual" aria-live="polite">Selecciona un equipo</div>
+                        </div>
+                        <label for="nuevoResponsable" class="form-label">Nuevo responsable del equipo</label>
+                        <input type="text" name="nuevo_responsable" id="nuevoResponsable" class="form-control" value="{{ old('nuevo_responsable') }}" maxlength="255" placeholder="Nombre de la persona a cargo" required>
+                    </div>
+                    <div class="modal-footer border-0 px-4 pb-4">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="confirmarReasignacion" disabled>Confirmar reasignación</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    @endif
 
     <form id="deleteEquipoForm" method="POST" class="d-none">
         @csrf
@@ -1409,11 +1465,11 @@
                     <form method="POST" action="{{ route('notificacion-correos.store') }}" class="row g-3">
                         @csrf
                         <div class="col-md-6">
-                            <label class="form-label">Correo electrónico</label>
+                            <label class="form-label" for="notificationEmailInput">Correo electrónico</label>
                             <input type="email" name="email" id="notificationEmailInput" class="form-control" placeholder="nombre@dominio.com" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Descripción (opcional)</label>
+                            <label class="form-label" for="notificationEmailDescriptionInput">Descripción (opcional)</label>
                             <input type="text" name="descripcion" id="notificationEmailDescriptionInput" class="form-control" placeholder="Ej: Jefe de TI, Soporte, etc.">
                         </div>
                         <div class="col-12">
@@ -1437,7 +1493,23 @@
                 </div>
                 <div class="modal-body px-4 pb-4">
                     <div class="detail-grid">
+                        <section class="detail-item equipo-photo-section" aria-labelledby="equipoPhotosTitle">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3"><h6 id="equipoPhotosTitle" class="fw-bold mb-0"><i class="bi bi-images me-2" aria-hidden="true"></i>Fotos del equipo</h6><span id="equipoPhotosCount" class="small text-muted"></span></div>
+                            <div id="equipoPhotosGallery" class="equipo-photo-grid"></div>
+                            @if (auth()->user()?->puedeEditar())
+                                <form id="equipoPhotosForm" method="POST" enctype="multipart/form-data" class="mt-3">
+                                    @csrf
+                                    <label for="equipoPhotoFiles" class="form-label">Agregar fotos</label>
+                                    <input id="equipoPhotoFiles" class="form-control" type="file" name="fotos[]" accept="image/jpeg,image/png,image/webp" multiple required aria-describedby="equipoPhotoHelp">
+                                    <div id="equipoPhotoHelp" class="form-text">Puedes elegir fotos varias veces: se irán sumando. Usa «Quitar» para retirar una antes de guardar. JPG, PNG o WebP; hasta 5 MB por foto y 10 fotos por equipo.</div>
+                                    <div id="equipoPhotoPreview" class="equipo-photo-grid mt-3" aria-live="polite"></div>
+                                    <button type="submit" class="btn btn-primary btn-sm mt-3"><i class="bi bi-cloud-upload me-1" aria-hidden="true"></i>Guardar fotos</button>
+                                </form>
+                            @endif
+                        </section>
+                        <div class="detail-item"><div class="detail-label">Departamento</div><div class="detail-value" id="detailDepartamento">—</div></div>
                         <div class="detail-item"><div class="detail-label">Asignado a</div><div class="detail-value" id="detailNombre">—</div></div>
+                        <div class="detail-item"><div class="detail-label">Ex equipo de:</div><div class="detail-value" id="detailExEquipoDe">—</div></div>
                         <div class="detail-item"><div class="detail-label">Categoría / Tipo</div><div class="detail-value" id="detailCategoriaTipo">—</div></div>
                         <div class="detail-item"><div class="detail-label">Código</div><div class="detail-value" id="detailCodigo">—</div></div>
                         <div class="detail-item"><div class="detail-label">Estado</div><div class="detail-value" id="detailEstado">—</div></div>
@@ -1476,9 +1548,10 @@
     <div class="modal fade equipo-form-modal" id="equipoFormModal" tabindex="-1" aria-labelledby="equipoFormModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4">
-                <form id="equipoForm" method="POST" action="{{ route('equipos.store') }}">
+                <form id="equipoForm" method="POST" enctype="multipart/form-data" action="{{ route('equipos.store') }}">
                     @csrf
                     <input type="hidden" name="_method" id="equipoFormMethod" value="POST">
+                    <input type="hidden" name="_equipo_id" id="equipoFormId" value="">
                     <div class="modal-header border-0 px-4 pt-4 pb-2">
                         <div>
                             <div class="subtle-label" id="equipoFormSubtitle">Nuevo registro</div>
@@ -1488,6 +1561,9 @@
                     </div>
                     <div class="modal-body px-4 pb-4">
                         <div class="row g-3">
+                            @if ($errors->getBag('equipo')->any())
+                                <div class="col-12"><div class="alert alert-danger" role="alert"><strong>Revisa estos datos para guardar el equipo:</strong><ul class="mb-0">@foreach ($errors->getBag('equipo')->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div></div>
+                            @endif
                             <div class="col-12">
                                 <div class="notify-banner d-flex align-items-start gap-2">
                                     <span class="notify-banner-icon"><i class="bi bi-envelope"></i></span>
@@ -1513,26 +1589,49 @@
                             </div>
                             <div class="col-12">
                                 <h6 class="fw-bold text-uppercase text-muted small mb-2">Identificación</h6>
+                                <div class="detail-item mb-3">
+                                    <label for="equipoFormFotos" class="form-label fw-semibold"><i class="bi bi-images me-2" aria-hidden="true"></i>Adjuntar fotos del equipo</label>
+                                    <input type="file" id="equipoFormFotos" name="fotos[]" class="form-control" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="equipoFormFotosHelp">
+                                    <div class="form-text" id="equipoFormFotosHelp">Opcional. Puedes agregar fotos en varias selecciones y quitar cualquiera antes de guardar. Hasta 10 fotos en total, de 5 MB cada una. Las fotos existentes se conservan.</div>
+                                    <div class="equipo-photo-grid mt-3" id="equipoFormFotosPreview" aria-live="polite"></div>
+                                </div>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Código inventario</label>
+                                <label class="form-label" for="codigo_inventario">Código inventario</label>
                                 <input type="text" class="form-control" id="codigo_inventario" readonly>
                                 <div class="form-text">Se genera automáticamente según el tipo seleccionado.</div>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Asignado a</label>
+                                <label class="form-label" for="asignado_a">Asignado a</label>
                                 <input type="text" class="form-control" name="asignado_a" id="asignado_a">
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Tipo</label>
+                                <label class="form-label" for="ex_equipo_de">Ex equipo de</label>
+                                <input type="text" class="form-control" name="ex_equipo_de" id="ex_equipo_de" maxlength="255" placeholder="Nombre del responsable anterior">
+                                <div class="form-text">Puedes corregir este dato. Al reasignar, se actualizará con el responsable saliente.</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label" for="tipo">Tipo</label>
                                 <select class="form-select" name="tipo" id="tipo" required>
                                     <option value="Computador">Computador</option>
                                     <option value="Telefono">Telefono</option>
                                 </select>
                             </div>
+                            <div class="col-md-6">
+                                <label class="form-label" for="departamento_choice">Departamento</label>
+                                <select class="form-select spec-choice" id="departamento_choice" data-field="departamento">
+                                    <option value="">Sin departamento</option>
+                                    @foreach ($departamentos as $departamento)
+                                        <option value="{{ $departamento }}">{{ $departamento }}</option>
+                                    @endforeach
+                                    <option value="__otro__">Otro (agregar departamento)</option>
+                                </select>
+                                <input type="text" class="form-control mt-2 d-none" name="departamento" id="departamento" maxlength="255" placeholder="Nombre del nuevo departamento" aria-label="Nombre del nuevo departamento" readonly>
+                                <div class="form-text">Al guardar el equipo, el nuevo departamento quedará disponible como sección.</div>
+                            </div>
                             <input type="hidden" name="nombre" id="nombre">
                             <div class="col-md-3">
-                                <label class="form-label">Estado</label>
+                                <label class="form-label" for="estado">Estado</label>
                                 <select class="form-select" name="estado" id="estado" required>
                                     <option value="Excelente">Excelente</option>
                                     <option value="Bueno">Bueno</option>
@@ -1542,7 +1641,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Ubicación</label>
+                                <label class="form-label" for="ubicacion">Ubicación</label>
                                 <input type="text" class="form-control" name="ubicacion" id="ubicacion">
                             </div>
                             <div class="col-12">
@@ -1552,8 +1651,8 @@
                                 <h6 class="fw-bold text-uppercase text-muted small mb-2">Especificaciones</h6>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Marca</label>
-                                <select class="form-select spec-choice" id="marca_choice" data-field="marca">
+                                <label class="form-label" for="marca_choice">Marca</label>
+                                <select class="form-select spec-choice" id="marca_choice" data-field="marca" required>
                                     <option value="">Selecciona una marca...</option>
                                     @foreach ($specOptions['marca'] as $opcion)
                                         <option value="{{ $opcion }}">{{ $opcion }}</option>
@@ -1563,7 +1662,7 @@
                                 <input type="text" class="form-control mt-2 d-none" name="marca" id="marca" placeholder="Escribe la nueva marca" required readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Modelo</label>
+                                <label class="form-label" for="modelo_choice">Modelo</label>
                                 <select class="form-select spec-choice" id="modelo_choice" data-field="modelo">
                                     <option value="">Selecciona un modelo...</option>
                                     @foreach ($specOptions['modelo'] as $opcion)
@@ -1574,15 +1673,15 @@
                                 <input type="text" class="form-control mt-2 d-none" name="modelo" id="modelo" placeholder="Escribe el nuevo modelo" readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Nº Serie</label>
+                                <label class="form-label" for="numero_serie">Nº Serie</label>
                                 <input type="text" class="form-control" name="numero_serie" id="numero_serie">
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Usuario PC</label>
+                                <label class="form-label" for="usuario_pc">Usuario PC</label>
                                 <input type="text" class="form-control" name="usuario_pc" id="usuario_pc">
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Procesador</label>
+                                <label class="form-label" for="procesador_choice">Procesador</label>
                                 <select class="form-select spec-choice" id="procesador_choice" data-field="procesador">
                                     <option value="">Selecciona un procesador...</option>
                                     @foreach ($specOptions['procesador'] as $opcion)
@@ -1593,7 +1692,7 @@
                                 <input type="text" class="form-control mt-2 d-none" name="procesador" id="procesador" placeholder="Escribe el nuevo procesador" readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Tipo disco duro</label>
+                                <label class="form-label" for="tipo_disco_duro_choice">Tipo disco duro</label>
                                 <select class="form-select spec-choice" id="tipo_disco_duro_choice" data-field="tipo_disco_duro">
                                     <option value="">Selecciona un tipo...</option>
                                     @foreach ($specOptions['tipo_disco_duro'] as $opcion)
@@ -1604,7 +1703,7 @@
                                 <input type="text" class="form-control mt-2 d-none" name="tipo_disco_duro" id="tipo_disco_duro" placeholder="Escribe el nuevo tipo de disco" readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">RAM instalada</label>
+                                <label class="form-label" for="ram_instalada_choice">RAM instalada</label>
                                 <select class="form-select spec-choice" id="ram_instalada_choice" data-field="ram_instalada">
                                     <option value="">Selecciona una RAM...</option>
                                     @foreach ($specOptions['ram_instalada'] as $opcion)
@@ -1615,7 +1714,7 @@
                                 <input type="text" class="form-control mt-2 d-none" name="ram_instalada" id="ram_instalada" placeholder="Escribe la nueva RAM" readonly>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Pantalla externa</label>
+                                <label class="form-label" for="pantalla_externa">Pantalla externa</label>
                                 <select class="form-select" name="pantalla_externa" id="pantalla_externa">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1632,15 +1731,15 @@
                             <div class="col-12">
                                 <div id="monitor1_fields" class="row g-3">
                                     <div class="col-md-4">
-                                        <label class="form-label">Marca monitor</label>
+                                        <label class="form-label" for="marca_monitor">Marca monitor</label>
                                         <input type="text" class="form-control" name="marca_monitor" id="marca_monitor">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label">Modelo monitor</label>
+                                        <label class="form-label" for="modelo_monitor">Modelo monitor</label>
                                         <input type="text" class="form-control" name="modelo_monitor" id="modelo_monitor">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label">Nº Serie monitor</label>
+                                        <label class="form-label" for="numero_serie_monitor">Nº Serie monitor</label>
                                         <input type="text" class="form-control" name="numero_serie_monitor" id="numero_serie_monitor">
                                     </div>
                                 </div>
@@ -1648,21 +1747,21 @@
                             <div class="col-12">
                                 <div id="monitor2_fields" class="row g-3 d-none mt-3">
                                     <div class="col-md-4">
-                                        <label class="form-label">Marca monitor 2</label>
+                                        <label class="form-label" for="marca_monitor2">Marca monitor 2</label>
                                         <input type="text" class="form-control" name="marca_monitor2" id="marca_monitor2">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label">Modelo monitor 2</label>
+                                        <label class="form-label" for="modelo_monitor2">Modelo monitor 2</label>
                                         <input type="text" class="form-control" name="modelo_monitor2" id="modelo_monitor2">
                                     </div>
                                     <div class="col-md-4">
-                                        <label class="form-label">Nº Serie monitor 2</label>
+                                        <label class="form-label" for="numero_serie_monitor2">Nº Serie monitor 2</label>
                                         <input type="text" class="form-control" name="numero_serie_monitor2" id="numero_serie_monitor2">
                                     </div>
                                 </div>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Teclado</label>
+                                <label class="form-label" for="teclado">Teclado</label>
                                 <select class="form-select" name="teclado" id="teclado">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1670,7 +1769,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Mouse</label>
+                                <label class="form-label" for="mouse">Mouse</label>
                                 <select class="form-select" name="mouse" id="mouse">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1678,7 +1777,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Base notebook</label>
+                                <label class="form-label" for="base_notebook">Base notebook</label>
                                 <select class="form-select" name="base_notebook" id="base_notebook">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1686,11 +1785,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Reasignado a</label>
-                                <input type="text" class="form-control" name="equipo_reasignado_a" id="equipo_reasignado_a">
-                            </div>
-                            <div class="col-md-3">
-                                <label class="form-label">OneDrive funciona</label>
+                                <label class="form-label" for="onedrive_funcionando">OneDrive funciona</label>
                                 <select class="form-select" name="onedrive_funcionando" id="onedrive_funcionando">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1698,7 +1793,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Respaldo OneDrive</label>
+                                <label class="form-label" for="respaldo_onedrive">Respaldo OneDrive</label>
                                 <select class="form-select" name="respaldo_onedrive" id="respaldo_onedrive">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1706,7 +1801,7 @@
                                 </select>
                             </div>
                             <div class="col-md-3">
-                                <label class="form-label">Mantención realizada</label>
+                                <label class="form-label" for="mantencion_realizada">Mantención realizada</label>
                                 <select class="form-select" name="mantencion_realizada" id="mantencion_realizada">
                                     <option value="">--</option>
                                     <option value="SI">SI</option>
@@ -1720,19 +1815,19 @@
                                 <h6 class="fw-bold text-uppercase text-muted small mb-2">Valores y notas</h6>
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Valoración equipo</label>
+                                <label class="form-label" for="valoracion_equipo">Valoración equipo</label>
                                 <input type="text" class="form-control" name="valoracion_equipo" id="valoracion_equipo" placeholder="$ 0">
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Valoración monitor</label>
+                                <label class="form-label" for="valoracion_monitor">Valoración monitor</label>
                                 <input type="text" class="form-control" name="valoracion_monitor" id="valoracion_monitor" placeholder="$ 0">
                             </div>
                             <div class="col-md-4">
-                                <label class="form-label">Valor actual</label>
+                                <label class="form-label" for="valoracion_equipo_actual">Valor actual</label>
                                 <input type="text" class="form-control" name="valoracion_equipo_actual" id="valoracion_equipo_actual" placeholder="$ 0">
                             </div>
                             <div class="col-12">
-                                <label class="form-label">Observaciones</label>
+                                <label class="form-label" for="observaciones">Observaciones</label>
                                 <textarea class="form-control" name="observaciones" id="observaciones" rows="4"></textarea>
                             </div>
                         </div>
@@ -1760,7 +1855,7 @@
                     <p class="subtle-label">Selecciona los paneles que quieres ver en tu dashboard. Se guardan automáticamente en este navegador.</p>
                     <div class="row g-2 align-items-end mb-3">
                         <div class="col-md-6">
-                            <label class="form-label">Ver opciones</label>
+                            <label class="form-label" for="widgetCatalogFilter">Ver opciones</label>
                             <select class="form-select" id="widgetCatalogFilter">
                                 <option value="all">Todas</option>
                                 <option value="summary">Resumen</option>
@@ -1786,6 +1881,7 @@
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4">
                 <form id="exportEquiposForm" method="GET" action="{{ route('equipos.export') }}">
+                    <input type="hidden" name="departamento" value="{{ $departamentoSeleccionado }}">
                     <input type="hidden" name="search" value="{{ $search }}">
                     <input type="hidden" name="estado" value="{{ $estadoSeleccionado }}">
                     <input type="hidden" name="tipo" value="{{ $tipoSeleccionado }}">
@@ -1813,7 +1909,7 @@
 
                         <div class="row g-3 mb-3">
                             <div class="col-md-6">
-                                <label class="form-label">Ordenar por</label>
+                                <label class="form-label" for="exportSortBy">Ordenar por</label>
                                 <select class="form-select" name="sort_by" id="exportSortBy">
                                     @foreach ($exportColumns as $key => $label)
                                         <option value="{{ $key }}" @selected($key === 'codigo_inventario')>{{ $label }}</option>
@@ -1821,7 +1917,7 @@
                                 </select>
                             </div>
                             <div class="col-md-6">
-                                <label class="form-label">Sentido</label>
+                                <label class="form-label" for="exportSortDir">Sentido</label>
                                 <select class="form-select" name="sort_dir" id="exportSortDir">
                                     <option value="asc">Ascendente</option>
                                     <option value="desc">Descendente</option>
@@ -1865,6 +1961,18 @@
     </div>
 
     <script>
+        document.querySelectorAll('form[method="POST"]').forEach((form) => {
+            form.addEventListener('submit', (event) => {
+                if (event.defaultPrevented || !form.checkValidity()) return;
+                const button = form.querySelector('button[type="submit"]');
+                if (button) { button.setAttribute('aria-busy', 'true'); button.disabled = true; }
+            });
+        });
+        window.addEventListener('pageshow', () => {
+            document.querySelectorAll('button[aria-busy="true"]').forEach((button) => {
+                button.removeAttribute('aria-busy'); button.disabled = false;
+            });
+        });
         const pageLoader = document.getElementById('pageLoader');
         const themeToggle = document.getElementById('themeToggle');
         const themeStorageKey = 'inventario-theme';
@@ -1927,17 +2035,37 @@
         const tipoSelect = document.getElementById('tipo');
         const codigoInventarioInput = document.getElementById('codigo_inventario');
         const updateBaseUrl = @json(url('/equipos'));
+        const reasignarModal = document.getElementById('reasignarEquipoModal');
+        const reasignarSelect = document.getElementById('reasignarEquipoSelect');
+        const syncReasignacion = () => {
+            if (!reasignarSelect) return;
+            const option = reasignarSelect.selectedOptions[0];
+            document.getElementById('reasignarResponsableActual').textContent = reasignarSelect.value ? (option.dataset.responsable || 'Sin responsable') : 'Selecciona un equipo';
+            document.getElementById('reasignarEquipoForm').action = reasignarSelect.value ? `${updateBaseUrl}/${reasignarSelect.value}/reasignar` : '';
+            document.getElementById('confirmarReasignacion').disabled = !reasignarSelect.value;
+        };
+        reasignarSelect?.addEventListener('change', syncReasignacion);
+        reasignarModal?.addEventListener('show.bs.modal', (event) => {
+            if (event.relatedTarget) {
+                reasignarSelect.value = event.relatedTarget.dataset.equipoId || '';
+                document.getElementById('nuevoResponsable').value = '';
+            }
+            syncReasignacion();
+        });
+        @if ($errors->getBag('reasignacion')->any())
+            if (reasignarModal) bootstrap.Modal.getOrCreateInstance(reasignarModal).show();
+        @endif
         const generatedCodes = @json($generatedCodes);
         let currentEquipo = null;
         let pendingEquipoForForm = null;
 
         const formFields = [
-            'asignado_a', 'estado', 'ubicacion', 'marca', 'modelo',
+            'asignado_a', 'ex_equipo_de', 'departamento', 'estado', 'ubicacion', 'marca', 'modelo',
             'numero_serie', 'usuario_pc', 'procesador', 'tipo_disco_duro', 'ram_instalada', 'pantalla_externa',
             'marca_monitor', 'modelo_monitor', 'numero_serie_monitor',
             'marca_monitor2', 'modelo_monitor2', 'numero_serie_monitor2',
             'teclado', 'mouse', 'base_notebook',
-            'equipo_reasignado_a', 'onedrive_funcionando', 'respaldo_onedrive', 'mantencion_realizada',
+            'onedrive_funcionando', 'respaldo_onedrive', 'mantencion_realizada',
             'valoracion_equipo', 'valoracion_monitor', 'valoracion_equipo_actual', 'observaciones'
         ];
 
@@ -1968,7 +2096,7 @@
         pantallaExternaSelect?.addEventListener('change', toggleMonitorFields);
 
 
-        const specFields = ['marca', 'modelo', 'procesador', 'tipo_disco_duro', 'ram_instalada'];
+        const specFields = ['departamento', 'marca', 'modelo', 'procesador', 'tipo_disco_duro', 'ram_instalada'];
 
         const syncSpecField = (field, value) => {
             const select = document.getElementById(`${field}_choice`);
@@ -1978,6 +2106,7 @@
                 return;
             }
 
+            if (field === 'departamento') { input.required = false; }
             const val = value ? String(value) : '';
             const existe = Array.from(select.options).some((option) => option.value !== '' && option.value !== '__otro__' && option.value === val);
 
@@ -2008,6 +2137,7 @@
             }
 
             select.addEventListener('change', function () {
+                if (field === 'departamento') { input.required = this.value === '__otro__'; }
                 if (this.value === '__otro__') {
                     input.value = '';
                     input.readOnly = false;
@@ -2121,7 +2251,10 @@
 
         const resetEquipoForm = () => {
             equipoForm.reset();
+            clearFormPhotoPreview();
+            document.getElementById('equipoFormFotos').setCustomValidity('');
             formMethod.value = 'POST';
+            document.getElementById('equipoFormId').value = '';
             equipoForm.action = @json(route('equipos.store'));
             formTitle.textContent = 'Agregar equipo';
             formSubtitle.textContent = 'Nuevo registro';
@@ -2130,7 +2263,9 @@
             equipoForm.dataset.syncName = 'auto';
             document.getElementById('estado').value = 'Bueno';
             document.getElementById('nombre').value = '';
-            specFields.forEach((field) => syncSpecField(field, ''));
+            toggleMonitorFields();
+            const departamentoActual = @json($departamentoSeleccionado);
+            specFields.forEach((field) => syncSpecField(field, field === 'departamento' && departamentoActual !== '__sin_departamento__' ? departamentoActual : ''));
         };
 
         const fillEquipoForm = (equipo) => {
@@ -2141,6 +2276,7 @@
             }
 
             formMethod.value = 'PUT';
+            document.getElementById('equipoFormId').value = equipo.id;
             equipoForm.action = `${updateBaseUrl}/${equipo.id}`;
             formTitle.textContent = 'Editar equipo';
             formSubtitle.textContent = equipo.codigo || 'Registro existente';
@@ -2152,7 +2288,7 @@
                 const input = equipoForm.elements[fieldName];
 
                 if (input) {
-                    input.value = equipo[fieldName] ?? '';
+                    input.value = fieldName === 'pantalla_externa' ? normalizePantallaExternaValue(equipo[fieldName]) : (equipo[fieldName] ?? '');
                 }
             });
 
@@ -2218,6 +2354,71 @@
 
         const editFromDetailButton = document.getElementById('editFromDetailButton');
 
+        const photoGallery = document.getElementById('equipoPhotosGallery');
+        const formPhotoPicker = window.createEquipoPhotoPicker(
+            document.getElementById('equipoFormFotos'),
+            document.getElementById('equipoFormFotosPreview'),
+            () => 10 - (currentEquipo?.fotos?.length || 0)
+        );
+        const clearFormPhotoPreview = () => formPhotoPicker.clear();
+        const photoForm = document.getElementById('equipoPhotosForm');
+        const photoFiles = document.getElementById('equipoPhotoFiles');
+        const photoPreview = document.getElementById('equipoPhotoPreview');
+        const detailPhotoPicker = window.createEquipoPhotoPicker(
+            photoFiles, photoPreview, () => 10 - (currentEquipo?.fotos?.length || 0)
+        );
+        const clearPhotoPreviews = () => detailPhotoPicker.clear();
+        const renderEquipoPhotos = (equipo) => {
+            clearPhotoPreviews();
+            photoForm?.reset();
+            photoFiles?.setCustomValidity('');
+            photoGallery.replaceChildren();
+            const photos = equipo.fotos || [];
+            document.getElementById('equipoPhotosCount').textContent = `${photos.length} / 10 fotos`;
+            if (photoForm) {
+                photoForm.action = `${updateBaseUrl}/${equipo.id}/fotos`;
+                photoForm.hidden = photos.length >= 10;
+            }
+            if (!photos.length) {
+                const empty = document.createElement('p');
+                empty.className = 'small text-muted mb-0';
+                empty.textContent = 'Este equipo aún no tiene fotos.';
+                photoGallery.append(empty);
+            }
+            photos.forEach((photo, index) => {
+                const card = document.createElement('div');
+                const link = document.createElement('a');
+                link.href = photo.url;
+                link.target = '_blank';
+                link.rel = 'noopener';
+                link.setAttribute('aria-label', `Ampliar foto ${index + 1} de ${equipo.codigo} (abre otra pestaña)`);
+                const img = document.createElement('img');
+                img.src = photo.url;
+                img.alt = `Foto ${index + 1} de ${equipo.codigo}`;
+                img.loading = 'lazy';
+                link.append(img);
+                card.append(link);
+                if (photoForm) {
+                    const removeForm = document.createElement('form');
+                    removeForm.method = 'POST';
+                    removeForm.action = photo.delete_url;
+                    for (const [name, value] of [['_token', photoForm.querySelector('[name="_token"]').value], ['_method', 'DELETE']]) {
+                        const input = document.createElement('input');
+                        input.type = 'hidden'; input.name = name; input.value = value;
+                        removeForm.append(input);
+                    }
+                    const button = document.createElement('button');
+                    button.type = 'submit'; button.className = 'btn btn-sm btn-outline-danger mt-2';
+                    button.textContent = 'Eliminar foto';
+                    button.setAttribute('aria-label', `Eliminar foto ${index + 1}`);
+                    removeForm.append(button);
+                    removeForm.addEventListener('submit', (event) => { if (!confirm('¿Eliminar esta foto del equipo?')) event.preventDefault(); });
+                    card.append(removeForm);
+                }
+                photoGallery.append(card);
+            });
+        };
+
         if (detailModal) {
             detailModal.addEventListener('hidden.bs.modal', function () {
                 if (pendingEquipoForForm) {
@@ -2232,9 +2433,12 @@
 
                 currentEquipo = equipo;
 
+                renderEquipoPhotos(equipo);
+
                 document.getElementById('equipoDetailModalLabel').textContent = formatValue(equipo.codigo);
                 document.getElementById('detailCodigo').textContent = formatValue(equipo.codigo);
-                document.getElementById('detailNombre').textContent = formatValue(equipo.nombre || equipo.asignado_a);
+                document.getElementById('detailNombre').textContent = equipo.asignado_a || 'Sin asignar';
+                document.getElementById('detailExEquipoDe').textContent = equipo.ex_equipo_de || 'Sin registro anterior';
                 document.getElementById('detailCategoriaTipo').textContent = `${formatValue(equipo.categoria)} / ${formatValue(equipo.tipo)}`;
                 document.getElementById('detailEstado').textContent = formatValue(equipo.estado);
                 document.getElementById('detailMarcaModelo').textContent = `${formatValue(equipo.marca)} ${formatValue(equipo.modelo)}`;
@@ -2259,6 +2463,7 @@
                 document.getElementById('detailCostoActual').textContent = formatMoney(equipo.valoracion_equipo_actual_numero, equipo.valoracion_equipo_actual);
                 document.getElementById('detailMantencion').textContent = formatBoolean(equipo.mantencion_realizada);
                 document.getElementById('detailUbicacion').textContent = formatValue(equipo.ubicacion);
+                document.getElementById('detailDepartamento').textContent = equipo.departamento || 'Sin departamento';
                 document.getElementById('detailObservaciones').textContent = formatValue(equipo.observaciones);
             });
         }
@@ -2275,6 +2480,17 @@
         }
 
         // ---- Dashboard din\u00e1mico (Gridstack): cat\u00e1logo de widgets, layout personalizable y m\u00e9tricas en vivo ----
+        @if ($errors->getBag('equipo')->any() || ($errors->getBag('fotos')->any() && old('_method')))
+            const previousEquipoData = @json(old());
+            const previousEquipoButton = Array.from(document.querySelectorAll('.open-equipo-form')).find((button) => String(JSON.parse(button.dataset.equipo).id) === String(previousEquipoData._equipo_id));
+            const previousEquipo = previousEquipoButton ? JSON.parse(previousEquipoButton.dataset.equipo) : null;
+            openEquipoForm(previousEquipo);
+            formFields.forEach((field) => { if (Object.prototype.hasOwnProperty.call(previousEquipoData, field) && equipoForm.elements[field]) equipoForm.elements[field].value = previousEquipoData[field] ?? ''; });
+            specFields.forEach((field) => syncSpecField(field, previousEquipoData[field] ?? ''));
+            if (previousEquipoData.tipo) tipoSelect.value = previousEquipoData.tipo;
+            toggleMonitorFields();
+        @endif
+
         const metricsGridEl = document.getElementById('metricsGrid');
         const dashboardCharts = {};
         const STORAGE_KEY = @json('pcgeek_dashboard_widgets_v1_' . (auth()->id() ?? 'guest'));
@@ -2308,6 +2524,8 @@
             'cobertura-estado': { group: 'charts', title: 'Cobertura de estado', description: 'Proporci\u00f3n Excelente / Bueno / Revisi\u00f3n', type: 'progress', w: 6, h: 3 },
         };
 
+        const WIDGET_ICONS = { 'total-equipos': 'bi-pc-display', 'excelentes': 'bi-shield-check', 'buenos': 'bi-check-circle', 'revision': 'bi-tools', 'valor-inventario': 'bi-wallet2', 'valor-total': 'bi-cash-stack', 'computadores': 'bi-laptop', 'telefonos': 'bi-phone', 'promedio-valor': 'bi-calculator' };
+
         const DEFAULT_LAYOUT = [
             { id: 'total-equipos', x: 0, y: 0, w: 3, h: 2 },
             { id: 'excelentes', x: 3, y: 0, w: 3, h: 2 },
@@ -2333,33 +2551,36 @@
             if (def.type === 'chart') {
                 return `
                     <div class="widget-card widget-light">
-                        <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel"><i class="bi bi-x-lg"></i></button>
+                        <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel" aria-label="Quitar ${def.title}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
                         <div class="widget-label mb-2">${def.title}</div>
-                        <div style="flex:1; min-height:0; position:relative;"><canvas></canvas></div>
+                        <div style="flex:1; min-height:0; position:relative;"><canvas role="img" aria-label="Distribución del inventario por tipo de equipo"></canvas></div>
                     </div>`;
             }
 
             if (def.type === 'progress') {
                 return `
                     <div class="widget-card widget-light">
-                        <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel"><i class="bi bi-x-lg"></i></button>
-                        <div class="widget-label mb-2">${def.title}</div>
-                        <div class="progress" style="height:10px;">
+                        <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel" aria-label="Quitar ${def.title}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                        <div class="widget-label">${def.title}</div>
+                        <div class="coverage-summary"><strong data-field="healthy-percent">0%</strong><span>en estado excelente o bueno</span></div>
+                        <div class="progress" style="height:8px;" role="img" aria-label="Distribuci\u00f3n de estados">
                             <div class="progress-bar bg-success" data-field="bar-excelente" style="width:0%"></div>
                             <div class="progress-bar bg-info" data-field="bar-bueno" style="width:0%"></div>
                             <div class="progress-bar bg-warning" data-field="bar-revision" style="width:0%"></div>
                         </div>
-                        <div class="d-flex justify-content-between mt-2 small text-muted">
-                            <span>Excelente / Bueno / Revisi\u00f3n</span>
-                            <span data-field="total-label">0 total</span>
+                        <div class="coverage-legend">
+                            <span><i class="legend-dot dot-excellent" aria-hidden="true"></i>Excelente <b data-field="count-excellent">0</b></span>
+                            <span><i class="legend-dot dot-good" aria-hidden="true"></i>Bueno <b data-field="count-good">0</b></span>
+                            <span><i class="legend-dot dot-review" aria-hidden="true"></i>Revisi\u00f3n / Baja <b data-field="count-review">0</b></span>
                         </div>
+                        <span class="visually-hidden" data-field="total-label">0 total</span>
                     </div>`;
             }
 
             return `
-                <div class="widget-card ${def.colorClass}">
-                    <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel"><i class="bi bi-x-lg"></i></button>
-                    <div class="widget-label">${def.title}</div>
+                <div class="widget-card ${def.colorClass}" data-metric="${id}">
+                    <button type="button" class="widget-remove" data-remove="${id}" title="Quitar panel" aria-label="Quitar ${def.title}"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+                    <div class="widget-topline"><span class="metric-icon"><i class="bi ${WIDGET_ICONS[id] || 'bi-bar-chart'}" aria-hidden="true"></i></span><div class="widget-label">${def.title}</div></div>
                     <div class="widget-value" data-field="value">\u2014</div>
                     <div class="widget-footnote">${def.footnote}</div>
                 </div>`;
@@ -2367,6 +2588,7 @@
 
         const renderTiposChart = (node) => {
             const canvasEl = node.querySelector('canvas');
+            if (canvasEl) canvasEl.setAttribute('aria-label', Object.entries(currentMetrics.tipos || {}).map(([tipo, count]) => `${tipo}: ${count}`).join(', ') || 'Sin equipos');
 
             if (!canvasEl || typeof Chart === 'undefined') {
                 return;
@@ -2378,6 +2600,7 @@
             if (dashboardCharts['distribucion-tipo']) {
                 dashboardCharts['distribucion-tipo'].data.labels = labels;
                 dashboardCharts['distribucion-tipo'].data.datasets[0].data = data;
+                dashboardCharts['distribucion-tipo'].options.plugins.legend.labels.color = document.body.classList.contains('theme-dark') ? '#bccbda' : '#53647a';
                 dashboardCharts['distribucion-tipo'].update();
                 return;
             }
@@ -2388,14 +2611,15 @@
                     labels,
                     datasets: [{
                         data,
-                        backgroundColor: ['#1d4ed8', '#0f766e', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'],
+                        backgroundColor: ['#0e9f95', '#5e79bb', '#d6a14a', '#cf6675', '#9c82ca', '#5bb5c4'],
                         borderWidth: 0,
                     }],
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom' } },
+                    cutout: '76%',
+                    plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8, padding: 16, color: document.body.classList.contains('theme-dark') ? '#bccbda' : '#53647a' } } },
                 },
             });
         };
@@ -2421,6 +2645,11 @@
                 node.querySelector('[data-field="bar-bueno"]').style.width = `${pct(currentMetrics.buenos)}%`;
                 node.querySelector('[data-field="bar-revision"]').style.width = `${pct(currentMetrics.revision)}%`;
                 node.querySelector('[data-field="total-label"]').textContent = `${total} total`;
+                node.querySelector('[data-field="healthy-percent"]').textContent = `${pct(currentMetrics.excelentes + currentMetrics.buenos)}%`;
+                node.querySelector('[data-field="count-excellent"]').textContent = currentMetrics.excelentes;
+                node.querySelector('[data-field="count-good"]').textContent = currentMetrics.buenos;
+                node.querySelector('[data-field="count-review"]').textContent = currentMetrics.revision;
+                node.querySelector('.progress').setAttribute('aria-label', `Excelente: ${currentMetrics.excelentes}, Bueno: ${currentMetrics.buenos}, Revisi\u00f3n o baja: ${currentMetrics.revision}`);
                 return;
             }
 
@@ -2443,12 +2672,21 @@
             }
         };
 
+        themeToggle?.addEventListener('click', () => refreshAllWidgets());
+
         const loadStoredLayout = () => {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 const parsed = raw ? JSON.parse(raw) : null;
 
-                return (parsed?.layout?.length) ? parsed.layout : null;
+                const layout = parsed?.layout;
+                const previousDefault = ['total-equipos', 'excelentes', 'buenos', 'revision', 'valor-inventario', 'valor-total', 'computadores', 'telefonos', 'distribucion-tipo', 'cobertura-estado'];
+                const isPreviousDefault = layout?.length === previousDefault.length && layout.every((item, index) =>
+                    item.id === previousDefault[index] && item.x === (index < 8 ? (index % 4) * 3 : (index - 8) * 6)
+                    && item.y === (index < 4 ? 0 : index < 8 ? 2 : 4) && item.w === (index < 8 ? 3 : 6) && item.h === (index < 8 ? 2 : 3));
+                const isCompactDefault = layout?.length === 4 && layout.every((item, index) =>
+                    item.id === previousDefault[index] && item.x === index * 3 && item.y === 0 && item.w === 3 && item.h === 2);
+                return isPreviousDefault || isCompactDefault ? DEFAULT_LAYOUT : (layout?.length ? layout : null);
             } catch (error) {
                 return null;
             }
@@ -2463,7 +2701,7 @@
                 .filter((item) => item.id)
                 .map((item) => ({ id: item.id, x: item.x, y: item.y, w: item.w, h: item.h }));
 
-            localStorage.setItem(STORAGE_KEY, JSON.stringify({ layout }));
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ layout })); } catch (_) {}
         };
 
         const syncCatalogCheckboxes = () => {
@@ -2489,6 +2727,12 @@
                 autoPosition: position.x === undefined,
                 content: widgetContentHtml(id),
             });
+
+            const node = metricsGridEl.querySelector(`.grid-stack-item[gs-id="${id}"]`);
+            node?.setAttribute('tabindex', '0');
+            node?.setAttribute('role', 'group');
+            node?.setAttribute('aria-label', def.title);
+            node?.setAttribute('aria-describedby', 'metricKeyboardHelp');
 
             updateWidgetDom(id);
         };
@@ -2558,7 +2802,7 @@
         if (metricsGridEl && typeof GridStack !== 'undefined') {
             dashboardGrid = GridStack.init({
                 column: 12,
-                cellHeight: 90,
+                cellHeight: 72,
                 margin: 8,
                 float: true,
                 animate: true,
@@ -2582,6 +2826,21 @@
 
             dashboardGrid.on('change added removed', saveLayout);
 
+            metricsGridEl.addEventListener('keydown', (event) => {
+                if (!event.ctrlKey || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+                const node = event.target.closest('.grid-stack-item');
+                const current = node?.gridstackNode;
+                if (!current) return;
+                event.preventDefault();
+                const dx = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+                const dy = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0;
+                const columns = dashboardGrid.getColumn();
+                dashboardGrid.update(node, event.shiftKey
+                    ? { w: Math.max(1, Math.min(columns - current.x, current.w + dx)), h: Math.max(2, current.h + dy) }
+                    : { x: Math.max(0, Math.min(columns - current.w, current.x + dx)), y: Math.max(0, current.y + dy) });
+                saveLayout();
+            });
+
             metricsGridEl.addEventListener('click', (event) => {
                 const button = event.target.closest('.widget-remove');
 
@@ -2600,7 +2859,7 @@
                     return;
                 }
 
-                localStorage.removeItem(STORAGE_KEY);
+                try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
                 location.reload();
             });
 
@@ -2640,17 +2899,26 @@
         const exportColumnCheckboxes = document.querySelectorAll('.export-column-checkbox');
         const exportForm = document.getElementById('exportEquiposForm');
 
+        const syncExportColumns = () => {
+            if (!exportSelectAllColumns) return;
+            const selected = Array.from(exportColumnCheckboxes).filter((checkbox) => checkbox.checked).length;
+            exportSelectAllColumns.checked = selected === exportColumnCheckboxes.length;
+            exportSelectAllColumns.indeterminate = selected > 0 && selected < exportColumnCheckboxes.length;
+        };
+
         exportSelectAllColumns?.addEventListener('change', function () {
             exportColumnCheckboxes.forEach((checkbox) => {
                 checkbox.checked = this.checked;
             });
+            syncExportColumns();
         });
 
         exportColumnCheckboxes.forEach((checkbox) => {
             checkbox.addEventListener('change', () => {
-                exportSelectAllColumns.checked = Array.from(exportColumnCheckboxes).every((c) => c.checked);
+                syncExportColumns();
             });
         });
+        syncExportColumns();
 
         exportForm?.addEventListener('submit', (event) => {
             const anyChecked = Array.from(exportColumnCheckboxes).some((checkbox) => checkbox.checked);

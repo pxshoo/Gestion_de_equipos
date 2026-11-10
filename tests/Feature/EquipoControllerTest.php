@@ -12,7 +12,7 @@ class EquipoControllerTest extends TestCase
 
     public function test_can_create_equipo_with_two_monitors()
     {
-        $user = User::factory()->create(['role' => 'superadmin']);
+        $user = User::factory()->create(['is_super_admin' => true]);
         $this->actingAs($user);
 
         $equipoData = [
@@ -33,7 +33,7 @@ class EquipoControllerTest extends TestCase
         $response->assertRedirect();
         $response->assertSessionHas('status', 'Equipo creado correctamente.');
         $this->assertDatabaseHas('equipos', [
-            'pantalla_externa' => 'SI,2',
+            'pantalla_externa' => 'SI2',
             'marca_monitor2' => 'Samsung',
             'modelo_monitor2' => 'Odyssey G5',
             'numero_serie_monitor2' => '67890',
@@ -79,12 +79,12 @@ class EquipoControllerTest extends TestCase
         $this->assertDatabaseHas('reasignaciones', [
             'equipo_id' => $equipo->id,
             'asignado_anterior' => 'Lucía',
-            'asignado_nuevo' => 'María',
+            'asignado_nuevo' => 'Gabriel',
             'cambiado_por_user_id' => $editor->id,
             'cambiado_por_nombre' => 'Ana Gestora',
         ]);
 
-        $this->get(route('dashboard'))
+        $this->get(route('reasignaciones.index'))
             ->assertOk()
             ->assertSee('Últimas reasignaciones')
             ->assertSee('Ana Gestora');

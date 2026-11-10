@@ -5,10 +5,12 @@ namespace App\Http\Controllers;
 use App\Exports\EquiposExport;
 use App\Mail\EquipoNotificationMail;
 use App\Models\Equipo;
+use App\Models\Departamento;
 use App\Models\NotificationEmail;
 use App\Models\Reasignacion;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
@@ -23,9 +25,13 @@ class EquipoController extends Controller
         $data = $this->validateEquipo($request);
         $destinatarios = $this->resolveDestinatariosSeleccionados($request);
 
-        $equipo = new Equipo();
-        $this->fillEquipo($equipo, $data, true);
-        $equipo->save();
+        $equipo = DB::transaction(function () use ($request, $data) {
+            $equipo = new Equipo();
+            $this->fillEquipo($equipo, $data, true);
+            $equipo->save();
+            \App\Services\EquipoFotos::guardar($equipo, $request->file('fotos', []));
+            return $equipo;
+        });
 
         $this->notificar($equipo, 'creado', [], $destinatarios);
 
@@ -41,38 +47,85 @@ class EquipoController extends Controller
         $data = $this->validateEquipo($request, $equipo->id);
         $destinatarios = $this->resolveDestinatariosSeleccionados($request);
 
-        $original = $equipo->getOriginal();
+        [$cambios, $accion] = DB::transaction(function () use ($request, $equipo, $data) {
+            $original = $equipo->getOriginal();
+            $this->fillEquipo($equipo, $data, false);
+            $equipo->save();
 
-        $this->fillEquipo($equipo, $data, false);
-        $equipo->save();
+            $cambios = $this->buildCambios($original, $equipo->getChanges());
+            $accion = $this->esReasignacion($equipo->getChanges()) ? 'reasignado' : 'actualizado';
 
-        $cambios = $this->buildCambios($original, $equipo->getChanges());
-        $accion = $this->esReasignacion($equipo->getChanges()) ? 'reasignado' : 'actualizado';
+            if ($accion === 'reasignado') {
+                $this->registrarReasignacion($request, $equipo, $original);
+            }
 
-        if ($accion === 'reasignado') {
-            Reasignacion::create([
-                'equipo_id' => $equipo->id,
-                'codigo_inventario' => $equipo->codigo_inventario,
-                'equipo_nombre' => $equipo->nombre,
-                'tipo' => $equipo->tipo,
-                'marca' => $equipo->marca,
-                'modelo' => $equipo->modelo,
-                'asignado_anterior' => $original['asignado_a'] ?? null,
-                'asignado_nuevo' => $equipo->asignado_a,
-                'equipo_reasignado_anterior' => $original['equipo_reasignado_a'] ?? null,
-                'equipo_reasignado_nuevo' => $equipo->equipo_reasignado_a,
-                'ubicacion' => $equipo->ubicacion,
-                'fecha_reasignacion' => now(),
-                'cambiado_por_user_id' => $request->user()?->id,
-                'cambiado_por_nombre' => $request->user()?->name ?? 'Sistema',
-            ]);
-        }
+            \App\Services\EquipoFotos::guardar($equipo, $request->file('fotos', []));
+
+            return [$cambios, $accion];
+        });
 
         $this->notificar($equipo, $accion, $cambios, $destinatarios);
 
         return redirect()
             ->back()
             ->with('status', 'Equipo actualizado correctamente.');
+    }
+
+    public function reasignar(Request $request, Equipo $equipo)
+    {
+        abort_unless($request->user()?->puedeEditar(), 403, 'No tienes permisos para reasignar equipos.');
+
+        if (is_string($request->input('nuevo_responsable'))) {
+            $request->merge(['nuevo_responsable' => trim($request->input('nuevo_responsable'))]);
+        }
+        $data = $request->validateWithBag('reasignacion', [
+            'nuevo_responsable' => ['required', 'string', 'max:255'],
+        ]);
+
+        $cambios = DB::transaction(function () use ($request, $equipo, $data) {
+            $equipo = Equipo::whereKey($equipo->id)->lockForUpdate()->firstOrFail();
+            $original = $equipo->getOriginal();
+            $responsableAnterior = $equipo->asignado_a;
+
+            if ($responsableAnterior === $data['nuevo_responsable']) {
+                throw \Illuminate\Validation\ValidationException::withMessages([
+                    'nuevo_responsable' => 'Elige una persona distinta al responsable actual.',
+                ])->errorBag('reasignacion');
+            }
+
+            $equipo->nombre = $data['nuevo_responsable'];
+            $equipo->asignado_a = $data['nuevo_responsable'];
+            $equipo->equipo_reasignado_a = $data['nuevo_responsable'];
+            $equipo->ex_equipo_de = $responsableAnterior ?? '';
+            $equipo->save();
+            $this->registrarReasignacion($request, $equipo, $original);
+
+            return $this->buildCambios($original, $equipo->getChanges());
+        });
+
+        $this->notificar($equipo->refresh(), 'reasignado', $cambios);
+
+        return redirect()->back()->with('status', 'Equipo reasignado. El responsable actual es ' . $data['nuevo_responsable'] . '.');
+    }
+
+    private function registrarReasignacion(Request $request, Equipo $equipo, array $original): void
+    {
+        Reasignacion::create([
+            'equipo_id' => $equipo->id,
+            'codigo_inventario' => $equipo->codigo_inventario,
+            'equipo_nombre' => $equipo->nombre,
+            'tipo' => $equipo->tipo,
+            'marca' => $equipo->marca,
+            'modelo' => $equipo->modelo,
+            'asignado_anterior' => $original['asignado_a'] ?? null,
+            'asignado_nuevo' => $equipo->asignado_a,
+            'equipo_reasignado_anterior' => $original['equipo_reasignado_a'] ?? null,
+            'equipo_reasignado_nuevo' => $equipo->equipo_reasignado_a,
+            'ubicacion' => $equipo->ubicacion,
+            'fecha_reasignacion' => now(),
+            'cambiado_por_user_id' => $request->user()?->id,
+            'cambiado_por_nombre' => $request->user()?->name ?? 'Sistema',
+        ]);
     }
 
     public function destroy(Request $request, Equipo $equipo)
@@ -82,7 +135,9 @@ class EquipoController extends Controller
         // Se notifica antes de borrar para poder incluir todos los datos del equipo en el correo.
         $this->notificar($equipo, 'eliminado');
 
+        $fotoPaths = $equipo->fotos()->pluck('ruta')->all();
         $equipo->delete();
+        \Illuminate\Support\Facades\Storage::disk('local')->delete($fotoPaths);
 
         return redirect()
             ->back()
@@ -112,10 +167,16 @@ class EquipoController extends Controller
             ->pluck('tipo');
 
         $equipos = $this->buildFilteredQuery($request)
+            ->with(['ultimaReasignacion', 'fotos'])
             ->orderBy($columnasOrdenables[$ordenarPor], $ordenDireccion)
             ->orderBy('codigo_inventario')
             ->get();
 
+        $equipos = $equipos->sortBy(fn ($equipo) => $equipo->departamento ?? '')->values();
+        $departamentos = Departamento::orderBy('nombre')->pluck('nombre');
+        $departamentoConteos = Equipo::query()->selectRaw('departamento, COUNT(*) as total')
+            ->groupBy('departamento')->pluck('total', 'departamento');
+        $departamentoSeleccionado = (string) $request->query('departamento', '');
         $metrics = $this->computeMetrics($equipos);
 
         $totalEquipos = $metrics['total'];
@@ -135,8 +196,11 @@ class EquipoController extends Controller
         $assetVersion = time();
         $exportColumns = self::exportableColumns();
 
-        return view('equipos.index', compact(
+        return view('Equipos.index', compact(
             'equipos',
+            'departamentos',
+            'departamentoConteos',
+            'departamentoSeleccionado',
             'totalEquipos',
             'excelentes',
             'buenos',
@@ -202,6 +266,12 @@ class EquipoController extends Controller
 
         $query = Equipo::query();
 
+        if ($request->filled('departamento')) {
+            $request->query('departamento') === '__sin_departamento__'
+                ? $query->whereNull('departamento')
+                : $query->where('departamento', $request->query('departamento'));
+        }
+
         if ($search !== '') {
             $query->where(function ($subQuery) use ($search) {
                 $subQuery->where('nombre', 'like', "%{$search}%")
@@ -243,6 +313,7 @@ class EquipoController extends Controller
     public static function exportableColumns(): array
     {
         return [
+            'departamento' => 'Departamento',
             'codigo_inventario' => 'Código',
             'nombre' => 'Nombre',
             'asignado_a' => 'Asignado a',
@@ -282,13 +353,21 @@ class EquipoController extends Controller
 
     private function validateEquipo(Request $request, ?int $equipoId = null): array
     {
+        $request->validateWithBag('fotos', \App\Services\EquipoFotos::rules(), [
+            'fotos.max' => 'Puedes subir hasta 10 fotos por equipo.',
+            'fotos.*.image' => 'Cada archivo debe ser una imagen.',
+            'fotos.*.mimes' => 'Usa fotos JPG, PNG o WebP.',
+            'fotos.*.max' => 'Cada foto debe pesar como máximo 5 MB.',
+        ]);
         if ($request->has('pantalla_externa')) {
             $request->merge([
                 'pantalla_externa' => $this->normalizePantallaExterna($request->input('pantalla_externa')),
             ]);
         }
 
-        return $request->validate([
+        return $request->validateWithBag('equipo', [
+            'ex_equipo_de' => ['nullable', 'string', 'max:255'],
+            'departamento' => ['nullable', 'string', 'max:255', 'not_in:__otro__,__sin_departamento__'],
             'nombre' => ['nullable', 'string', 'max:255'],
             'asignado_a' => ['nullable', 'string', 'max:255'],
             'tipo' => ['required', 'in:Computador,Telefono'],
@@ -340,25 +419,32 @@ class EquipoController extends Controller
 
     private function fillEquipo(Equipo $equipo, array $data, bool $isNew): void
     {
+        if (array_key_exists('ex_equipo_de', $data)) {
+            $equipo->ex_equipo_de = trim((string) ($data['ex_equipo_de'] ?? ''));
+        }
+        if (array_key_exists('departamento', $data)) {
+            $nombreDepartamento = trim((string) ($data['departamento'] ?? ''));
+            $equipo->departamento = $nombreDepartamento !== ''
+                ? Departamento::resolver($nombreDepartamento)->nombre
+                : null;
+        }
         if ($isNew) {
             $equipo->codigo_inventario = $this->generateCodigoInventario($data['tipo']);
         }
 
-        $asignado = trim((string) ($data['asignado_a'] ?? ''));
-        $nombre = trim((string) ($data['nombre'] ?? ''));
-
-        if ($asignado === '' && $nombre !== '') {
-            $asignado = $nombre;
-        }
-
-        if ($nombre === '' && $asignado !== '') {
-            $nombre = $asignado;
-        }
-
+        $asignado = trim((string) ($data['asignado_a'] ?? $data['nombre'] ?? ''));
         $reasignadoA = trim((string) ($data['equipo_reasignado_a'] ?? ''));
 
-        if ($reasignadoA === '' && $asignado !== '') {
-            $reasignadoA = $asignado;
+        // Legacy forms may still submit the reassignment field directly.
+        if (! $isNew && $reasignadoA !== '' && $reasignadoA !== (string) $equipo->equipo_reasignado_a) {
+            $asignado = $reasignadoA;
+        }
+
+        $nombre = $asignado;
+        $reasignadoA = $asignado;
+
+        if (! $isNew && $asignado !== (string) $equipo->asignado_a) {
+            $equipo->ex_equipo_de = $equipo->asignado_a ?? '';
         }
 
         $equipo->categoria = $data['tipo'] === 'Telefono' ? 'Telefonos' : 'Equipos';
@@ -451,13 +537,14 @@ class EquipoController extends Controller
 
     private function esReasignacion(array $cambios): bool
     {
-        return array_key_exists('equipo_reasignado_a', $cambios)
-            || array_key_exists('asignado_a', $cambios);
+        return array_key_exists('asignado_a', $cambios);
     }
 
     private function buildCambios(array $original, array $cambios): array
     {
         $labels = [
+            'ex_equipo_de' => 'Ex equipo de',
+            'departamento' => 'Departamento',
             'nombre' => 'Nombre',
             'asignado_a' => 'Asignado a',
             'tipo' => 'Tipo',

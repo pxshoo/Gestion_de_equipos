@@ -1,0 +1,458 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e6]:
+    - generic [ref=f7e7]: Cargando inventario
+    - generic [ref=f7e8]: Preparando el panel de equipos...
+  - generic [ref=f7e13]:
+    - generic [ref=f7e15]:
+      - generic [ref=f7e16]:
+        - img "PC logo" [ref=f7e18]
+        - generic [ref=f7e19]: Panel de inventario
+      - generic [ref=f7e21]:
+        - navigation [ref=f7e22]:
+          - link " Dashboard" [ref=f7e23] [cursor=pointer]:
+            - /url: http://127.0.0.1:8012/dashboard
+            - generic [ref=f7e24]: 
+            - text: Dashboard
+          - link " Reasignaciones" [ref=f7e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8012/reasignaciones
+            - generic [ref=f7e26]: 
+            - text: Reasignaciones
+          - link " Accesos" [ref=f7e27] [cursor=pointer]:
+            - /url: http://127.0.0.1:8012/usuarios
+            - generic [ref=f7e28]: 
+            - text: Accesos
+        - button "Cambiar tema" [ref=f7e29] [cursor=pointer]:
+          - generic [ref=f7e31]:
+            - generic [ref=f7e32]: 
+            - generic [ref=f7e33]: 
+        - button " Correos de notificación (2)" [ref=f7e34] [cursor=pointer]:
+          - generic [ref=f7e35]: 
+          - text: Correos de notificación (2)
+        - button " Cerrar sesión" [ref=f7e37] [cursor=pointer]:
+          - generic [ref=f7e38]: 
+          - text: Cerrar sesión
+    - region "Tu inventario. Todo bajo control." [ref=f7e39]:
+      - generic [ref=f7e40]:
+        - generic [ref=f7e41]:
+          - text: PC Geek
+          - generic [aria-hidden] [ref=f7e43]: /
+          - text: Control de activos
+        - heading "Tu inventario. Todo bajo control." [level=1] [ref=f7e44]: Tu inventario.Todo bajo control.
+        - paragraph [ref=f7e45]: Equipos, personas y movimientos, conectados en un solo lugar.
+        - generic [ref=f7e46]:
+          - generic [aria-hidden] [ref=f7e47]: 
+          - text: Todos los departamentos
+          - generic [ref=f7e48]: 5 equipos visibles
+      - generic [ref=f7e49]:
+        - generic [ref=f7e50]:
+          - generic [ref=f7e51]: Valor actual del inventario
+          - strong [ref=f7e52]: $ 1.600.000
+          - generic [ref=f7e53]: De los equipos de esta vista
+        - generic [ref=f7e54]:
+          - generic [ref=f7e55]:
+            - generic [aria-hidden] [ref=f7e56]: 
+            - text: 7 departamentos
+          - generic [ref=f7e57]:
+            - generic [aria-hidden] [ref=f7e58]: 
+            - text: 10/11/2026
+    - region "Métricas del inventario" [ref=f7e59]:
+      - generic [ref=f7e60]:
+        - generic [ref=f7e61]:
+          - generic [ref=f7e62]:
+            - heading "Métricas del inventario" [level=2] [ref=f7e63]
+            - generic [ref=f7e64]:
+              - text: Resumen de los equipos de esta vista.
+              - status [ref=f7e65]: · Actualizado 10/11/2026 10:00:33
+          - generic [ref=f7e66]:
+            - button " Restablecer panel" [ref=f7e67] [cursor=pointer]:
+              - generic [ref=f7e68]: 
+              - text: Restablecer panel
+            - button " Agregar métrica" [ref=f7e69] [cursor=pointer]:
+              - generic [ref=f7e70]: 
+              - text: Agregar métrica
+        - paragraph [ref=f7e71]: Usa Control y las flechas para mover un panel. Usa Control, Mayús y las flechas para cambiar su tamaño.
+        - generic "Panel de métricas personalizable" [ref=f7e72]:
+          - group "Total equipos" [ref=f7e73]:
+            - generic [ref=f7e75]:
+              - button "Quitar Total equipos" [ref=f7e76] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e77]: 
+              - generic [ref=f7e78]:
+                - generic [aria-hidden] [ref=f7e80]: 
+                - generic [ref=f7e81]: Total equipos
+              - generic [ref=f7e82]: "5"
+              - generic [ref=f7e83]: Registros cargados en la base
+          - group "Excelente" [ref=f7e84]:
+            - generic [ref=f7e86]:
+              - button "Quitar Excelente" [ref=f7e87] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e88]: 
+              - generic [ref=f7e89]:
+                - generic [aria-hidden] [ref=f7e91]: 
+                - generic [ref=f7e92]: Excelente
+              - generic [ref=f7e93]: "0"
+              - generic [ref=f7e94]: Estado óptimo
+          - group "Bueno" [ref=f7e95]:
+            - generic [ref=f7e97]:
+              - button "Quitar Bueno" [ref=f7e98] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e99]: 
+              - generic [ref=f7e100]:
+                - generic [aria-hidden] [ref=f7e102]: 
+                - generic [ref=f7e103]: Bueno
+              - generic [ref=f7e104]: "5"
+              - generic [ref=f7e105]: Operativo
+          - group "Revisión / Baja" [ref=f7e106]:
+            - generic [ref=f7e108]:
+              - button "Quitar Revisión / Baja" [ref=f7e109] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e110]: 
+              - generic [ref=f7e111]:
+                - generic [aria-hidden] [ref=f7e113]: 
+                - generic [ref=f7e114]: Revisión / Baja
+              - generic [ref=f7e115]: "0"
+              - generic [ref=f7e116]: Pendiente de evaluación
+          - group "Valor actual" [ref=f7e117]:
+            - generic [ref=f7e119]:
+              - button "Quitar Valor actual" [ref=f7e120] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e121]: 
+              - generic [ref=f7e122]:
+                - generic [aria-hidden] [ref=f7e124]: 
+                - generic [ref=f7e125]: Valor actual
+              - generic [ref=f7e126]: $ 1.600.000
+              - generic [ref=f7e127]: Costo actual del inventario
+          - group "Valor total" [ref=f7e128]:
+            - generic [ref=f7e130]:
+              - button "Quitar Valor total" [ref=f7e131] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e132]: 
+              - generic [ref=f7e133]:
+                - generic [aria-hidden] [ref=f7e135]: 
+                - generic [ref=f7e136]: Valor total
+              - generic [ref=f7e137]: $ 5.873
+              - generic [ref=f7e138]: Valor total de compra
+          - group "Computadores" [ref=f7e139]:
+            - generic [ref=f7e141]:
+              - button "Quitar Computadores" [ref=f7e142] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e143]: 
+              - generic [ref=f7e144]:
+                - generic [aria-hidden] [ref=f7e146]: 
+                - generic [ref=f7e147]: Computadores
+              - generic [ref=f7e148]: "5"
+              - generic [ref=f7e149]: Equipos principales
+          - group "Teléfonos" [ref=f7e150]:
+            - generic [ref=f7e152]:
+              - button "Quitar Teléfonos" [ref=f7e153] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e154]: 
+              - generic [ref=f7e155]:
+                - generic [aria-hidden] [ref=f7e157]: 
+                - generic [ref=f7e158]: Teléfonos
+              - generic [ref=f7e159]: "0"
+              - generic [ref=f7e160]: Inventario móvil
+          - group "Distribución por tipo" [ref=f7e161]:
+            - generic [ref=f7e163]:
+              - button "Quitar Distribución por tipo" [ref=f7e164] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e165]: 
+              - generic [ref=f7e166]: Distribución por tipo
+              - 'img "Desktop: 2, Notebook: 2, Smartphone: 1" [ref=f7e168]'
+          - group "Cobertura de estado" [ref=f7e169]:
+            - generic [ref=f7e171]:
+              - button "Quitar Cobertura de estado" [ref=f7e172] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e173]: 
+              - generic [ref=f7e174]: Cobertura de estado
+              - generic [ref=f7e175]:
+                - strong [ref=f7e176]: 100%
+                - generic [ref=f7e177]: en estado excelente o bueno
+              - 'img "Excelente: 0, Bueno: 5, Revisión o baja: 0" [ref=f7e178]'
+              - generic [ref=f7e180]:
+                - generic [ref=f7e181]:
+                  - text: Excelente
+                  - generic [ref=f7e183]: "0"
+                - generic [ref=f7e184]:
+                  - text: Bueno
+                  - generic [ref=f7e186]: "5"
+                - generic [ref=f7e187]:
+                  - text: Revisión / Baja
+                  - generic [ref=f7e189]: "0"
+              - generic [ref=f7e190]: 5 total
+    - generic [ref=f7e192]:
+      - generic [ref=f7e193]:
+        - generic [ref=f7e194]:
+          - heading "Departamentos" [level=5] [ref=f7e195]
+          - paragraph [ref=f7e196]: Elige un área para consultar sus equipos.
+        - generic [ref=f7e197]: 7 áreas
+      - generic "Filtrar por departamento" [ref=f7e198]:
+        - link "Todos 5 equipos" [ref=f7e199] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=
+          - generic [aria-hidden] [ref=f7e201]: 
+          - generic [ref=f7e202]: Todos
+          - generic [ref=f7e203]: 5 equipos
+          - text: 
+        - link "Sin departamento 3 equipos" [ref=f7e204] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=__sin_departamento__
+          - generic [aria-hidden] [ref=f7e206]: 
+          - generic [ref=f7e207]: Sin departamento
+          - generic [ref=f7e208]: 3 equipos
+          - text: 
+        - link "Administración 0 equipos" [ref=f7e209] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Administraci%C3%B3n
+          - generic [aria-hidden] [ref=f7e211]: 
+          - generic [ref=f7e212]: Administración
+          - generic [ref=f7e213]: 0 equipos
+          - text: 
+        - link "Desarrollo 0 equipos" [ref=f7e214] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Desarrollo
+          - generic [aria-hidden] [ref=f7e216]: 
+          - generic [ref=f7e217]: Desarrollo
+          - generic [ref=f7e218]: 0 equipos
+          - text: 
+        - link "Inmaculada 0 equipos" [ref=f7e219] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Inmaculada
+          - generic [aria-hidden] [ref=f7e221]: 
+          - generic [ref=f7e222]: Inmaculada
+          - generic [ref=f7e223]: 0 equipos
+          - text: 
+        - link "Instalaciones Chiloé 0 equipos" [ref=f7e224] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Instalaciones%20Chilo%C3%A9
+          - generic [aria-hidden] [ref=f7e226]: 
+          - generic [ref=f7e227]: Instalaciones Chiloé
+          - generic [ref=f7e228]: 0 equipos
+          - text: 
+        - link "Proyectos 0 equipos" [ref=f7e229] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Proyectos
+          - generic [aria-hidden] [ref=f7e231]: 
+          - generic [ref=f7e232]: Proyectos
+          - generic [ref=f7e233]: 0 equipos
+          - text: 
+        - link "RRHH 0 equipos" [ref=f7e234] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=RRHH
+          - generic [aria-hidden] [ref=f7e236]: 
+          - generic [ref=f7e237]: RRHH
+          - generic [ref=f7e238]: 0 equipos
+          - text: 
+        - link "Soporte 2 equipos" [ref=f7e239] [cursor=pointer]:
+          - /url: http://127.0.0.1:8012/dashboard?departamento=Soporte
+          - generic [aria-hidden] [ref=f7e241]: 
+          - generic [ref=f7e242]: Soporte
+          - generic [ref=f7e243]: 2 equipos
+          - text: 
+    - generic [ref=f7e245]:
+      - generic [ref=f7e247]:
+        - heading "Encuentra tu equipo" [level=2] [ref=f7e248]:
+          - generic [aria-hidden] [ref=f7e249]: 
+          - text: Encuentra tu equipo
+        - generic [ref=f7e250]: Escribe un nombre o código. También puedes buscar por marca, modelo o serie.
+      - search [ref=f7e251]:
+        - generic [ref=f7e252]:
+          - generic [ref=f7e253]: ¿Qué equipo buscas?
+          - searchbox "¿Qué equipo buscas?" [ref=f7e254]
+        - generic [ref=f7e255]:
+          - generic [ref=f7e256]: Estado del equipo
+          - combobox "Estado del equipo" [ref=f7e257]:
+            - option "Cualquier estado" [selected]
+            - option "Excelente"
+            - option "Bueno"
+            - option "Regular"
+            - option "Malo"
+            - option "De Baja"
+        - generic [ref=f7e258]:
+          - generic [ref=f7e259]: Tipo de equipo
+          - combobox "Tipo de equipo" [ref=f7e260]:
+            - option "Todos los tipos" [selected]
+            - option "Desktop"
+            - option "Notebook"
+            - option "Smartphone"
+        - button "Buscar equipos" [ref=f7e262] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f7e263]: 
+          - text: Buscar equipos
+    - generic [ref=f7e264]:
+      - generic [ref=f7e266]:
+        - generic [ref=f7e267]:
+          - heading "Tus equipos 5" [level=2] [ref=f7e268]:
+            - text: Tus equipos
+            - generic [ref=f7e269]: "5"
+          - generic [ref=f7e270]: Consulta sus detalles o cambia la persona responsable.
+        - generic [ref=f7e271]:
+          - generic [ref=f7e272]:
+            - generic [ref=f7e274]: 
+            - generic [ref=f7e275]: Ordenar por
+            - combobox "Ordenar listado por" [ref=f7e276] [cursor=pointer]:
+              - option "Ubicación"
+              - option "Estado"
+              - option "Código" [selected]
+            - combobox "Dirección del orden" [ref=f7e277] [cursor=pointer]:
+              - option "A-Z" [selected]
+              - option "Z-A"
+            - button "Aplicar ordenamiento" [ref=f7e278] [cursor=pointer]:
+              - generic [ref=f7e279]: 
+          - button "Reasignar equipo" [ref=f7e280] [cursor=pointer]:
+            - generic [aria-hidden] [ref=f7e281]: 
+            - text: Reasignar equipo
+          - button " Exportar a Excel" [ref=f7e282] [cursor=pointer]:
+            - generic [ref=f7e283]: 
+            - text: Exportar a Excel
+          - button "Nuevo equipo" [ref=f7e284] [cursor=pointer]
+      - table [ref=f7e287]:
+        - rowgroup [ref=f7e288]:
+          - row [ref=f7e289]:
+            - columnheader "Código" [ref=f7e290]
+            - columnheader "Asignado a" [ref=f7e291]
+            - columnheader "Tipo" [ref=f7e292]
+            - columnheader "Marca / Modelo" [ref=f7e293]
+            - columnheader "Costo actual" [ref=f7e294]
+            - columnheader "Nº Serie" [ref=f7e295]
+            - columnheader "Ubicación" [ref=f7e296]
+            - columnheader "Estado" [ref=f7e297]
+            - columnheader "Acciones" [ref=f7e298]
+        - rowgroup [ref=f7e299]:
+          - row [ref=f7e300]:
+            - rowheader "Sin departamento 3" [ref=f7e301]:
+              - generic [aria-hidden] [ref=f7e302]: 
+              - text: Sin departamento
+              - generic [ref=f7e303]: "3"
+          - row [ref=f7e304]:
+            - cell "Código EQ-0001" [ref=f7e305]
+            - 'cell "Responsable Javiera Vargas Ex equipo de: Responsable anterior Equipos" [ref=f7e306]':
+              - text: Responsable
+              - generic [ref=f7e307]:
+                - generic [aria-hidden] [ref=f7e308]: J
+                - generic [ref=f7e309]: Javiera Vargas
+              - generic [ref=f7e310]: "Ex equipo de: Responsable anterior"
+              - generic [ref=f7e311]: Equipos
+            - cell "Tipo Desktop" [ref=f7e312]:
+              - text: Tipo
+              - generic [ref=f7e313]: Desktop
+            - cell "Marca / Modelo Lenovo ThinkPad T14" [ref=f7e314]
+            - cell "Costo actual $ 320.000" [ref=f7e315]
+            - cell [ref=f7e316]:
+              - text: Nº Serie
+              - code [ref=f7e317]: SERIE123456789
+            - cell "Ubicación Pozo Almonte" [ref=f7e318]
+            - cell "Estado Bueno" [ref=f7e319]:
+              - text: Estado
+              - generic [ref=f7e320]: Bueno
+            - cell [ref=f7e321]:
+              - text: Acciones
+              - button "Ver detalle" [ref=f7e322] [cursor=pointer]
+              - button "Reasignar" [ref=f7e323] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e324]: 
+                - text: Reasignar
+              - button "Editar" [ref=f7e325] [cursor=pointer]
+              - button "Eliminar" [ref=f7e326] [cursor=pointer]
+          - row [ref=f7e327]:
+            - cell "Código EQ-0002" [ref=f7e328]
+            - 'cell "Responsable Sebastian Rivera Ex equipo de: Responsable anterior Equipos" [ref=f7e329]':
+              - text: Responsable
+              - generic [ref=f7e330]:
+                - generic [aria-hidden] [ref=f7e331]: S
+                - generic [ref=f7e332]: Sebastian Rivera
+              - generic [ref=f7e333]: "Ex equipo de: Responsable anterior"
+              - generic [ref=f7e334]: Equipos
+            - cell "Tipo Notebook" [ref=f7e335]:
+              - text: Tipo
+              - generic [ref=f7e336]: Notebook
+            - cell "Marca / Modelo Lenovo ThinkPad T14" [ref=f7e337]
+            - cell "Costo actual $ 320.000" [ref=f7e338]
+            - cell [ref=f7e339]:
+              - text: Nº Serie
+              - code [ref=f7e340]: SERIE123456789
+            - cell "Ubicación Oficina Central" [ref=f7e341]
+            - cell "Estado Bueno" [ref=f7e342]:
+              - text: Estado
+              - generic [ref=f7e343]: Bueno
+            - cell [ref=f7e344]:
+              - text: Acciones
+              - button "Ver detalle" [ref=f7e345] [cursor=pointer]
+              - button "Reasignar" [ref=f7e346] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e347]: 
+                - text: Reasignar
+              - button "Editar" [ref=f7e348] [cursor=pointer]
+              - button "Eliminar" [ref=f7e349] [cursor=pointer]
+          - row [ref=f7e350]:
+            - cell "Código EQ-0003" [ref=f7e351]
+            - 'cell "Responsable Soporte Ex equipo de: Responsable anterior Equipos" [ref=f7e352]':
+              - text: Responsable
+              - generic [ref=f7e353]:
+                - generic [aria-hidden] [ref=f7e354]: S
+                - generic [ref=f7e355]: Soporte
+              - generic [ref=f7e356]: "Ex equipo de: Responsable anterior"
+              - generic [ref=f7e357]: Equipos
+            - cell "Tipo Desktop" [ref=f7e358]:
+              - text: Tipo
+              - generic [ref=f7e359]: Desktop
+            - cell "Marca / Modelo Lenovo ThinkPad T14" [ref=f7e360]
+            - cell "Costo actual $ 320.000" [ref=f7e361]
+            - cell [ref=f7e362]:
+              - text: Nº Serie
+              - code [ref=f7e363]: SERIE123456789
+            - cell "Ubicación Pozo Almonte" [ref=f7e364]
+            - cell "Estado Bueno" [ref=f7e365]:
+              - text: Estado
+              - generic [ref=f7e366]: Bueno
+            - cell [ref=f7e367]:
+              - text: Acciones
+              - button "Ver detalle" [ref=f7e368] [cursor=pointer]
+              - button "Reasignar" [ref=f7e369] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e370]: 
+                - text: Reasignar
+              - button "Editar" [ref=f7e371] [cursor=pointer]
+              - button "Eliminar" [ref=f7e372] [cursor=pointer]
+          - row [ref=f7e373]:
+            - rowheader "Soporte 2" [ref=f7e374]:
+              - generic [aria-hidden] [ref=f7e375]: 
+              - text: Soporte
+              - generic [ref=f7e376]: "2"
+          - row [ref=f7e377]:
+            - cell "Código EQ-0004" [ref=f7e378]
+            - 'cell "Responsable Sin asignar Ex equipo de: Responsable anterior Equipos" [ref=f7e379]':
+              - text: Responsable
+              - generic [ref=f7e380]:
+                - generic [ref=f7e382]: 
+                - generic [ref=f7e383]: Sin asignar
+              - generic [ref=f7e384]: "Ex equipo de: Responsable anterior"
+              - generic [ref=f7e385]: Equipos
+            - cell "Tipo Smartphone" [ref=f7e386]:
+              - text: Tipo
+              - generic [ref=f7e387]: Smartphone
+            - cell "Marca / Modelo Lenovo ThinkPad T14" [ref=f7e388]
+            - cell "Costo actual $ 320.000" [ref=f7e389]
+            - cell [ref=f7e390]:
+              - text: Nº Serie
+              - code [ref=f7e391]: SERIE123456789
+            - cell "Ubicación Bodega" [ref=f7e392]
+            - cell "Estado Bueno" [ref=f7e393]:
+              - text: Estado
+              - generic [ref=f7e394]: Bueno
+            - cell [ref=f7e395]:
+              - text: Acciones
+              - button "Ver detalle" [ref=f7e396] [cursor=pointer]
+              - button "Reasignar" [ref=f7e397] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e398]: 
+                - text: Reasignar
+              - button "Editar" [ref=f7e399] [cursor=pointer]
+              - button "Eliminar" [ref=f7e400] [cursor=pointer]
+          - row [ref=f7e401]:
+            - cell "Código EQ-0005" [ref=f7e402]
+            - 'cell "Responsable Persona con un nombre de prueba particularmente largo Ex equipo de: Responsable anterior Equipos" [ref=f7e403]':
+              - text: Responsable
+              - generic [ref=f7e404]:
+                - generic [aria-hidden] [ref=f7e405]: P
+                - generic [ref=f7e406]: Persona con un nombre de prueba particularmente largo
+              - generic [ref=f7e407]: "Ex equipo de: Responsable anterior"
+              - generic [ref=f7e408]: Equipos
+            - cell "Tipo Notebook" [ref=f7e409]:
+              - text: Tipo
+              - generic [ref=f7e410]: Notebook
+            - cell "Marca / Modelo Lenovo ThinkPad T14" [ref=f7e411]
+            - cell "Costo actual $ 320.000" [ref=f7e412]
+            - cell [ref=f7e413]:
+              - text: Nº Serie
+              - code [ref=f7e414]: SERIE123456789
+            - cell "Ubicación Faena" [ref=f7e415]
+            - cell "Estado Bueno" [ref=f7e416]:
+              - text: Estado
+              - generic [ref=f7e417]: Bueno
+            - cell [ref=f7e418]:
+              - text: Acciones
+              - button "Ver detalle" [ref=f7e419] [cursor=pointer]
+              - button "Reasignar" [ref=f7e420] [cursor=pointer]:
+                - generic [aria-hidden] [ref=f7e421]: 
+                - text: Reasignar
+              - button "Editar" [ref=f7e422] [cursor=pointer]
+              - button "Eliminar" [ref=f7e423] [cursor=pointer]
+  - text:     

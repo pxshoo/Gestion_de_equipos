@@ -1,0 +1,35 @@
+/* Movement history shares the inventory palette and surface tokens. */
+body.app-page.reassignments-page .history-dashboard-link { display: inline-flex; align-items: center; gap: 8px; color: #e4fff7; font-size: .8rem; font-weight: 600; text-decoration: none; padding: 8px 0; border-bottom: 1px solid rgba(210,255,245,.3); transition: border-color 160ms ease-out; }
+body.app-page.reassignments-page .history-dashboard-link:hover { border-color: #98f0df; }
+body.app-page.reassignments-page .history-section-title { font-size: 1.05rem; font-weight: 700; letter-spacing: -.025em; margin: 0 0 4px; color: var(--ink); }
+body.app-page.reassignments-page .history-entry { height: 100%; padding: 20px; border: 1px solid var(--panel-border); border-radius: 12px; background: linear-gradient(125deg,rgba(31,200,188,.035),transparent 65%),var(--surface-strong); box-shadow: 0 1px 2px rgba(19,42,62,.03); }
+body.app-page.reassignments-page .history-equipment { display: flex; align-items: center; gap: 12px; min-width: 0; }
+body.app-page.reassignments-page .history-equipment-icon { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; background: rgba(31,200,188,.1); color: var(--brand-dark); border: 1px solid rgba(31,200,188,.16); border-radius: 10px; }
+body.app-page.reassignments-page .history-code { color: var(--ink); font-size: .85rem; font-weight: 700; letter-spacing: -.015em; }
+body.app-page.reassignments-page .history-device { font-size: .72rem; color: var(--muted); overflow-wrap: anywhere; }
+body.app-page.reassignments-page .history-date { color: var(--muted); background: var(--app-soft); padding: 4px 8px; font-size: .68rem; font-weight: 500; border: 1px solid var(--panel-border); border-radius: 6px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.app-page.reassignments-page .history-assignment { position: relative; margin: 16px 0; padding: 12px 16px 12px 40px; background: var(--app-soft); border-radius: 8px; display: flex; flex-direction: column; gap: 8px; }
+body.app-page.reassignments-page .history-assignment > div { display: grid; grid-template-columns: 100px 1fr; gap: 8px; margin: 0 !important; overflow-wrap: anywhere; }
+body.app-page.reassignments-page .history-assignment .fw-semibold { color: var(--ink); }
+body.app-page.reassignments-page .history-assignment > div:first-of-type .fw-semibold { color: var(--brand-dark); }
+body.app-page.reassignments-page .history-transfer { position: absolute; left: 16px; top: 50%; transform: translateY(-50%) rotate(180deg); color: var(--brand-dark); }
+body.app-page.reassignments-page .history-actor { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-top: 0; border: 0; color: var(--muted); font-size: .7rem; }
+body.app-page.reassignments-page .history-actor .fw-semibold { color: var(--ink); }
+body.app-page.reassignments-page .history-filter-heading { margin-bottom: 16px; }
+body.app-page.reassignments-page .history-table-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 24px; }
+body.app-page.reassignments-page .history-result-count { border: 1px solid var(--panel-border); background: var(--app-soft); border-radius: 8px; padding: 6px 12px; color: var(--muted); font-size: .75rem; white-space: nowrap; }
+body.app-page.reassignments-page #historial-reasignaciones { scroll-margin-top: 24px; }
+body.app-page.reassignments-page .table { min-width: 900px; font-size: .8rem; }
+body.app-page.reassignments-page .table td { padding: 16px 12px; }
+body.app-page.reassignments-page .table .small { margin-top: 4px; max-width: 260px; }
+body.app-page.reassignments-page .table-responsive { border: 1px solid var(--panel-border); border-radius: 10px; }
+body.app-page.reassignments-page .empty-state { padding: 48px 24px; text-align: center; color: var(--muted); }
+body.app-page.reassignments-page :is(a,button,input):focus-visible { outline: 3px solid #27b6a8; outline-offset: 3px; }
+@media (max-width: 575px) {
+    body.app-page.reassignments-page .history-entry { padding: 16px; }
+    body.app-page.reassignments-page .history-entry > .d-flex { flex-wrap: wrap; gap: 12px !important; }
+    body.app-page.reassignments-page .history-assignment { padding-left: 32px; }
+    body.app-page.reassignments-page .history-transfer { left: 10px; }
+    body.app-page.reassignments-page .history-assignment > div { grid-template-columns: 1fr; gap: 2px; }
+    body.app-page.reassignments-page .history-table-heading { align-items: flex-start; }
+}

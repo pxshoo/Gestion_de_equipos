@@ -1,0 +1,59 @@
+/* Shared small-screen safeguards. Tables remain scrollable unless explicitly card based. */
+body.app-page .app-shell, body.app-page .card, body.app-page .card-body { min-width: 0; }
+body.app-page :is(.detail-value,.history-device,.department-name) { overflow-wrap: anywhere; }
+body.app-page .modal-dialog { margin-inline: auto; width: calc(100% - 24px); }
+body.app-page .equipo-form-modal .modal-content > form { display: flex; flex-direction: column; min-height: 0; max-height: inherit; }
+body.app-page .equipo-form-modal .modal-body { flex: 1 1 auto; min-height: 0; max-height: none; }
+body.app-page .equipo-form-modal :is(.modal-header,.modal-footer) { flex-shrink: 0; }
+@media (max-width: 991px) {
+    body.app-page .topbar > .d-flex { flex-direction: column !important; align-items: stretch !important; }
+    body.app-page .topbar .brand-logo-wrap { flex-shrink: 0; }
+    body.app-page .topbar .brand-mark { max-width: 100%; }
+    body.app-page .topbar .top-nav-links { flex: 1 1 100%; min-width: 0; }
+    body.app-page .topbar .top-nav-link { white-space: normal; }
+}
+@media (max-width: 767px) {
+    body.app-page .loader-card { flex-direction: column; max-width: calc(100vw - 32px); padding: 20px; text-align: center; }
+    body.app-page .loader-orb { max-width: 100%; }
+    body.app-page .loader-orb img { max-width: 100%; }
+    body.app-page .loader-dots { justify-content: center; }
+    body.app-page :is(.form-control,.form-select) { font-size: 16px; }
+    body.app-page :is(.btn,.top-nav-link) { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    body.app-page .theme-toggle { flex-shrink: 0; }
+    body.app-page .modal-header, body.app-page .modal-body, body.app-page .modal-footer { padding-inline: 16px !important; }
+    body.app-page .modal-content { max-height: calc(100dvh - 24px); }
+    body.app-page .modal-body { overflow-y: auto; }
+    body.app-page .modal-footer { gap: 8px; }
+    body.app-page .modal-footer .btn { flex: 1 1 calc(50% - 8px); width: auto; margin: 0; }
+    body.app-page .detail-grid { grid-template-columns: minmax(0,1fr); }
+    body.app-page .sort-toolbar { max-width: 100%; width: 100%; flex-wrap: wrap; border-radius: 12px; }
+    body.app-page .sort-toolbar-select { min-width: 0; max-width: 100%; }
+    body.app-page .sort-toolbar-submit { min-width: 44px; min-height: 44px; }
+    body.app-page .equipo-photo-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    body.app-page .equipo-photo-grid > * { min-width: 0; }
+    body.app-page .equipo-photo-grid img { height: 120px; }
+    body.app-page .overview-values { min-width: 0; }
+    body.app-page .overview-value strong { overflow-wrap: anywhere; }
+    body.app-page .inventory-overview { grid-template-columns: minmax(0,1fr); }
+    body.app-page .card-body.p-4, body.app-page .card-header.px-4 { padding-inline: 16px !important; }
+    body.app-page .table-card .card-header > .d-flex > .d-flex { width: 100%; justify-content: flex-start !important; }
+    body.app-page .inventory-equipment-table { display: block; min-width: 0; width: 100%; }
+    body.app-page .inventory-equipment-table > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    body.app-page .inventory-equipment-table > tbody { display: block; padding: 0 12px; }
+    body.app-page .inventory-equipment-table .department-row { display: block; margin: 8px 0 12px; }
+    body.app-page .inventory-equipment-table .department-row > th { display: block; padding: 12px !important; border-radius: 10px; white-space: normal; }
+    body.app-page .inventory-equipment-table .equipment-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; padding: 16px; margin-bottom: 16px; background: var(--surface-strong); border: 1px solid var(--panel-border); border-radius: 14px; box-shadow: var(--pro-shadow); }
+    body.app-page .inventory-equipment-table .equipment-row > td { display: block; padding: 0 !important; border: 0; background: transparent; min-width: 0; overflow-wrap: anywhere; font-size: .85rem; }
+    body.app-page .inventory-equipment-table .equipment-row > td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .7rem; font-weight: 500; margin-bottom: 4px; }
+    body.app-page .inventory-equipment-table .equipment-row > :is(.equipment-code,.inventory-person-cell,.table-actions) { grid-column: 1 / -1; }
+    body.app-page .inventory-equipment-table .equipment-row > td.equipment-code { font-size: 1rem; padding-bottom: 12px !important; border-bottom: 1px solid var(--panel-border); }
+    body.app-page .inventory-equipment-table .equipment-row > td.table-actions { display: flex; flex-wrap: wrap; gap: 8px; text-align: left !important; white-space: normal; padding-top: 12px !important; border-top: 1px solid var(--panel-border); }
+    body.app-page .inventory-equipment-table .equipment-row > td.table-actions::before { display: none; }
+    body.app-page .inventory-equipment-table .table-actions > .btn { flex: 1 1 calc(50% - 8px); margin: 0 !important; font-size: .78rem; }
+    body.app-page .inventory-equipment-table .inventory-person { margin-bottom: 4px; }
+}
+@media (max-width: 375px) {
+    body.app-page .topbar .top-nav-link { font-size: .65rem; padding-inline: 3px; }
+    body.app-page .topbar .btn { font-size: .7rem; }
+    body.app-page .sort-toolbar { gap: 4px; padding: 8px; }
+}

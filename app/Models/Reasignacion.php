@@ -32,6 +32,30 @@ class Reasignacion extends Model
         'fecha_reasignacion' => 'datetime',
     ];
 
+    public function getResponsableDestinoAttribute(): ?string
+    {
+        // Older imports stored the recipient in equipo_reasignado_nuevo.
+        // A later explicit assignment change takes precedence over that value.
+        if (filled($this->asignado_anterior) && $this->asignado_anterior !== $this->asignado_nuevo && filled($this->asignado_nuevo)) {
+            return $this->asignado_nuevo;
+        }
+
+        return $this->equipo_reasignado_nuevo ?: ($this->asignado_nuevo ?: null);
+    }
+
+    public function getResponsableOrigenAttribute(): ?string
+    {
+        $destino = $this->responsable_destino;
+
+        foreach ([$this->asignado_nuevo, $this->asignado_anterior, $this->equipo_reasignado_anterior] as $nombre) {
+            if (filled($nombre) && $nombre !== $destino) {
+                return $nombre;
+            }
+        }
+
+        return null;
+    }
+
     public function equipo()
     {
         return $this->belongsTo(Equipo::class);

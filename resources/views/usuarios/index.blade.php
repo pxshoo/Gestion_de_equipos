@@ -21,8 +21,10 @@
             --body-pattern: url('{{ asset('images/circuit-pattern.svg?v=' . $assetVersion) }}');
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/inventory.css?v=2') }}">
+    @include('layouts.theme-assets')
 </head>
-<body>
+<body class="app-page inventory-page">
     <div class="container-fluid py-4 app-shell">
         <div class="topbar rounded-4 p-3 mb-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
@@ -61,8 +63,8 @@
             <div class="alert alert-info">{{ session('status') }}</div>
         @endif
 
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="fw-bold mb-0">Usuarios</h2>
+        <div class="d-flex justify-content-between align-items-center page-heading">
+            <div><h2 class="fw-bold mb-0">Usuarios y permisos</h2><p>Administra el acceso al inventario y las acciones de cada persona.</p></div>
             <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#usuarioFormModal" onclick="abrirNuevoUsuario()">
                 + Nuevo usuario
             </button>
@@ -85,7 +87,7 @@
                     <tbody>
                         @foreach ($usuarios as $usuario)
                             <tr>
-                                <td class="fw-semibold">{{ $usuario->name }}</td>
+                                <td class="fw-semibold"><div class="user-name"><span class="user-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($usuario->name, 0, 1)) }}</span>{{ $usuario->name }}</div></td>
                                 <td>{{ $usuario->email }}</td>
                                 <td>
                                     @if ($usuario->isSuperAdmin())
@@ -94,9 +96,9 @@
                                         <span class="badge bg-secondary">Usuario</span>
                                     @endif
                                 </td>
-                                <td>{{ $usuario->puedeCrear() ? 'Sí' : 'No' }}</td>
-                                <td>{{ $usuario->puedeEditar() ? 'Sí' : 'No' }}</td>
-                                <td>{{ $usuario->puedeEliminar() ? 'Sí' : 'No' }}</td>
+                                <td><span class="permission {{ $usuario->puedeCrear() ? 'permission-yes' : 'permission-no' }}"><i class="bi {{ $usuario->puedeCrear() ? 'bi-check2' : 'bi-dash' }}" aria-hidden="true"></i>{{ $usuario->puedeCrear() ? 'Sí' : 'No' }}</span></td>
+                                <td><span class="permission {{ $usuario->puedeEditar() ? 'permission-yes' : 'permission-no' }}"><i class="bi {{ $usuario->puedeEditar() ? 'bi-check2' : 'bi-dash' }}" aria-hidden="true"></i>{{ $usuario->puedeEditar() ? 'Sí' : 'No' }}</span></td>
+                                <td><span class="permission {{ $usuario->puedeEliminar() ? 'permission-yes' : 'permission-no' }}"><i class="bi {{ $usuario->puedeEliminar() ? 'bi-check2' : 'bi-dash' }}" aria-hidden="true"></i>{{ $usuario->puedeEliminar() ? 'Sí' : 'No' }}</span></td>
                                 <td class="table-actions">
                                     <button
                                         type="button"
@@ -136,16 +138,16 @@
                     </div>
                     <div class="modal-body">
                         <div class="mb-3">
-                            <label class="form-label">Nombre</label>
+                            <label class="form-label" for="usuario_name">Nombre</label>
                             <input type="text" class="form-control" name="name" id="usuario_name" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Email</label>
+                            <label class="form-label" for="usuario_email">Email</label>
                             <input type="email" class="form-control" name="email" id="usuario_email" required>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label" id="usuario_password_label">Contraseña</label>
-                            <input type="password" class="form-control" name="password" id="usuario_password" minlength="8">
+                            <label class="form-label" id="usuario_password_label" for="usuario_password">Contraseña</label>
+                            <input type="password" class="form-control" name="password" id="usuario_password" minlength="8" autocomplete="new-password">
                             <div class="form-text" id="usuario_password_hint">Mínimo 8 caracteres.</div>
                         </div>
                         <div class="mb-2">
@@ -222,7 +224,7 @@
 
         function abrirEditarUsuario(usuario) {
             usuarioForm.reset();
-            usuarioForm.action = '/usuarios/' + usuario.id;
+            usuarioForm.action = @json(url('/usuarios')) + '/' + usuario.id;
             usuarioMethodField.innerHTML = '<input type="hidden" name="_method" value="PUT">';
             usuarioFormTitle.textContent = 'Editar usuario';
             document.getElementById('usuario_name').value = usuario.name ?? '';

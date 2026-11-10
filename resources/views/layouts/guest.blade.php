@@ -10,21 +10,27 @@
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
 
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+        @include('layouts.theme-assets')
     </head>
-    <body class="font-sans text-gray-900 antialiased">
+    <body class="app-page guest-page font-sans text-gray-900 antialiased">
+        @include('layouts.theme-init')
+        <button type="button" class="app-theme-switch" data-theme-switch aria-label="Cambiar tema">Cambiar tema</button>
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
             <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
+                <a href="{{ route('login') }}" class="auth-brand block">
+                    <img src="{{ asset('images/pc-logo.png') }}" alt="PC Geek" />
                 </a>
             </div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div class="auth-card w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
                 {{ $slot }}
+                <div class="mt-6 text-center text-sm">
+                    <a href="{{ route('login') }}" class="underline text-gray-600">Volver al inicio de sesión</a>
+                </div>
             </div>
         </div>
     </body>

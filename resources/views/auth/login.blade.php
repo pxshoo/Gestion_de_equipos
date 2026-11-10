@@ -376,8 +376,9 @@
             color: var(--muted);
         }
     </style>
+    @include('layouts.theme-assets')
 </head>
-<body>
+<body class="app-page app-login">
     <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" aria-pressed="false">
         <span class="toggle-track">
             <span class="toggle-thumb">
@@ -463,13 +464,14 @@
             toggleButton?.setAttribute('aria-pressed', String(isDark));
         };
 
-        const savedTheme = localStorage.getItem(THEME_KEY);
+        let savedTheme = null;
+        try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
         const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         applyTheme(savedTheme ? savedTheme === 'dark' : prefersDark);
 
         toggleButton?.addEventListener('click', () => {
             const next = !document.body.classList.contains('theme-dark');
-            localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
+            try { localStorage.setItem(THEME_KEY, next ? 'dark' : 'light'); } catch (_) {}
             applyTheme(next);
         });
     </script>

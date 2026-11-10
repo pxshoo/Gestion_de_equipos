@@ -1,0 +1,92 @@
+/* Inventory workspace: scoped to the equipment dashboard. */
+body.inventory-page {
+    --ink: #183936;
+    --muted: #617773;
+    --panel-border: #dce6e3;
+    background: #f3f6f5;
+    color: var(--ink);
+}
+.inventory-page::before, .inventory-page::after { display: none; }
+.inventory-page .app-shell { max-width: 1600px; padding-inline: 32px; }
+.inventory-page .topbar { background: var(--surface-strong); box-shadow: none; border: 1px solid var(--panel-border); }
+.inventory-page .topbar-subtitle { color: var(--muted); }
+.inventory-page .brand-logo-wrap { width: 190px; min-width: 150px; }
+.inventory-page .brand-mark { max-width: 100%; }
+.inventory-page .hero .subtle-label { color: #c8dcd4; }
+.inventory-page .hero-note { border: 0; padding-left: 0; }
+.inventory-page .hero-note::before { display: none; }
+.inventory-page .top-nav-link { border-radius: 8px; }
+.inventory-page .top-nav-link.active { background: #e6f3ed; color: #12634f; box-shadow: none; }
+.inventory-page .hero { background: #153f36; color: #fff; border: 0; box-shadow: none; overflow: hidden; }
+.inventory-page .hero::before, .inventory-page .hero::after { display: none; }
+.inventory-page .hero .card-body { padding: 32px 36px !important; }
+.inventory-page .hero h1 { font-size: clamp(1.8rem, 3.2vw, 2.8rem); letter-spacing: -.055em; line-height: 1.12; }
+.inventory-page .hero .badge { background: #c8e9d5; color: #153f36; font-weight: 600; }
+.inventory-page .hero-text-soft { color: #c8dcd4; max-width: 64ch; line-height: 1.6; }
+.inventory-page .brand-subtle { color: #c8dcd4; }
+.inventory-page .hero-kpis { gap: 0; margin-top: 24px; flex-wrap: wrap; }
+.inventory-page .hero-kpi { background: transparent; border: 0; border-radius: 0; padding: 0 28px; box-shadow: none; min-width: 120px; }
+.inventory-page .hero-kpi:first-child { padding-left: 0; }
+.inventory-page .hero-kpi + .hero-kpi { border-left: 1px solid #ffffff30; }
+.inventory-page .hero-kpi .label { color: #bed3c9; font-size: .75rem; text-transform: none; letter-spacing: 0; }
+.inventory-page .hero-kpi .value { color: #fff; font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.inventory-page .soft-card, .inventory-page .table-card { background: var(--surface-strong); border: 1px solid var(--panel-border); box-shadow: 0 3px 12px #163d3104 !important; }
+.inventory-page .subtle-label { color: var(--muted); }
+.inventory-page h5 { letter-spacing: -.025em; }
+.inventory-page .section-chip { background: #edf4f1; color: #356753; border: 0; font-weight: 500; }
+.inventory-page .btn { border-radius: 8px; font-weight: 600; font-size: .82rem; padding: .58rem .9rem; }
+.inventory-page .btn-primary { background: #216b51; border-color: #216b51; box-shadow: none; }
+.inventory-page .btn-primary:hover { background: #18543e; border-color: #18543e; }
+.inventory-page .btn-outline-secondary { color: var(--muted); border-color: var(--panel-border); }
+.inventory-page .form-control, .inventory-page .form-select { border-color: var(--panel-border); border-radius: 8px; min-height: 42px; background-color: var(--surface-strong); color: var(--ink); box-shadow: none; }
+.inventory-page .form-control:focus, .inventory-page .form-select:focus { border-color: #36876a; box-shadow: 0 0 0 3px #36876a20; }
+.inventory-page .form-label { font-size: .8rem; font-weight: 600; color: var(--ink); }
+.department-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 20px; }
+.department-total { border: 1px solid var(--panel-border); border-radius: 20px; padding: 5px 12px; font-size: .75rem; color: var(--muted); white-space: nowrap; }
+.department-grid { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 10px; }
+.department-tile { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; color: var(--ink); background: var(--surface-strong); border: 1px solid var(--panel-border); border-radius: 12px; text-decoration: none; transition: border-color .15s, background .15s; min-width: 0; }
+.department-tile:hover { color: var(--ink); border-color: #659681; background: #f1f7f3; }
+.department-tile.is-active { background: #eaf4ed; border: 1px solid #357553; box-shadow: inset 0 0 0 1px #357553; }
+.department-icon { display: grid; place-items: center; width: 32px; height: 32px; background: #eef4f0; border-radius: 9px; color: #367158; }
+.department-tile.is-active .department-icon { background: #256146; color: #fff; }
+.department-name { font-size: .82rem; font-weight: 600; min-height: 2.5em; line-height: 1.3; overflow-wrap: anywhere; }
+.department-count { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.department-count small { font-size: .7rem; color: var(--muted); font-weight: 400; }
+.department-arrow { position: absolute; right: 14px; top: 18px; color: var(--muted); font-size: .75rem; }
+.inventory-page .table thead th { background: #f5f8f6; color: var(--muted); font-size: .7rem; font-weight: 600; text-transform: none; letter-spacing: 0; padding-block: 14px; border-bottom: 1px solid var(--panel-border); white-space: nowrap; }
+.inventory-page .table tbody td { padding-block: 16px; border-bottom: 1px solid var(--panel-border); font-size: .82rem; }
+.inventory-page .table tbody tr.department-row > th { background: #edf3f0; color: #38624f; font-size: .78rem; border-bottom: 1px solid var(--panel-border); }
+.inventory-page .department-row .badge { background: #dce9e1 !important; color: #38624f !important; font-size: .7rem; }
+.inventory-page .table code { color: var(--muted); font-size: .76rem; }
+.inventory-page .table-actions .btn { padding: .38rem .58rem; font-size: .73rem; }
+.inventory-page .estado-badge { padding: 7px 10px; font-weight: 500; }
+.inventory-page .sort-toolbar { border-color: var(--panel-border); box-shadow: none; }
+.inventory-page a:focus-visible, .inventory-page button:focus-visible { outline: 3px solid #4b9374; outline-offset: 3px; }
+body.inventory-page.theme-dark { --ink: #e1ede7; --muted: #a5bcb0; --surface-strong: #142c26; --panel-border: #2c473b; background: #0d1f1a; }
+.inventory-page.theme-dark .hero { background: #1b4839; }
+.inventory-page.theme-dark .department-tile:hover, .inventory-page.theme-dark .department-tile.is-active { background: #203e30; color: var(--ink); }
+.inventory-page.theme-dark .department-icon, .inventory-page.theme-dark .section-chip { background: #254334; color: #b0d5ba; }
+body.inventory-page.theme-dark .top-nav-link.active { background: #254334; color: #c6e7d1 !important; }
+body.inventory-page.theme-dark .hero .badge { background: #c8e9d5; color: #153f36 !important; }
+.inventory-page.theme-dark .table thead th, .inventory-page.theme-dark .table tbody tr.department-row > th { background: #1c382c; color: #b6d2bf; }
+.inventory-page.theme-dark .department-row .badge { background: #2b4d39 !important; color: #c6e7d1 !important; }
+@media (max-width: 1199px) {
+    .department-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 991px) {
+    .inventory-page .app-shell { padding-inline: 18px; }
+    .inventory-page .hero .card-body { padding: 26px !important; }
+    .inventory-page .hero-kpi { padding-inline: 18px; }
+}
+@media (max-width: 575px) {
+    .inventory-page .app-shell { padding-inline: 12px; }
+    .department-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .department-tile { padding: 14px; }
+    .inventory-page .hero-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .inventory-page .hero-kpi { padding: 0; border: 0 !important; min-width: 0; }
+    .inventory-page .hero-kpi .value { font-size: 1.25rem; }
+    .inventory-page .hero h1 { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .inventory-page *, .inventory-page *::before, .inventory-page *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

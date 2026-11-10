@@ -19,24 +19,26 @@ class ReasignacionController extends Controller
                     ->orWhere('equipo_nombre', 'like', "%{$search}%")
                     ->orWhere('asignado_anterior', 'like', "%{$search}%")
                     ->orWhere('asignado_nuevo', 'like', "%{$search}%")
+                    ->orWhere('equipo_reasignado_anterior', 'like', "%{$search}%")
+                    ->orWhere('equipo_reasignado_nuevo', 'like', "%{$search}%")
                     ->orWhere('cambiado_por_nombre', 'like', "%{$search}%")
                     ->orWhere('marca', 'like', "%{$search}%")
                     ->orWhere('modelo', 'like', "%{$search}%");
             });
         }
 
-        $reasignaciones = $query->orderByDesc('fecha_reasignacion')->paginate(20)->withQueryString();
-        $ultimasReasignaciones = Reasignacion::query()
-            ->with('cambiadoPor')
+        $ultimasReasignaciones = (clone $query)
             ->orderByDesc('fecha_reasignacion')
+            ->orderByDesc('id')
             ->limit(5)
             ->get();
+        $reasignaciones = $query->orderByDesc('fecha_reasignacion')->orderByDesc('id')->paginate(20)->withQueryString();
 
         $totalReasignaciones = Reasignacion::count();
         $ultimaReasignacion = Reasignacion::orderByDesc('fecha_reasignacion')->first();
         $equiposReasignados = Reasignacion::query()->distinct('equipo_id')->count('equipo_id');
 
-        return view('reasignaciones.index', compact(
+        return view('Reasignaciones.index', compact(
             'reasignaciones',
             'ultimasReasignaciones',
             'totalReasignaciones',

@@ -22,8 +22,12 @@
             --body-pattern: url('{{ asset('images/circuit-pattern.svg?v=' . $assetVersion) }}');
         }
     </style>
+    <link rel="stylesheet" href="{{ asset('css/inventory.css?v=2') }}">
+    @include('layouts.theme-assets')
+    <link rel="stylesheet" href="{{ asset('css/dashboard-pro.css?v=1') }}">
+    <link rel="stylesheet" href="{{ asset('css/reassignments-pro.css?v=1') }}">
 </head>
-<body>
+<body class="app-page inventory-page pro-dashboard reassignments-page">
     <script>
         try {
             if (localStorage.getItem('inventario-theme') === 'dark') {
@@ -90,42 +94,29 @@
             </div>
         </div>
 
-        <div class="card hero border-0 rounded-4 p-4 mb-4 position-relative">
-            <div class="row align-items-center g-3">
-                <div class="col-lg-7">
-                    <span class="badge rounded-pill px-3 py-2 mb-2">Historial</span>
-                    <h2 class="fw-bold mb-1">Reasignaciones de equipos</h2>
-                    <p class="hero-text-soft mb-0 hero-note">
-                        Cada vez que un equipo cambia de responsable o de asignación, queda registrado aquí automáticamente.
-                    </p>
-                </div>
-                <div class="col-lg-5">
-                    <div class="hero-kpis justify-content-lg-end">
-                        <div class="hero-kpi">
-                            <div class="label">Total reasignaciones</div>
-                            <div class="value">{{ $totalReasignaciones }}</div>
-                        </div>
-                        <div class="hero-kpi">
-                            <div class="label">Equipos afectados</div>
-                            <div class="value">{{ $equiposReasignados }}</div>
-                        </div>
-                        <div class="hero-kpi">
-                            <div class="label">Última reasignación</div>
-                            <div class="value" style="font-size: .95rem;">
-                                {{ $ultimaReasignacion?->fecha_reasignacion?->format('d/m/Y H:i') ?? '—' }}
-                            </div>
-                        </div>
-                    </div>
+        <section class="inventory-overview" aria-labelledby="historyTitle">
+            <div class="overview-content">
+                <div class="overview-eyebrow"><span class="overview-mark" aria-hidden="true"></span> PC Geek <span class="overview-divider">/</span> Historial de equipos</div>
+                <h1 id="historyTitle">Cada equipo tiene<br><span>una historia.</span></h1>
+                <p>Consulta quién recibió cada equipo, de quién venía y cuándo cambió de responsable.</p>
+                <a href="{{ route('dashboard') }}" class="history-dashboard-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al inventario</a>
+            </div>
+            <div class="overview-values">
+                <div class="overview-value"><span>Total reasignaciones</span><strong>{{ number_format($totalReasignaciones, 0, ',', '.') }}</strong><small>Movimientos registrados en el inventario</small></div>
+                <div class="overview-bottom">
+                    <span><i class="bi bi-pc-display me-1" aria-hidden="true"></i> {{ $equiposReasignados }} equipos afectados</span>
+                    <span><i class="bi bi-clock-history me-1" aria-hidden="true"></i> Última reasignación: {{ $ultimaReasignacion?->fecha_reasignacion?->format('d/m/Y H:i') ?? '—' }}</span>
                 </div>
             </div>
-        </div>
+        </section>
 
         <div class="card soft-card rounded-4 mb-4">
             <div class="card-body p-4">
                 <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2 mb-3">
                     <div>
                         <div class="section-chip mb-2"><i class="bi bi-arrow-repeat"></i> Resumen rápido</div>
-                        <h5 class="fw-bold mb-1">Últimas reasignaciones</h5>
+                        <h2 class="history-section-title">Últimas reasignaciones</h2>
+                        <p class="subtle-label mb-0">Los cinco movimientos más recientes{{ $search !== '' ? ' de tu búsqueda' : '' }}.</p>
                     </div>
                     <a href="#historial-reasignaciones" class="btn btn-outline-secondary btn-sm">Ir al historial</a>
                 </div>
@@ -136,32 +127,28 @@
                     <div class="row g-3">
                         @foreach ($ultimasReasignaciones as $reasignacion)
                             <div class="col-lg-6">
-                                <div class="border rounded-4 p-3 h-100" style="background: rgba(148, 163, 184, 0.04); border-color: rgba(15, 23, 42, 0.08);">
+                                <div class="history-entry">
                                     <div class="d-flex justify-content-between gap-2 align-items-start mb-2">
                                         <div>
-                                            <div class="fw-semibold">{{ $reasignacion->equipo_nombre ?: $reasignacion->codigo_inventario }}</div>
-                                            <div class="small text-muted">{{ $reasignacion->codigo_inventario ?? 'Sin código' }}</div>
+                                            <div class="history-equipment"><span class="history-equipment-icon" aria-hidden="true"><i class="bi bi-pc-display"></i></span><div><div class="history-code">{{ $reasignacion->codigo_inventario ?? 'Sin código' }}</div><div class="history-device">{{ trim(($reasignacion->marca ?? '') . ' ' . ($reasignacion->modelo ?? '')) ?: 'Cambio de responsable' }}</div></div></div>
                                         </div>
-                                        <span class="badge text-bg-light text-dark">
+                                        <span class="history-date">
                                             {{ $reasignacion->fecha_reasignacion?->format('d/m/Y H:i') ?? '—' }}
                                         </span>
                                     </div>
-                                    <div class="small mb-1">
-                                        <span class="text-muted">Asignado:</span>
-                                        <span class="fw-semibold">{{ $reasignacion->asignado_anterior ?: '—' }}</span>
-                                        <span class="mx-1 text-muted">→</span>
-                                        <span class="fw-semibold">{{ $reasignacion->asignado_nuevo ?: '—' }}</span>
+                                    <div class="history-assignment">
+                                    <i class="bi bi-arrow-down history-transfer" aria-hidden="true"></i>
+                                    <div class="small mb-2">
+                                        <span class="text-muted">Asignado a:</span>
+                                        <span class="fw-semibold">{{ $reasignacion->responsable_destino ?: 'Sin asignar' }}</span>
                                     </div>
-                                    @if ($reasignacion->equipo_reasignado_anterior || $reasignacion->equipo_reasignado_nuevo)
-                                        <div class="small mb-1">
-                                            <span class="text-muted">Equipo reasignado:</span>
-                                            <span class="fw-semibold">{{ $reasignacion->equipo_reasignado_anterior ?: '—' }}</span>
-                                            <span class="mx-1 text-muted">→</span>
-                                            <span class="fw-semibold">{{ $reasignacion->equipo_reasignado_nuevo ?: '—' }}</span>
-                                        </div>
-                                    @endif
-                                    <div class="small">
-                                        <span class="text-muted">Realizado por:</span>
+                                    <div class="small mb-2">
+                                        <span class="text-muted">Ex equipo de:</span>
+                                        <span class="fw-semibold">{{ $reasignacion->responsable_origen ?: 'Sin registro anterior' }}</span>
+                                    </div>
+                                    </div>
+                                    <div class="history-actor">
+                                        <i class="bi bi-person-check" aria-hidden="true"></i> <span class="text-muted">Realizado por:</span>
                                         <span class="fw-semibold">{{ $reasignacion->cambiado_por_nombre ?: ($reasignacion->cambiadoPor?->name ?? 'Sistema') }}</span>
                                     </div>
                                 </div>
@@ -173,10 +160,14 @@
         </div>
 
         <div class="soft-card p-3 p-md-4 mb-4 filter-panel">
-            <form method="GET" action="{{ route('reasignaciones.index') }}" class="row g-2 align-items-center">
+            <div class="history-filter-heading"><h2 class="history-section-title">Buscar un movimiento</h2><p class="subtle-label mb-0">Encuentra un equipo o sigue el historial de una persona.</p></div>
+            <form method="GET" action="{{ route('reasignaciones.index') }}" class="row g-2 align-items-end" role="search">
+
                 <div class="col-md-8 col-lg-6">
+                    <label for="historySearch" class="form-label">Código, responsable o equipo</label>
                     <input
-                        type="text"
+                        id="historySearch"
+                        type="search"
                         name="search"
                         value="{{ $search }}"
                         class="form-control"
@@ -194,6 +185,7 @@
         </div>
 
         <div class="table-card p-3 p-md-4" id="historial-reasignaciones">
+            <div class="history-table-heading"><div><h2 class="history-section-title">Historial de movimientos</h2><p class="subtle-label mb-0">Responsables, fechas y ubicación de cada reasignación.</p></div><span class="history-result-count">{{ $reasignaciones->total() }} {{ $reasignaciones->total() === 1 ? 'registro' : 'registros' }}</span></div>
             @if ($reasignaciones->isEmpty())
                 <div class="empty-state">
                     <div class="empty-state-icon"><i class="bi bi-arrow-repeat"></i></div>
@@ -203,14 +195,15 @@
             @else
                 <div class="table-responsive">
                     <table class="table align-middle mb-0">
+                        <caption class="visually-hidden">Historial de reasignaciones de equipos y sus responsables</caption>
                         <thead>
                             <tr>
-                                <th>Fecha</th>
-                                <th>Equipo</th>
-                                <th>Asignado a</th>
-                                <th>Equipo reasignado a</th>
-                                <th>Realizado por</th>
-                                <th>Ubicación</th>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Equipo</th>
+                                <th scope="col">Asignado a</th>
+                                <th scope="col">Ex equipo de</th>
+                                <th scope="col">Realizado por</th>
+                                <th scope="col">Ubicación</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -228,28 +221,8 @@
                                             @endif
                                         </div>
                                     </td>
-                                    <td>
-                                        <div class="small">
-                                            @if ($reasignacion->asignado_anterior)
-                                                <span class="text-muted">{{ $reasignacion->asignado_anterior }}</span>
-                                                <span class="reasignacion-arrow mx-1">→</span>
-                                            @endif
-                                            <span class="fw-semibold">{{ $formatValue($reasignacion->asignado_nuevo) }}</span>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        @if ($reasignacion->equipo_reasignado_anterior || $reasignacion->equipo_reasignado_nuevo)
-                                            <div class="small">
-                                                @if ($reasignacion->equipo_reasignado_anterior)
-                                                    <span class="text-muted">{{ $reasignacion->equipo_reasignado_anterior }}</span>
-                                                    <span class="reasignacion-arrow mx-1">→</span>
-                                                @endif
-                                                <span class="fw-semibold">{{ $formatValue($reasignacion->equipo_reasignado_nuevo) }}</span>
-                                            </div>
-                                        @else
-                                            <span class="text-muted small">—</span>
-                                        @endif
-                                    </td>
+                                    <td><span class="fw-semibold">{{ $reasignacion->responsable_destino ?: 'Sin asignar' }}</span></td>
+                                    <td><span class="text-muted">{{ $reasignacion->responsable_origen ?: 'Sin registro anterior' }}</span></td>
                                     <td>
                                         <div class="fw-semibold">{{ $formatValue($reasignacion->cambiado_por_nombre ?: ($reasignacion->cambiadoPor?->name ?? 'Sistema')) }}</div>
                                         <div class="small text-muted">

@@ -1,0 +1,3 @@
+- generic [ref=e2]:
+  - text: Fotos
+  - button "Fotos" [ref=e3]
