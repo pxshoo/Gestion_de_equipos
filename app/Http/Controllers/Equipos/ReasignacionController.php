@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Equipos;
+
+use App\Http\Controllers\Controller;
 
 use App\Models\Reasignacion;
 use Illuminate\Http\Request;

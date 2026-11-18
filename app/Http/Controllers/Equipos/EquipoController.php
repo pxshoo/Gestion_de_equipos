@@ -1,6 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Equipos;
+
+use App\Http\Controllers\Controller;
 
 use App\Exports\EquiposExport;
 use App\Http\Requests\FiltrarEquiposRequest;

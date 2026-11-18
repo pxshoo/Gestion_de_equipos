@@ -18,7 +18,7 @@ web
 
 ## Product Purpose
 
-PcgeekHub reúne módulos de gestión de equipos y gestión de
+Escanleon reúne módulos de gestión de equipos y gestión de
 postulaciones bajo una misma plataforma. El contexto cubre toda la aplicación; la prioridad actual de
 trabajo es el módulo ATS de Recursos Humanos y su portal público.
 
@@ -72,11 +72,11 @@ original de sus CV.
 
 ## Brand Commitments
 
-- Nombre de producto confirmado: PcgeekHub. Gestión de equipos y Recursos
+- Nombre de producto confirmado: Escanleon. Gestión de equipos y Recursos
   Humanos son módulos de la plataforma, preparada para incorporar otras áreas.
 - RRHH utiliza la marca Escanor en su administración, portal público, fichas,
   cargas y exportaciones. El selector de módulos y las páginas generales internas
-  conservan PcgeekHub como nombre de la plataforma.
+  conservan Escanleon como nombre de la plataforma.
 - Conservar los logos y la mascota de león aportados por el usuario y la
   paleta existente. Los nombres históricos de los archivos de imagen no
   determinan el nombre visible de la marca.

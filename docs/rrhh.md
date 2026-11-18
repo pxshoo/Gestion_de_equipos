@@ -175,7 +175,7 @@ real al PHP del dominio y a la aplicación (el segundo plano es necesario para
 completar la extracción; la recepción sigue funcionando si el worker está parado):
 
 ```sh
-* * * * * /usr/bin/flock -n /home/TU_USUARIO/rrhh-worker.lock /RUTA/AL/PHP /home/TU_USUARIO/gestion_equipos/artisan queue:work database --queue=rrhh --stop-when-empty --max-time=80 --tries=3 --timeout=75 >> /home/TU_USUARIO/gestion_equipos/storage/logs/rrhh-worker.log 2>&1
+* * * * * /usr/bin/flock -n /home/TU_USUARIO/rrhh-worker.lock /RUTA/AL/PHP /home/TU_USUARIO/Escanleon/artisan queue:work database --queue=rrhh --stop-when-empty --max-time=80 --tries=3 --timeout=75 >> /home/TU_USUARIO/Escanleon/storage/logs/rrhh-worker.log 2>&1
 ```
 
 Aplicar migraciones antes de iniciar el worker. Tras desplegar cambios o editar

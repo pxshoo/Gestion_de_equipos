@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "name": "advanced criteria closed by default",
+      "passed": true
+    },
+    {
+      "name": "one status control",
+      "passed": true
+    },
+    {
+      "name": "all advanced groups visible",
+      "passed": true
+    },
+    {
+      "name": "no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "dark text contrast",
+      "passed": true
+    },
+    {
+      "name": "search submits all common filters",
+      "passed": true
+    },
+    {
+      "name": "Excel respects filters",
+      "passed": true
+    },
+    {
+      "name": "new position published and list opens",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript errors",
+      "passed": true
+    }
+  ],
+  "geometry": [
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "overflow": false
+    }
+  ],
+  "contrast": [
+    {
+      "selector": ".hr-positions-header h2",
+      "ratio": 9.00775872052563
+    },
+    {
+      "selector": ".hr-positions-header p",
+      "ratio": 7.383056164067558
+    },
+    {
+      "selector": ".hr-portal-link",
+      "ratio": 9.00775872052563
+    },
+    {
+      "selector": ".hr-position-count",
+      "ratio": 11.648665069151926
+    },
+    {
+      "selector": ".hr-search-main .hr-muted",
+      "ratio": 6.489830732432793
+    },
+    {
+      "selector": ".hr-export-help",
+      "ratio": 8.120108981561378
+    },
+    {
+      "selector": ".hr-position-action-publish",
+      "ratio": 6.928845864738918
+    },
+    {
+      "selector": ".hr-processing-panel .hr-muted",
+      "ratio": 7.242951137473894
+    }
+  ],
+  "errors": []
+}

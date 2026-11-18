@@ -149,24 +149,24 @@ class RrhhTest extends TestCase
             ->get(route('rrhh.index'))->assertOk();
     }
 
-    public function test_rrhh_usa_escanor_y_las_paginas_generales_conservan_pcgeekhub(): void
+    public function test_rrhh_usa_escanor_y_las_paginas_generales_usan_escanleon(): void
     {
-        config(['app.name' => 'PcgeekHub', 'rrhh.brand_name' => 'Escanor']);
+        config(['app.name' => 'Escanleon', 'rrhh.brand_name' => 'Escanor']);
         $this->get(route('rrhh.postular'))->assertOk()
             ->assertSee('Postula a nuestro equipo | Escanor')
             ->assertSee('Logo de Escanor')->assertSee('Escanor · Trabaja con nosotros')
-            ->assertDontSee('PcgeekHub');
+            ->assertDontSee('Escanleon');
         $this->actingAs(User::factory()->create(['is_super_admin' => true]));
         $this->get(route('rrhh.index'))->assertOk()
             ->assertSee('Recursos Humanos | Escanor')
             ->assertSee('aria-label="Escanor, inicio"', false)
-            ->assertSee('Escanor · Recursos Humanos')->assertDontSee('PcgeekHub');
+            ->assertSee('Escanor · Recursos Humanos')->assertDontSee('Escanleon');
         $this->get(route('plataformas.index'))->assertOk()
-            ->assertSee('Tus plataformas | PcgeekHub')
-            ->assertSee('aria-label="PcgeekHub, inicio"', false);
+            ->assertSee('Tus plataformas | Escanleon')
+            ->assertSee('aria-label="Escanleon, inicio"', false);
         $this->get(route('profile.edit'))->assertOk()
-            ->assertSee('Mi perfil | PcgeekHub')
-            ->assertSee('aria-label="PcgeekHub, inicio"', false);
+            ->assertSee('Mi perfil | Escanleon')
+            ->assertSee('aria-label="Escanleon, inicio"', false);
     }
 
     public function test_dashboard_pagina_y_cuenta_seis_meses_incluido_cambio_de_ano(): void
