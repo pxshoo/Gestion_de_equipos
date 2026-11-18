@@ -2,18 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\Hash;
 
 class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@admin.com',
-            'password' => Hash::make('12345678'),
-        ]);
+        // Accounts must be provisioned explicitly; never seed a known password.
+        $this->command?->warn('No se crean usuarios con credenciales predeterminadas. Usa php artisan security:create-admin correo@dominio.cl.');
     }
 }

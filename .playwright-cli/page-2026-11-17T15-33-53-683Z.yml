@@ -1,0 +1,41 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status:
+      - generic: PcgeekHub
+      - generic: Cargando tu espacio…
+  - generic [ref=e2]:
+    - navigation "Navegación principal" [ref=e3]:
+      - generic [ref=e5]:
+        - link "PcgeekHub, inicio" [ref=e6] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/plataformas
+          - generic [ref=e7]: PcgeekHub
+        - generic "Secciones principales" [ref=e8]:
+          - link "Plataformas" [ref=e9] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/plataformas
+          - link "Recursos Humanos" [ref=e16] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh
+        - generic [ref=e23]:
+          - link "Gestión de equipos" [ref=e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/dashboard
+          - button "Cambiar tema" [ref=e28] [cursor=pointer]
+          - button "Francisco González" [ref=e34] [cursor=pointer]
+    - main [ref=e42]:
+      - generic [ref=e43]:
+        - generic [ref=e44]:
+          - heading "¿Dónde quieres trabajar?" [level=1] [ref=e45]
+          - paragraph [ref=e46]: Hola, Francisco. Elige una plataforma para continuar. Puedes cambiar cuando lo necesites.
+        - generic [ref=e47]:
+          - link [ref=e48] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/dashboard
+            - generic [ref=e52]:
+              - heading "Gestión de equipos" [level=2] [ref=e53]
+              - paragraph [ref=e54]: Consulta el inventario, administra equipos y revisa sus asignaciones.
+            - generic [ref=e55]: Ir a Gestión de equipos
+          - link [ref=e58] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh
+            - generic [ref=e65]:
+              - heading "Reclutamiento y selección" [level=2] [ref=e66]
+              - paragraph [ref=e67]: Revisa postulaciones, conoce a los candidatos y da seguimiento a la selección.
+            - generic [ref=e68]: Ir a Recursos Humanos
+        - link "Administrar usuarios y accesos" [ref=e71] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/usuarios

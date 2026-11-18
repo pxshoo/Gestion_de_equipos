@@ -9,6 +9,7 @@ class ReasignacionController extends Controller
 {
     public function index(Request $request)
     {
+        $request->validate(['search' => ['nullable', 'string', 'max:255']]);
         $search = trim((string) $request->query('search', ''));
 
         $query = Reasignacion::query()->with('cambiadoPor');

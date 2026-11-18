@@ -1,0 +1,252 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - status:
+      - generic: PcgeekHub
+      - generic: Cargando tu espacio…
+  - generic [ref=e2]:
+    - navigation "Navegación principal" [ref=e3]:
+      - generic [ref=e5]:
+        - link "PcgeekHub, inicio" [ref=e6] [cursor=pointer]:
+          - /url: http://127.0.0.1:8014/plataformas
+          - generic [ref=e7]: PcgeekHub
+        - generic "Secciones principales" [ref=e8]:
+          - link "Plataformas" [ref=e9] [cursor=pointer]:
+            - /url: http://127.0.0.1:8014/plataformas
+          - link "Recursos Humanos" [ref=e16] [cursor=pointer]:
+            - /url: http://127.0.0.1:8014/rrhh
+        - generic [ref=e23]:
+          - link "Gestión de equipos" [ref=e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8014/dashboard
+          - button "Cambiar tema" [ref=e28] [cursor=pointer]
+          - button "Francisco Demo" [ref=e34] [cursor=pointer]
+    - main [ref=e42]:
+      - generic [ref=e44]:
+        - region "¡Hola, Francisco!" [ref=e45]:
+          - generic [ref=e47]:
+            - heading "¡Hola, Francisco!" [level=1] [ref=e48]
+            - paragraph [ref=e49]: Te damos la bienvenida a Recursos Humanos. Revisa las postulaciones y acompaña el próximo paso de tu equipo.
+            - generic [ref=e50]:
+              - link "Ver portal de postulaciones" [ref=e51] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/postular
+              - generic [ref=e55]:
+                - strong [ref=e56]: "1"
+                - text: postulaciones en total
+          - navigation "Filtrar por estado del candidato" [ref=e58]:
+            - link "Nuevo 1" [ref=e59] [cursor=pointer]:
+              - /url: http://127.0.0.1:8014/rrhh?status=nuevo
+              - generic [ref=e60]: Nuevo
+              - generic [ref=e61]: "1"
+            - link "Entrevista 0" [ref=e62] [cursor=pointer]:
+              - /url: http://127.0.0.1:8014/rrhh?status=entrevista
+              - generic [ref=e63]: Entrevista
+              - generic [ref=e64]: "0"
+            - link "Contratado 0" [ref=e65] [cursor=pointer]:
+              - /url: http://127.0.0.1:8014/rrhh?status=contratado
+              - generic [ref=e66]: Contratado
+              - generic [ref=e67]: "0"
+            - link "Rechazado 0" [ref=e68] [cursor=pointer]:
+              - /url: http://127.0.0.1:8014/rrhh?status=rechazado
+              - generic [ref=e69]: Rechazado
+              - generic [ref=e70]: "0"
+        - generic [ref=e71]:
+          - region "Postulaciones de los últimos 6 meses" [ref=e72]:
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=e75]
+                - paragraph [ref=e76]: Resumen general. Los filtros se aplican al listado y al Excel.
+                - navigation "Agrupar postulaciones" [ref=e77]:
+                  - link "Día" [ref=e78] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8014/rrhh?chart_period=day#postulaciones-title
+                  - link "Mes" [ref=e79] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8014/rrhh?chart_period=month#postulaciones-title
+                  - link "Año" [ref=e80] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8014/rrhh?chart_period=year#postulaciones-title
+              - generic [ref=e81]: 1 CV en el período
+            - generic [ref=e82]:
+              - img "Postulaciones de los últimos 6 meses. Consulta también la tabla de datos." [ref=e84]
+              - group [ref=e85]:
+                - generic "Ver datos mensuales" [ref=e86] [cursor=pointer]
+          - complementary "Estado de los CV" [ref=e89]:
+            - generic [ref=e90]:
+              - heading "Estado de los CV" [level=2] [ref=e91]
+              - paragraph [ref=e92]: Resumen general de la extracción.
+            - generic [ref=e93]:
+              - link "Listos para revisión 1" [ref=e94] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?processing=completed
+                - generic [ref=e98]: Listos para revisión
+                - strong [ref=e99]: "1"
+              - link "En espera 0" [ref=e100] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?processing=pending
+                - generic [ref=e105]: En espera
+                - strong [ref=e106]: "0"
+              - link "En proceso 0" [ref=e107] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?processing=processing
+                - generic [ref=e114]: En proceso
+                - strong [ref=e115]: "0"
+              - link "Requieren atención 0" [ref=e116] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?processing=failed
+                - generic [ref=e121]: Requieren atención
+                - strong [ref=e122]: "0"
+            - paragraph [ref=e123]: Revisa las postulaciones pendientes o abre el CV original para contrastar los datos.
+        - region "Cargos para postular" [ref=e124]:
+          - generic [ref=e125]:
+            - generic [ref=e126]:
+              - generic [ref=e127]:
+                - heading "Cargos para postular" [level=2] [ref=e128]
+                - paragraph [ref=e133]: Agrega un cargo para publicarlo en el formulario del postulante.
+              - link "Ver portal (abre en otra pestaña)" [ref=e134] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/postular
+                - text: Ver portal
+                - generic [ref=e138]: (abre en otra pestaña)
+            - generic [ref=e139]:
+              - generic [ref=e140]: Nombre del cargo
+              - generic [ref=e141]:
+                - generic [ref=e142]:
+                  - textbox "Nombre del cargo" [ref=e143]:
+                    - /placeholder: "Ej.: Analista de soporte TI"
+                  - paragraph [ref=e144]: Se publicará de inmediato. Máximo 120 caracteres.
+                - button "Agregar cargo" [ref=e145] [cursor=pointer]
+            - group [ref=e150]:
+              - generic "Administrar cargos 4 publicados · 4 en total" [ref=e151] [cursor=pointer]
+        - region "Filtros de candidatos" [ref=e155]:
+          - generic [ref=e156]:
+            - heading "Filtros de candidatos" [level=2] [ref=e157]
+            - paragraph [ref=e158]: Encuentra perfiles por habilidades, formación y experiencia.
+            - search "Filtrar candidatos" [ref=e159]:
+              - generic [ref=e160]: Buscar candidatos y habilidades
+              - generic [ref=e161]:
+                - textbox "Buscar candidatos y habilidades" [ref=e163]:
+                  - /placeholder: Nombre, Python, Power BI, empatía…
+                - button "Aplicar filtros" [ref=e164] [cursor=pointer]
+              - paragraph [ref=e165]: Busca coincidencias parciales en nombres, cargos de postulación, formación, habilidades y certificaciones.
+              - generic [ref=e166]:
+                - text: Cargo de postulación
+                - combobox "Cargo de postulación" [ref=e167]:
+                  - option "Todos los cargos" [selected]
+                  - option "Practicante de Informática"
+                  - option "Practicante de Electricidad"
+                  - option "Practicante de Administración"
+                  - option "Practicante de Planificación y Proyectos"
+                  - option "Sin cargo indicado"
+              - group [ref=e168]:
+                - generic "Filtros avanzados Mostrar filtros" [ref=e169] [cursor=pointer]:
+                  - generic [ref=e170]: Filtros avanzados
+                  - generic [ref=e172]: Mostrar filtros
+                - option "Todas" [selected]
+                - option "Con certificaciones"
+                - option "Sin certificaciones informadas"
+                - option "Pendiente de extracción"
+                - option "Todos" [selected]
+                - option "Nuevo"
+                - option "Entrevista"
+                - option "Contratado"
+                - option "Rechazado"
+                - option "Todos" [selected]
+                - option "En espera"
+                - option "Procesando"
+                - option "Completada"
+                - option "Con error"
+            - generic [ref=e176]:
+              - generic "Filtros aplicados" [ref=e177]:
+                - paragraph [ref=e178]: Mostrando todas las postulaciones.
+              - generic [ref=e179]:
+                - link "Actualizar resultados" [ref=e180] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8014/rrhh
+                - link "Exportar a Excel" [ref=e186] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8014/rrhh/candidatos/export
+            - paragraph [ref=e190]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+        - region "Postulantes" [ref=e191]:
+          - generic [ref=e193]:
+            - generic [ref=e194]:
+              - heading "Postulantes" [level=2] [ref=e195]
+              - paragraph [ref=e196]: Revisa los CV y actualiza el estado de cada postulación.
+            - generic [ref=e197]: 1 en total
+          - generic [ref=e198]:
+            - generic [ref=e199]:
+              - paragraph [ref=e200]: Explorar por cargo
+              - link "Todos los cargos (1)" [ref=e201] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh#candidatos-title
+            - navigation "Cargos de postulación" [ref=e202]:
+              - link "Practicante de Informática 1" [ref=e203] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?applied_position=informatica#candidatos-title
+                - generic [ref=e204]: Practicante de Informática
+                - strong [ref=e205]: "1"
+              - link "Practicante de Electricidad 0" [ref=e206] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?applied_position=electricidad#candidatos-title
+                - generic [ref=e207]: Practicante de Electricidad
+                - strong [ref=e208]: "0"
+              - link "Practicante de Administración 0" [ref=e209] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?applied_position=administracion#candidatos-title
+                - generic [ref=e210]: Practicante de Administración
+                - strong [ref=e211]: "0"
+              - link "Practicante de Planificación y Proyectos 0" [ref=e212] [cursor=pointer]:
+                - /url: http://127.0.0.1:8014/rrhh?applied_position=planificacion_proyectos#candidatos-title
+                - generic [ref=e213]: Practicante de Planificación y Proyectos
+                - strong [ref=e214]: "0"
+            - paragraph [ref=e216]: Los totales respetan los demás filtros e incluyen todas las páginas.
+          - region "Practicante de Informática" [ref=e217]:
+            - generic [ref=e218]:
+              - heading "Practicante de Informática" [level=3] [ref=e219]
+              - generic [ref=e224]: 1 postulaciones
+            - 'region "Postulantes: Practicante de Informática" [ref=e225]':
+              - article [ref=e226]:
+                - generic [ref=e227]:
+                  - generic [ref=e228]:
+                    - generic [aria-hidden] [ref=e229]: AE
+                    - generic [ref=e230]:
+                      - heading "Ana Ejemplo" [level=4] [ref=e231]
+                      - paragraph [ref=e232]:
+                        - generic [ref=e235]: Postulación del 17/11/2026
+                  - generic [ref=e236]:
+                    - generic [ref=e237]: Estado de Ana Ejemplo
+                    - generic [ref=e240]: Nuevo
+                    - combobox "Estado de Ana Ejemplo" [ref=e243] [cursor=pointer]:
+                      - option "Nuevo" [selected]
+                      - option "Entrevista"
+                      - option "Contratado"
+                      - option "Rechazado"
+                - generic [ref=e244]:
+                  - paragraph [ref=e245]:
+                    - generic [ref=e250]: Practicante de Informática
+                  - generic [ref=e251]:
+                    - paragraph [ref=e252]:
+                      - generic [ref=e256]: demo@example.com
+                    - paragraph [ref=e257]:
+                      - generic [ref=e260]: Sin teléfono informado
+                - region "Perfil de Ana Ejemplo" [ref=e261]:
+                  - generic [ref=e262]:
+                    - paragraph [ref=e263]:
+                      - generic [ref=e268]: 6 meses
+                    - paragraph [ref=e269]:
+                      - generic "Formación de ejemplo" [ref=e273]
+                - generic [ref=e274]:
+                  - region "Habilidades técnicas" [ref=e275]:
+                    - heading "Habilidades técnicas 1" [level=4] [ref=e276]:
+                      - generic [ref=e277]: Habilidades técnicas
+                      - generic [ref=e282]: "1"
+                    - list [ref=e283]:
+                      - listitem [ref=e284]:
+                        - generic [ref=e285]: Excel
+                  - region "Habilidades blandas" [ref=e286]:
+                    - heading "Habilidades blandas 0" [level=4] [ref=e287]:
+                      - generic [ref=e288]: Habilidades blandas
+                      - generic [ref=e294]: "0"
+                    - list [ref=e295]:
+                      - listitem [ref=e296]: No informadas
+                  - region "Certificaciones" [ref=e297]:
+                    - heading "Certificaciones 0" [level=4] [ref=e298]:
+                      - generic [ref=e299]: Certificaciones
+                      - generic [ref=e303]: "0"
+                    - list [ref=e304]:
+                      - listitem [ref=e305]: No informadas
+                - generic [ref=e306]:
+                  - generic [ref=e307]:
+                    - button "Ver detalles de Ana Ejemplo" [ref=e308] [cursor=pointer]:
+                      - generic [ref=e312]: Ver detalles
+                    - link "Ver CV de Ana Ejemplo (abre en otra pestaña)" [ref=e315] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8014/rrhh/candidatos/1/cv
+                      - generic [ref=e319]: Ver CV original
+                  - button "Eliminar postulación" [ref=e325] [cursor=pointer]
+        - generic [ref=e329]:
+          - generic [ref=e330]: PcgeekHub · Recursos Humanos
+          - generic [ref=e334]: La revisión de cada postulación está a cargo de tu equipo.

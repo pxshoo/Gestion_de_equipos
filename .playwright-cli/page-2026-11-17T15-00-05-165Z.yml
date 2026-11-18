@@ -1,0 +1,16 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Escanor, inicio" [ref=e4] [cursor=pointer]:
+        - /url: http://127.0.0.1:8011/rrhh
+        - generic [ref=e5]: Escanor
+      - button "Cambiar tema" [ref=e6] [cursor=pointer]
+  - main [ref=e11]:
+    - region "No tienes acceso a esta sección" [ref=e12]:
+      - heading "No tienes acceso a esta sección" [level=1] [ref=e17]
+      - paragraph [ref=e18]: Tu cuenta no tiene permiso para abrir esta página. Vuelve al inicio para continuar con las plataformas que tienes disponibles.
+      - paragraph [ref=e19]: Si necesitas este acceso, solicítalo al superadministrador.
+      - generic [ref=e20]:
+        - link "Volver al inicio" [ref=e21] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/rrhh
+        - button "Cerrar sesión" [ref=e25] [cursor=pointer]

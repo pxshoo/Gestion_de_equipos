@@ -18,8 +18,8 @@
                     <tr>
                         <td style="padding: 28px;">
                             <p style="margin:0 0 16px; color:#0f172a; font-size:15px;">
-                                Hola <strong>{{ $nombre }}</strong>, se ha creado una cuenta para ti en el sistema de gestión de inventario TI.
-                                A continuación encontrarás tus credenciales de acceso:
+                                Hola <strong>{{ $nombre }}</strong>, se ha creado una cuenta para ti en {{ config('app.name') }}.
+                                Usa el enlace de este correo para elegir tu contraseña y acceder a las plataformas que te hayan asignado.
                             </p>
 
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; margin-bottom:20px;">
@@ -27,23 +27,19 @@
                                     <td style="padding:14px 18px; font-size:14px; color:#475569; width:40%;">Usuario / Correo</td>
                                     <td style="padding:14px 18px; font-size:14px; color:#0f172a; font-weight:bold;">{{ $email }}</td>
                                 </tr>
-                                <tr>
-                                    <td style="padding:14px 18px; font-size:14px; color:#475569; border-top:1px solid #e2e8f0;">Contraseña temporal</td>
-                                    <td style="padding:14px 18px; font-size:14px; color:#0f172a; font-weight:bold; border-top:1px solid #e2e8f0;">{{ $passwordTemporal }}</td>
-                                </tr>
                             </table>
 
                             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff7ed; border:1px solid #fed7aa; border-radius:8px; margin-bottom:20px;">
                                 <tr>
                                     <td style="padding:14px 18px; font-size:13px; color:#9a3412;">
-                                        <strong>Recomendación de seguridad:</strong> por tu seguridad, cambia esta contraseña temporal apenas inicies sesión por primera vez.
+                                        Este enlace es personal, solo puede utilizarse una vez y vence en {{ config('auth.passwords.users.expire', 60) }} minutos. Si vence, solicita otro desde «Olvidé mi contraseña».
                                     </td>
                                 </tr>
                             </table>
 
                             <p style="text-align:center; margin: 24px 0;">
-                                <a href="{{ config('app.url') }}" style="background:#0e6f6a; color:#ffffff; text-decoration:none; padding:12px 28px; border-radius:8px; font-size:14px; font-weight:bold; display:inline-block;">
-                                    Ingresar al sistema
+                                <a href="{{ $resetUrl }}" style="background:#0e6f6a; color:#ffffff; text-decoration:none; padding:12px 28px; border-radius:8px; font-size:14px; font-weight:bold; display:inline-block;">
+                                    Elegir mi contraseña
                                 </a>
                             </p>
 

@@ -1,0 +1,201 @@
+- generic [ref=f2e2]:
+  - navigation [ref=f2e3]:
+    - generic [ref=f2e5]:
+      - generic [ref=f2e6]:
+        - link "Escanor, inicio de Recursos Humanos" [ref=f2e8] [cursor=pointer]:
+          - /url: http://127.0.0.1:8017/rrhh
+          - img "Logo de Escanor" [ref=f2e9]
+          - generic [ref=f2e10]: Escanor
+        - generic [ref=f2e11]:
+          - link "Dashboard" [ref=f2e12] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/dashboard
+          - link "Escaleon" [ref=f2e13] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+          - link "Recursos Humanos" [ref=f2e14] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh
+      - button "Cambiar tema" [ref=f2e15] [cursor=pointer]
+      - button "Equipo RRHH" [ref=f2e19] [cursor=pointer]
+  - main [ref=f2e24]:
+    - generic [ref=f2e26]:
+      - region "Recursos Humanos" [ref=f2e27]:
+        - generic [ref=f2e29]:
+          - generic [ref=f2e30]: Escanor · Selección de talento
+          - heading "Recursos Humanos" [level=1] [ref=f2e34]
+          - paragraph [ref=f2e35]: Conoce cada perfil y acompaña el próximo paso de tu equipo.
+          - generic [ref=f2e36]:
+            - link "Ver portal de postulaciones" [ref=f2e37] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/postular
+            - generic [ref=f2e40]:
+              - strong [ref=f2e41]: "2"
+              - text: postulaciones en total
+        - navigation "Filtrar por estado del candidato" [ref=f2e43]:
+          - link "Nuevo 1" [ref=f2e44] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=nuevo
+            - generic [ref=f2e45]: Nuevo
+            - generic [ref=f2e47]: "1"
+          - link "Entrevista 1" [ref=f2e50] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=entrevista
+            - generic [ref=f2e51]: Entrevista
+            - generic [ref=f2e53]: "1"
+          - link "Contratado 0" [ref=f2e56] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=contratado
+            - generic [ref=f2e57]: Contratado
+            - generic [ref=f2e59]: "0"
+          - link "Rechazado 0" [ref=f2e62] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=rechazado
+            - generic [ref=f2e63]: Rechazado
+            - generic [ref=f2e65]: "0"
+      - generic [ref=f2e68]:
+        - region "Postulaciones de los últimos 6 meses" [ref=f2e69]:
+          - generic [ref=f2e70]:
+            - generic [ref=f2e75]:
+              - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=f2e76]
+              - paragraph [ref=f2e77]: Resumen general. Los filtros se aplican al listado y al Excel.
+            - generic [ref=f2e78]: 2 CV en el período
+          - generic [ref=f2e79]:
+            - img "Postulaciones por mes. Consulta también la tabla de datos mensuales." [ref=f2e81]
+            - group [ref=f2e82]:
+              - generic "Ver datos mensuales" [ref=f2e83] [cursor=pointer]
+        - complementary "Estado de los CV" [ref=f2e86]:
+          - generic [ref=f2e87]:
+            - heading "Estado de los CV" [level=2] [ref=f2e88]
+            - paragraph [ref=f2e91]: Resumen general de la extracción.
+          - generic [ref=f2e92]:
+            - link "Listos para revisión 1" [ref=f2e93] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=completed
+              - generic [ref=f2e97]: Listos para revisión
+              - strong [ref=f2e98]: "1"
+            - link "En espera 1" [ref=f2e101] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=pending
+              - generic [ref=f2e106]: En espera
+              - strong [ref=f2e107]: "1"
+            - link "En proceso 0" [ref=f2e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=processing
+              - generic [ref=f2e114]: En proceso
+              - strong [ref=f2e115]: "0"
+            - link "Requieren atención 0" [ref=f2e118] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=failed
+              - generic [ref=f2e122]: Requieren atención
+              - strong [ref=f2e123]: "0"
+          - paragraph [ref=f2e126]: Revisa las postulaciones pendientes o abre el CV original para contrastar los datos.
+      - region "Candidatos 2 en total" [ref=f2e127]:
+        - generic [ref=f2e128]:
+          - generic [ref=f2e134]:
+            - heading "Candidatos 2 en total" [level=2] [ref=f2e135]:
+              - text: Candidatos
+              - generic [ref=f2e136]: 2 en total
+            - paragraph [ref=f2e137]: Revisa los CV y actualiza el estado de cada postulación.
+          - search "Filtrar candidatos" [ref=f2e138]:
+            - generic [ref=f2e139]: Buscar candidatos y habilidades
+            - generic [ref=f2e140]:
+              - textbox "Buscar candidatos y habilidades" [ref=f2e142]:
+                - /placeholder: Nombre, Python, Power BI, empatía…
+              - button "Aplicar filtros" [ref=f2e143] [cursor=pointer]
+            - paragraph [ref=f2e144]: Busca coincidencias parciales en nombres, formación, habilidades y certificaciones. Combina los filtros para precisar tu selección.
+            - group [ref=f2e145]:
+              - generic "Filtros avanzados Desplegar / plegar" [ref=f2e146] [cursor=pointer]:
+                - generic [ref=f2e147]: Filtros avanzados
+                - generic [ref=f2e150]: Desplegar / plegar
+              - option "Todas" [selected]
+              - option "Con certificaciones"
+              - option "Sin certificaciones informadas"
+              - option "Pendiente de extracción"
+              - option "Todos" [selected]
+              - option "Nuevo"
+              - option "Entrevista"
+              - option "Contratado"
+              - option "Rechazado"
+              - option "Todos" [selected]
+              - option "En espera"
+              - option "Procesando"
+              - option "Completada"
+              - option "Con error"
+          - generic [ref=f2e154]:
+            - generic "Filtros aplicados" [ref=f2e155]:
+              - paragraph [ref=f2e156]: Mostrando todas las postulaciones.
+            - generic [ref=f2e157]:
+              - link "Actualizar resultados" [ref=f2e158] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh
+              - link "Exportar a Excel" [ref=f2e161] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh/candidatos/export
+          - paragraph [ref=f2e164]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+        - region "Listado de candidatos" [ref=f2e165]:
+          - table "Candidatos, contacto, perfil, habilidades y estado de selección" [ref=f2e166]:
+            - caption [ref=f2e167]: Candidatos, contacto, perfil, habilidades y estado de selección
+            - rowgroup [ref=f2e168]:
+              - row [ref=f2e169]:
+                - columnheader "Candidato" [ref=f2e170]
+                - columnheader "Perfil" [ref=f2e171]
+                - columnheader "Habilidades técnicas" [ref=f2e172]
+                - columnheader "Habilidades blandas" [ref=f2e173]
+                - columnheader "Certificaciones" [ref=f2e174]
+                - columnheader "Seguimiento" [ref=f2e175]
+            - rowgroup [ref=f2e176]:
+              - row [ref=f2e177]:
+                - rowheader "Ana Ejemplo ana@example.com +56 9 1234 5678" [ref=f2e178]:
+                  - generic [ref=f2e179]:
+                    - generic [aria-hidden] [ref=f2e180]: AE
+                    - generic [ref=f2e181]: Ana Ejemplo
+                  - generic [ref=f2e182]:
+                    - paragraph [ref=f2e183]: ana@example.com
+                    - paragraph [ref=f2e184]: +56 9 1234 5678
+                - cell [ref=f2e185]:
+                  - generic [ref=f2e186]:
+                    - paragraph [ref=f2e187]: 5 años y 3 meses
+                    - paragraph [ref=f2e191]: Estimación por fechas, sin duplicar meses simultáneos.
+                    - group [ref=f2e192]:
+                      - generic "Ver experiencia extraída" [ref=f2e193] [cursor=pointer]
+                  - paragraph [ref=f2e196]: Ingeniería en Informática
+                - cell "Python SQL Power BI Git" [ref=f2e199]:
+                  - generic [ref=f2e200]:
+                    - generic [ref=f2e201]: Python
+                    - generic [ref=f2e202]: SQL
+                    - generic [ref=f2e203]: Power BI
+                    - generic [ref=f2e204]: Git
+                  - group [ref=f2e205]:
+                    - generic "Ver 1 más" [ref=f2e206] [cursor=pointer]
+                - cell "Empatía Trabajo en equipo" [ref=f2e207]:
+                  - generic [ref=f2e208]:
+                    - generic [ref=f2e209]: Empatía
+                    - generic [ref=f2e210]: Trabajo en equipo
+                - cell "AWS Cloud Practitioner" [ref=f2e211]
+                - cell [ref=f2e214]:
+                  - generic [ref=f2e215]: Estado de Ana Ejemplo
+                  - combobox "Estado de Ana Ejemplo" [ref=f2e216]:
+                    - option "Nuevo"
+                    - option "Entrevista" [selected]
+                    - option "Contratado"
+                    - option "Rechazado"
+                  - status
+                  - link "Ver CV de Ana Ejemplo (abre en otra pestaña)" [ref=f2e217] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8017/rrhh/candidatos/999/cv
+                    - text: Ver Perfil/CV
+              - row [ref=f2e220]:
+                - rowheader "Sin nombre informado CV recibido · Extracción pendiente Sin correo informado Sin teléfono informado" [ref=f2e221]:
+                  - generic [ref=f2e222]:
+                    - generic [aria-hidden] [ref=f2e223]: "?"
+                    - generic [ref=f2e224]: Sin nombre informado
+                  - paragraph [ref=f2e225]: CV recibido · Extracción pendiente
+                  - generic [ref=f2e229]:
+                    - paragraph [ref=f2e230]: Sin correo informado
+                    - paragraph [ref=f2e231]: Sin teléfono informado
+                - cell [ref=f2e232]:
+                  - paragraph [ref=f2e234]: Experiencia no informada
+                  - paragraph [ref=f2e238]: Nivel educativo no informado
+                - cell "Pendiente de extracción" [ref=f2e241]
+                - cell "Pendiente de extracción" [ref=f2e242]
+                - cell "Pendiente de extracción" [ref=f2e243]
+                - cell [ref=f2e244]:
+                  - generic [ref=f2e245]: Estado de Sin nombre informado
+                  - combobox "Estado de Sin nombre informado" [ref=f2e246]:
+                    - option "Nuevo" [selected]
+                    - option "Entrevista"
+                    - option "Contratado"
+                    - option "Rechazado"
+                  - status
+                  - link "Ver CV de Sin nombre informado (abre en otra pestaña)" [ref=f2e247] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8017/rrhh/candidatos/998/cv
+                    - text: Ver Perfil/CV
+      - generic [ref=f2e250]:
+        - generic [ref=f2e251]: Escanor · Recursos Humanos
+        - generic [ref=f2e254]: La revisión de cada postulación está a cargo de tu equipo.

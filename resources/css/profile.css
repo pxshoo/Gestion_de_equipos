@@ -1,0 +1,77 @@
+/* Account settings inherit Escanor tokens without restyling other account screens. */
+@layer components {
+    body.hr-admin.hr-ui .account-profile { --profile-input-border: #8493a7; }
+    body.hr-admin.hr-ui .profile-page-heading { @apply mb-8; }
+    body.hr-admin.hr-ui .profile-page-heading h1 { @apply text-3xl font-semibold tracking-tight; }
+    body.hr-admin.hr-ui .profile-page-heading p { @apply mt-2 text-sm leading-6; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-layout { @apply grid min-w-0 gap-8; }
+    body.hr-admin.hr-ui .profile-sidebar { @apply min-w-0; }
+    body.hr-admin.hr-ui .profile-identity { @apply min-w-0; overflow-wrap: anywhere; }
+    body.hr-admin.hr-ui .profile-avatar { @apply mb-4 inline-flex h-16 w-16 items-center justify-center rounded-2xl text-xl font-semibold; background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .profile-identity h2 { @apply text-lg font-semibold leading-6; }
+    body.hr-admin.hr-ui .profile-identity p { @apply mt-2 text-sm leading-5; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-sections { @apply mt-6 grid gap-1 border-0; background: transparent; }
+    body.hr-admin.hr-ui .profile-sections a { @apply flex min-h-12 min-w-0 items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium no-underline; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-sections a > svg { @apply h-4 w-4 shrink-0; }
+    body.hr-admin.hr-ui .profile-sections a:hover { color: var(--escanor-blue); background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .profile-sections a[aria-current="location"] { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .profile-sections .profile-nav-arrow { @apply ml-auto -rotate-90; }
+    body.hr-admin.hr-ui .profile-content { @apply grid min-w-0 gap-6; }
+    body.hr-admin.hr-ui .profile-panel { @apply min-w-0 rounded-2xl border p-6 sm:p-8; border-color: var(--panel-border); background: var(--surface-strong); scroll-margin-top: 24px; }
+    body.hr-admin.hr-ui .profile-panel-heading { @apply flex items-start gap-3; }
+    body.hr-admin.hr-ui .profile-panel-heading > div { @apply min-w-0; }
+    body.hr-admin.hr-ui .profile-panel-heading h2 { @apply text-lg font-semibold leading-6 tracking-tight; color: var(--ink); }
+    body.hr-admin.hr-ui .profile-panel-heading p { @apply mt-2 max-w-prose text-sm leading-6; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-section-icon { @apply inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .profile-form { @apply mt-6 space-y-6; }
+    body.hr-admin.hr-ui .profile-fields { @apply grid min-w-0 gap-6 sm:grid-cols-2; }
+    body.hr-admin.hr-ui .profile-fields > div { @apply min-w-0; }
+    body.hr-admin.hr-ui .account-profile label { @apply text-sm font-medium; color: var(--ink); }
+    body.hr-admin.hr-ui .account-profile input.profile-input { @apply mt-2 block min-h-12 w-full min-w-0 rounded-lg px-3 py-3 text-base shadow-none sm:text-sm; border: 1px solid var(--profile-input-border); background: var(--surface-strong); color: var(--ink); caret-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .account-profile input.profile-input:focus { border-color: var(--escanor-blue); --tw-ring-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .account-profile input.profile-input[aria-invalid="true"] { border-color: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .profile-password-field { @apply relative; }
+    body.hr-admin.hr-ui .account-profile .profile-password-field input.profile-input { @apply pr-12; }
+    body.hr-admin.hr-ui .profile-password-toggle { @apply absolute right-0.5 top-0.5 inline-flex h-11 w-11 items-center justify-center rounded-md; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-password-toggle:hover { color: var(--escanor-blue); background: var(--app-soft); }
+    body.hr-admin.hr-ui .profile-current-password { @apply sm:max-w-sm; }
+    body.hr-admin.hr-ui .profile-form-actions { @apply flex flex-wrap items-center gap-4; }
+    body.hr-admin.hr-ui .profile-button { @apply inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 text-sm font-semibold; background: #06488f; color: #fff; }
+    body.hr-admin.hr-ui .profile-button:hover { background: #04356c; }
+    body.hr-admin.hr-ui .profile-success { @apply inline-flex items-center gap-2 text-sm leading-5; color: #166534; }
+    body.hr-admin.hr-ui .profile-field-error { @apply mt-2 text-sm leading-5; color: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .profile-verification { @apply mt-3 text-sm leading-6; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-text-link { @apply min-h-11 rounded font-medium underline underline-offset-4; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .profile-danger { border-color: #efd5db; }
+    body.hr-admin.hr-ui .profile-danger .profile-section-icon { background: var(--hr-error-soft); color: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .profile-danger-description { @apply flex flex-col items-start gap-6; }
+    body.hr-admin.hr-ui .profile-button-danger-outline { background: transparent; border-color: #b91c1c; color: #b91c1c; }
+    body.hr-admin.hr-ui .profile-button-danger-outline:hover { background: var(--hr-error-soft); }
+    body.hr-admin.hr-ui .profile-delete-dialog { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow-y: auto; border: 0; border-radius: 16px; color: var(--ink); background: var(--surface-strong); box-shadow: 0 20px 64px rgb(2 6 23 / .22); }
+    body.hr-admin.hr-ui .profile-delete-dialog[open] { animation: app-dialog-in 200ms var(--motion-ease); }
+    body.hr-admin.hr-ui .profile-delete-dialog::backdrop { background: rgb(8 29 58 / .65); }
+    body.hr-admin.hr-ui .profile-delete-form { @apply p-6 sm:p-8; }
+    body.hr-admin.hr-ui .profile-delete-form h2 { @apply mt-4 text-xl font-semibold leading-7 tracking-tight; }
+    body.hr-admin.hr-ui .profile-delete-form > p { @apply mt-2 text-sm leading-6; color: var(--muted); }
+    body.hr-admin.hr-ui .profile-dialog-actions { @apply mt-6 flex flex-wrap justify-end gap-3; }
+    body.hr-admin.hr-ui .profile-button-secondary { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .profile-button-secondary:hover { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .profile-button-danger { background: #b91c1c; color: #fff; }
+    body.hr-admin.hr-ui .profile-button-danger:hover { background: #991b1b; }
+    body.hr-admin.hr-ui .account-profile :focus-visible { outline: 2px solid var(--escanor-blue); outline-offset: 3px; }
+    body.hr-admin.hr-ui .account-profile ::selection { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui.theme-dark .account-profile { --profile-input-border: #64748b; }
+    body.hr-admin.hr-ui.theme-dark .profile-button { background: #9cc9ff; color: #0f172a; }
+    body.hr-admin.hr-ui.theme-dark .profile-button:hover { background: #bfdbfe; }
+    body.hr-admin.hr-ui.theme-dark .profile-button-secondary { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui.theme-dark .profile-button-danger-outline { background: transparent; border-color: #fda4af; color: #fda4af; }
+    body.hr-admin.hr-ui.theme-dark .profile-button-danger-outline:hover { background: var(--hr-error-soft); }
+    body.hr-admin.hr-ui.theme-dark .profile-button-danger { background: #b91c1c; color: #fff; }
+    body.hr-admin.hr-ui.theme-dark .profile-button-danger:hover { background: #991b1b; }
+    body.hr-admin.hr-ui.theme-dark .profile-danger { border-color: #59303c; }
+    body.hr-admin.hr-ui.theme-dark .profile-success { color: #86efac; }
+    @media (min-width: 1024px) {
+        body.hr-admin.hr-ui .profile-layout { grid-template-columns: 240px minmax(0, 1fr); }
+        body.hr-admin.hr-ui .profile-sidebar { @apply sticky top-6 self-start; }
+    }
+}

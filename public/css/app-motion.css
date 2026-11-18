@@ -1,0 +1,160 @@
+/* Shared by the Blade/Tailwind and Bootstrap shells. Content stays visible without JS. */
+:root {
+    --motion-fast: 120ms;
+    --motion-state: 200ms;
+    --motion-overlay: 240ms;
+    --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+body.app-page :where(button, .btn, [role="button"], summary, .hr-inline-link, .top-nav-link) {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--motion-fast);
+    transition-timing-function: var(--motion-ease);
+}
+
+body.app-page :where(input, select, textarea) {
+    transition: border-color var(--motion-fast) ease-out, box-shadow var(--motion-fast) ease-out, background-color var(--motion-fast) ease-out;
+}
+
+body.app-page :where(button, .btn, [role="button"]):not(:disabled):not([aria-disabled="true"]):active {
+    translate: 0 1px;
+}
+
+body.app-page :where(.top-nav-link, [data-motion-nav]) {
+    position: relative;
+}
+
+body.app-page :where(.top-nav-link, [data-motion-nav])::after {
+    content: '';
+    position: absolute;
+    inset: auto 12px 0;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-state) var(--motion-ease);
+    pointer-events: none;
+}
+
+body.app-page :where(.top-nav-link, [data-motion-nav]):is(:hover, :focus-visible)::after {
+    transform: scaleX(1);
+}
+
+body.app-page details > summary :where(.hr-chevron, .bi-chevron-down) {
+    transition: transform var(--motion-state) var(--motion-ease);
+}
+
+body.app-page :where(.hr-card-status, .hr-status-badge, .hr-pill, .hr-upload-zone) {
+    transition: background-color var(--motion-state) ease-out, color var(--motion-fast) ease-out, border-color var(--motion-state) ease-out, box-shadow var(--motion-state) ease-out;
+}
+
+body.app-page .hr-progress-fill {
+    width: 100%;
+    transform-origin: left;
+    transition: transform 280ms var(--motion-ease), background-color var(--motion-state) ease-out;
+}
+
+body.app-page .hr-upload-selected .hr-upload-symbol {
+    animation: app-file-selected 240ms var(--motion-ease);
+}
+
+body.app-page .hr-details-dialog[open] {
+    animation: app-dialog-in var(--motion-overlay) var(--motion-ease);
+}
+
+body.app-page .hr-details-dialog[open]::backdrop {
+    animation: app-backdrop-in var(--motion-state) ease-out;
+}
+
+body.app-page .modal.fade .modal-dialog {
+    transform: translateY(12px);
+    transition: transform var(--motion-overlay) var(--motion-ease);
+}
+
+body.app-page .modal.show .modal-dialog {
+    transform: none;
+}
+
+body.app-page :is(.modal.fade, .modal-backdrop.fade) {
+    transition-duration: 160ms;
+}
+
+body.app-page [data-motion-feedback] {
+    animation: app-feedback-in var(--motion-state) ease-out;
+}
+
+body.app-page [data-motion-submitting] {
+    cursor: progress;
+}
+
+body.app-page button[data-motion-submitting]::after {
+    content: '';
+    display: inline-block;
+    vertical-align: middle;
+    width: 12px;
+    height: 12px;
+    margin-left: 8px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: app-submit-spin 800ms linear infinite;
+}
+
+/* A hidden loader must not keep its old decorative loops running. */
+body.app-page #pageLoader {
+    transition-duration: 160ms;
+}
+
+body.app-page #pageLoader.is-hidden :is(.loader-orb, .loader-dots span),
+body.app-page [data-motion-offscreen],
+body.app-page [data-motion-offscreen] *,
+body.app-page.app-motion-paused *,
+body.app-page.app-motion-paused *::before,
+body.app-page.app-motion-paused *::after {
+    animation-play-state: paused !important;
+}
+
+[data-motion-overlay][x-cloak] { display: none !important; }
+
+/* The wordmark reveals within its own box; the header never moves. */
+[data-motion-brand-name] { display: inline-block; }
+[data-motion-brand-mark] { transform-origin: center; }
+
+@keyframes app-file-selected {
+    from { transform: scale(0.94); }
+    to { transform: scale(1); }
+}
+
+@keyframes app-dialog-in {
+    from { opacity: 0.6; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes app-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes app-feedback-in {
+    from { opacity: 0.65; }
+    to { opacity: 1; }
+}
+
+@keyframes app-submit-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    /* Covers existing Alpine/Bootstrap transitions and older page animations too. */
+    body.app-page *, body.app-page *::before, body.app-page *::after,
+    body.app-page dialog::backdrop {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+        scroll-behavior: auto !important;
+    }
+    body.app-page [data-motion-overlay] { transform: none !important; }
+    body.app-page :where(button, .btn, [role="button"]):active { translate: none; }
+    body.app-page .modal.fade .modal-dialog { transform: none; }
+    body.app-page button[data-motion-submitting]::after { display: none; }
+}

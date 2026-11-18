@@ -9,6 +9,7 @@ class NotificationEmailController extends Controller
 {
     public function store(Request $request)
     {
+        abort_unless($request->user()?->isSuperAdmin(), 403);
         $data = $request->validate([
             'email' => ['required', 'email', 'max:255', 'unique:notification_emails,email'],
             'descripcion' => ['nullable', 'string', 'max:255'],
@@ -23,8 +24,9 @@ class NotificationEmailController extends Controller
             ->with('status', 'Correo de notificación agregado correctamente.');
     }
 
-    public function destroy(NotificationEmail $notificationEmail)
+    public function destroy(Request $request, NotificationEmail $notificationEmail)
     {
+        abort_unless($request->user()?->isSuperAdmin(), 403);
         $notificationEmail->delete();
 
         return redirect()

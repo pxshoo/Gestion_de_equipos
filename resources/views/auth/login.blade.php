@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión - Inventario TI</title>
+    <title>Iniciar sesión | {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg?v=2') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -212,6 +212,15 @@
             filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.24));
         }
 
+        .login-product-name {
+            margin: .75rem 0 0;
+            color: #fff;
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.5;
+            letter-spacing: -.02em;
+        }
+
         .login-body {
             padding: 1.75rem 2rem 2rem;
         }
@@ -392,14 +401,15 @@
         <div class="orb orb-one"></div>
         <div class="orb orb-two"></div>
 
-        <div class="login-card">
+        <div data-motion-page class="login-card">
             <div class="login-header">
-                <img src="{{ asset('images/pc-logo.png') }}" alt="PC Geek" class="login-logo">
+                <img src="{{ asset('images/pc-logo.png') }}" alt="{{ config('app.name') }}" class="login-logo">
+                <p class="login-product-name">{{ config('app.name') }}</p>
             </div>
 
             <div class="login-body">
                 <h1 class="login-title"><i class="bi bi-person-check"></i> Bienvenido de nuevo</h1>
-                <p class="login-subtitle">Ingresa tus credenciales para acceder al panel de inventario de equipos.</p>
+                <p class="login-subtitle">Una cuenta para Gestión de equipos y Recursos Humanos. Inicia sesión para acceder a tus plataformas.</p>
 
                 @if (session('status'))
                     <div class="status-banner">{{ session('status') }}</div>
@@ -414,7 +424,7 @@
                             <span class="field-icon"><i class="bi bi-envelope"></i></span>
                             <input id="email" class="field-input" type="email" name="email"
                                 value="{{ old('email') }}" required autofocus autocomplete="username"
-                                placeholder="tucorreo@pcgeek.cl">
+                                placeholder="correo@empresa.cl">
                         </div>
                         <x-input-error :messages="$errors->get('email')" class="field-error" />
                     </div>
@@ -449,7 +459,7 @@
                     <button type="submit" class="btn-login">Iniciar sesión</button>
                 </form>
 
-                <p class="login-footer-note">Acceso exclusivo para personal autorizado de PC Geek.</p>
+                <p class="login-footer-note">Acceso exclusivo para personal autorizado.</p>
             </div>
         </div>
     </div>

@@ -1,0 +1,404 @@
+- generic [ref=e2]:
+  - navigation "Navegación principal de Recursos Humanos" [ref=e3]:
+    - generic [ref=e5]:
+      - link "Escanor, inicio de Recursos Humanos" [ref=e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8011/rrhh
+        - generic [ref=e7]: Escanor
+      - generic "Secciones principales" [ref=e8]:
+        - link "Dashboard" [ref=e9] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/dashboard
+        - link "Recursos Humanos" [ref=e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/rrhh
+      - generic [ref=e23]:
+        - link "Gestión de equipos" [ref=e24] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Cambiar tema" [ref=e28] [cursor=pointer]
+        - button "Administradora de prueba" [ref=e34] [cursor=pointer]
+  - main [ref=e42]:
+    - generic [ref=e44]:
+      - region "Recursos Humanos" [ref=e45]:
+        - generic [ref=e47]:
+          - heading "Recursos Humanos" [level=1] [ref=e48]
+          - paragraph [ref=e49]: Conoce cada perfil y acompaña el próximo paso de tu equipo.
+          - generic [ref=e50]:
+            - link "Ver portal de postulaciones" [ref=e51] [cursor=pointer]:
+              - /url: http://127.0.0.1:8011/postular
+            - generic [ref=e55]:
+              - strong [ref=e56]: "4"
+              - text: postulaciones en total
+        - navigation "Filtrar por estado del candidato" [ref=e58]:
+          - link "Nuevo 4" [ref=e59] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh?status=nuevo
+            - generic [ref=e60]: Nuevo
+            - generic [ref=e61]: "4"
+          - link "Entrevista 0" [ref=e62] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh?status=entrevista
+            - generic [ref=e63]: Entrevista
+            - generic [ref=e64]: "0"
+          - link "Contratado 0" [ref=e65] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh?status=contratado
+            - generic [ref=e66]: Contratado
+            - generic [ref=e67]: "0"
+          - link "Rechazado 0" [ref=e68] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh?status=rechazado
+            - generic [ref=e69]: Rechazado
+            - generic [ref=e70]: "0"
+      - generic [ref=e71]:
+        - region "Postulaciones de los últimos 6 meses" [ref=e72]:
+          - generic [ref=e73]:
+            - generic [ref=e74]:
+              - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=e75]
+              - paragraph [ref=e76]: Resumen general. Los filtros se aplican al listado y al Excel.
+              - navigation "Agrupar postulaciones" [ref=e77]:
+                - link "Día" [ref=e78] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh?chart_period=day#postulaciones-title
+                - link "Mes" [ref=e79] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh?chart_period=month#postulaciones-title
+                - link "Año" [ref=e80] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh?chart_period=year#postulaciones-title
+            - generic [ref=e81]: 4 CV en el período
+          - generic [ref=e82]:
+            - img "Postulaciones de los últimos 6 meses. Consulta también la tabla de datos." [ref=e84]
+            - group [ref=e85]:
+              - generic "Ver datos mensuales" [ref=e86] [cursor=pointer]
+        - complementary "Estado de los CV" [ref=e89]:
+          - generic [ref=e90]:
+            - heading "Estado de los CV" [level=2] [ref=e91]
+            - paragraph [ref=e92]: Resumen general de la extracción.
+          - generic [ref=e93]:
+            - link "Listos para revisión 3" [ref=e94] [cursor=pointer]:
+              - /url: http://127.0.0.1:8011/rrhh?processing=completed
+              - generic [ref=e98]: Listos para revisión
+              - strong [ref=e99]: "3"
+            - link "En espera 0" [ref=e100] [cursor=pointer]:
+              - /url: http://127.0.0.1:8011/rrhh?processing=pending
+              - generic [ref=e105]: En espera
+              - strong [ref=e106]: "0"
+            - link "En proceso 0" [ref=e107] [cursor=pointer]:
+              - /url: http://127.0.0.1:8011/rrhh?processing=processing
+              - generic [ref=e114]: En proceso
+              - strong [ref=e115]: "0"
+            - link "Requieren atención 1" [ref=e116] [cursor=pointer]:
+              - /url: http://127.0.0.1:8011/rrhh?processing=failed
+              - generic [ref=e121]: Requieren atención
+              - strong [ref=e122]: "1"
+          - paragraph [ref=e123]: Revisa las postulaciones pendientes o abre el CV original para contrastar los datos.
+      - region "Filtros de candidatos" [ref=e124]:
+        - generic [ref=e125]:
+          - heading "Filtros de candidatos" [level=2] [ref=e126]
+          - paragraph [ref=e127]: Encuentra perfiles por habilidades, formación y experiencia.
+          - search "Filtrar candidatos" [ref=e128]:
+            - generic [ref=e129]: Buscar candidatos y habilidades
+            - generic [ref=e130]:
+              - textbox "Buscar candidatos y habilidades" [ref=e132]:
+                - /placeholder: Nombre, Python, Power BI, empatía…
+              - button "Aplicar filtros" [ref=e133] [cursor=pointer]
+            - paragraph [ref=e134]: Busca coincidencias parciales en nombres, formación, habilidades y certificaciones. Combina los filtros para precisar tu selección.
+            - group [ref=e135]:
+              - generic "Filtros avanzados Mostrar filtros" [ref=e136] [cursor=pointer]:
+                - generic [ref=e137]: Filtros avanzados
+                - generic [ref=e139]: Mostrar filtros
+              - option "Todas" [selected]
+              - option "Con certificaciones"
+              - option "Sin certificaciones informadas"
+              - option "Pendiente de extracción"
+              - option "Todos" [selected]
+              - option "Nuevo"
+              - option "Entrevista"
+              - option "Contratado"
+              - option "Rechazado"
+              - option "Todos" [selected]
+              - option "En espera"
+              - option "Procesando"
+              - option "Completada"
+              - option "Con error"
+          - generic [ref=e143]:
+            - generic "Filtros aplicados" [ref=e144]:
+              - paragraph [ref=e145]: Mostrando todas las postulaciones.
+            - generic [ref=e146]:
+              - link "Actualizar resultados" [ref=e147] [cursor=pointer]:
+                - /url: http://127.0.0.1:8011/rrhh
+              - link "Exportar a Excel" [ref=e153] [cursor=pointer]:
+                - /url: http://127.0.0.1:8011/rrhh/candidatos/export
+          - paragraph [ref=e157]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+      - region "Postulantes" [ref=e158]:
+        - generic [ref=e160]:
+          - generic [ref=e161]:
+            - heading "Postulantes" [level=2] [ref=e162]
+            - paragraph [ref=e163]: Revisa los CV y actualiza el estado de cada postulación.
+          - generic [ref=e164]: 4 en total
+        - region "Listado de candidatos" [ref=e165]:
+          - article [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [aria-hidden] [ref=e169]: MF
+                - generic [ref=e170]:
+                  - heading "María José Fernández de la Fuente" [level=3] [ref=e171]
+                  - paragraph [ref=e172]:
+                    - generic [ref=e175]: Postulación del 17/11/2026
+              - generic [ref=e176]:
+                - generic [ref=e177]: Estado de María José Fernández de la Fuente
+                - generic [ref=e180]: Nuevo
+                - combobox "Estado de María José Fernández de la Fuente" [ref=e183] [cursor=pointer]:
+                  - option "Nuevo" [selected]
+                  - option "Entrevista"
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e184]:
+              - generic [ref=e185]:
+                - paragraph [ref=e186]:
+                  - generic [ref=e190]: maria.jose.fernandez.contacto.profesional@example.com
+                - paragraph [ref=e191]:
+                  - generic [ref=e194]: +56 9 1122 3344
+              - generic [ref=e196]:
+                - generic [ref=e197]: CV procesado
+                - strong [ref=e201]: 100%
+            - region "Perfil de María José Fernández de la Fuente" [ref=e202]:
+              - generic [ref=e203]:
+                - paragraph [ref=e204]:
+                  - generic [ref=e209]: 0 meses
+                - paragraph [ref=e210]:
+                  - generic "Ingeniería en Informática, Mención Ciencia de Datos (Cursando)" [ref=e214]
+            - generic [ref=e215]:
+              - region "Habilidades técnicas" [ref=e216]:
+                - heading "Habilidades técnicas 0" [level=4] [ref=e217]:
+                  - generic [ref=e218]: Habilidades técnicas
+                  - generic [ref=e223]: "0"
+                - list [ref=e224]:
+                  - listitem [ref=e225]: No informadas
+              - region "Habilidades blandas" [ref=e226]:
+                - heading "Habilidades blandas 0" [level=4] [ref=e227]:
+                  - generic [ref=e228]: Habilidades blandas
+                  - generic [ref=e234]: "0"
+                - list [ref=e235]:
+                  - listitem [ref=e236]: No informadas
+              - region "Certificaciones" [ref=e237]:
+                - heading "Certificaciones 0" [level=4] [ref=e238]:
+                  - generic [ref=e239]: Certificaciones
+                  - generic [ref=e243]: "0"
+                - list [ref=e244]:
+                  - listitem [ref=e245]: No informadas
+            - generic [ref=e246]:
+              - generic [ref=e247]:
+                - button "Ver detalles de María José Fernández de la Fuente" [ref=e248] [cursor=pointer]:
+                  - generic [ref=e252]: Ver detalles
+                - link "Ver CV de María José Fernández de la Fuente (abre en otra pestaña)" [ref=e255] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh/candidatos/4/cv
+                  - generic [ref=e259]: Ver CV original
+              - button "Eliminar postulación" [ref=e265] [cursor=pointer]
+          - article [ref=e269]:
+            - generic [ref=e270]:
+              - generic [ref=e271]:
+                - generic [aria-hidden] [ref=e272]: "?"
+                - generic [ref=e273]:
+                  - heading "Sin nombre informado" [level=3] [ref=e274]
+                  - paragraph [ref=e275]:
+                    - generic [ref=e278]: Postulación del 17/11/2026
+              - generic [ref=e279]:
+                - generic [ref=e280]: Estado de Sin nombre informado
+                - generic [ref=e283]: Nuevo
+                - combobox "Estado de Sin nombre informado" [ref=e286] [cursor=pointer]:
+                  - option "Nuevo" [selected]
+                  - option "Entrevista"
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e287]:
+              - generic [ref=e288]:
+                - paragraph [ref=e289]:
+                  - generic [ref=e293]: Sin correo informado
+                - paragraph [ref=e294]:
+                  - generic [ref=e297]: Sin teléfono informado
+              - generic [ref=e298]:
+                - generic [ref=e299]:
+                  - generic [ref=e300]: Extracción detenida
+                  - strong [ref=e302]: 75%
+                - progressbar "Avance por etapas del procesamiento del CV" [ref=e303]
+                - paragraph [ref=e305]:
+                  - generic [ref=e306]: Avance por etapas
+                  - generic [ref=e307]: Intento 3/3
+                - alert [ref=e308]:
+                  - paragraph [ref=e309]: Error al validar los datos
+                  - paragraph [ref=e310]: No se pudo vincular un empleo con el texto del CV.
+                  - paragraph [ref=e311]: Reintenta la extracción o revisa las fechas en el CV original.
+                  - paragraph [ref=e312]: "Código: employment_evidence"
+            - region "Perfil de Sin nombre informado" [ref=e313]:
+              - generic [ref=e314]:
+                - paragraph [ref=e315]:
+                  - generic [ref=e320]: Experiencia no informada
+                - paragraph [ref=e321]:
+                  - generic [ref=e325]: Nivel educativo no informado
+            - generic [ref=e326]:
+              - region "Habilidades técnicas" [ref=e327]:
+                - heading "Habilidades técnicas" [level=4] [ref=e328]
+                - generic [ref=e334]: Pendiente de extracción
+              - region "Habilidades blandas" [ref=e335]:
+                - heading "Habilidades blandas" [level=4] [ref=e336]
+                - generic [ref=e343]: Pendiente de extracción
+              - region "Certificaciones" [ref=e344]:
+                - heading "Certificaciones" [level=4] [ref=e345]
+                - generic [ref=e350]: Pendiente de extracción
+            - generic [ref=e351]:
+              - generic [ref=e352]:
+                - button "Ver detalles de Sin nombre informado" [ref=e353] [cursor=pointer]:
+                  - generic [ref=e357]: Ver detalles
+                - link "Ver CV de Sin nombre informado (abre en otra pestaña)" [ref=e360] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh/candidatos/3/cv
+                  - generic [ref=e364]: Ver CV original
+              - generic [ref=e368]:
+                - button "Reintentar extracción" [ref=e370] [cursor=pointer]
+                - button "Eliminar postulación" [ref=e377] [cursor=pointer]
+          - article [ref=e381]:
+            - generic [ref=e382]:
+              - generic [ref=e383]:
+                - generic [aria-hidden] [ref=e384]: RS
+                - generic [ref=e385]:
+                  - heading "Rodrigo Soto" [level=3] [ref=e386]
+                  - paragraph [ref=e387]:
+                    - generic [ref=e390]: Postulación del 17/11/2026
+              - generic [ref=e391]:
+                - generic [ref=e392]: Estado de Rodrigo Soto
+                - generic [ref=e395]: Nuevo
+                - combobox "Estado de Rodrigo Soto" [ref=e398] [cursor=pointer]:
+                  - option "Nuevo" [selected]
+                  - option "Entrevista"
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e399]:
+              - generic [ref=e400]:
+                - paragraph [ref=e401]:
+                  - generic [ref=e405]: rodrigo.soto@example.com
+                - paragraph [ref=e406]:
+                  - generic [ref=e409]: +56 9 8765 4321
+              - generic [ref=e411]:
+                - generic [ref=e412]: CV procesado
+                - strong [ref=e416]: 100%
+            - region "Perfil de Rodrigo Soto" [ref=e417]:
+              - generic [ref=e418]:
+                - paragraph [ref=e419]:
+                  - generic [ref=e424]: 9 años y 9 meses
+                - paragraph [ref=e425]:
+                  - generic "Ingeniería Eléctrica" [ref=e429]
+                - group [ref=e430]:
+                  - generic "Ver experiencia" [ref=e431] [cursor=pointer]
+            - generic [ref=e435]:
+              - region "Habilidades técnicas" [ref=e436]:
+                - heading "Habilidades técnicas 6" [level=4] [ref=e437]:
+                  - generic [ref=e438]: Habilidades técnicas
+                  - generic [ref=e443]: "6"
+                - list [ref=e444]:
+                  - listitem [ref=e445]:
+                    - generic [ref=e446]: PLC Delta
+                  - listitem [ref=e447]:
+                    - generic [ref=e448]: Siemens S7-1200
+                  - listitem [ref=e449]:
+                    - generic [ref=e450]: LOGO!
+                  - listitem [ref=e451]:
+                    - generic [ref=e452]: Instalación y mantenimiento de equipos eléctricos
+                - group [ref=e453]:
+                  - generic "Ver 2 más" [ref=e454] [cursor=pointer]
+              - region "Habilidades blandas" [ref=e458]:
+                - heading "Habilidades blandas 3" [level=4] [ref=e459]:
+                  - generic [ref=e460]: Habilidades blandas
+                  - generic [ref=e466]: "3"
+                - list [ref=e467]:
+                  - listitem [ref=e468]:
+                    - generic [ref=e469]: Responsabilidad
+                  - listitem [ref=e470]:
+                    - generic [ref=e471]: Proactividad
+                - group [ref=e472]:
+                  - generic "Ver 1 más" [ref=e473] [cursor=pointer]
+              - region "Certificaciones" [ref=e477]:
+                - heading "Certificaciones 1" [level=4] [ref=e478]:
+                  - generic [ref=e479]: Certificaciones
+                  - generic [ref=e483]: "1"
+                - list [ref=e484]:
+                  - listitem [ref=e485]:
+                    - generic [ref=e486]: Licencia SEC Clase A
+            - generic [ref=e487]:
+              - generic [ref=e488]:
+                - button "Ver detalles de Rodrigo Soto" [ref=e489] [cursor=pointer]:
+                  - generic [ref=e493]: Ver detalles
+                - link "Ver CV de Rodrigo Soto (abre en otra pestaña)" [ref=e496] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh/candidatos/2/cv
+                  - generic [ref=e500]: Ver CV original
+              - button "Eliminar postulación" [ref=e506] [cursor=pointer]
+          - article [ref=e510]:
+            - generic [ref=e511]:
+              - generic [ref=e512]:
+                - generic [aria-hidden] [ref=e513]: CR
+                - generic [ref=e514]:
+                  - heading "Camila Rojas Fernández" [level=3] [ref=e515]
+                  - paragraph [ref=e516]:
+                    - generic [ref=e519]: Postulación del 17/11/2026
+              - generic [ref=e520]:
+                - generic [ref=e521]: Estado de Camila Rojas Fernández
+                - generic [ref=e524]: Nuevo
+                - combobox "Estado de Camila Rojas Fernández" [ref=e527] [cursor=pointer]:
+                  - option "Nuevo" [selected]
+                  - option "Entrevista"
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e528]:
+              - generic [ref=e529]:
+                - paragraph [ref=e530]:
+                  - generic [ref=e534]: camila.rojas@example.com
+                - paragraph [ref=e535]:
+                  - generic [ref=e538]: +56 9 1234 5678
+              - generic [ref=e540]:
+                - generic [ref=e541]: CV procesado
+                - strong [ref=e545]: 100%
+            - region "Perfil de Camila Rojas Fernández" [ref=e546]:
+              - generic [ref=e547]:
+                - paragraph [ref=e548]:
+                  - generic [ref=e553]: 2 años y 6 meses
+                - paragraph [ref=e554]:
+                  - generic "Ingeniería en Informática" [ref=e558]
+                - group [ref=e559]:
+                  - generic "Ver experiencia" [ref=e560] [cursor=pointer]
+            - generic [ref=e564]:
+              - region "Habilidades técnicas" [ref=e565]:
+                - heading "Habilidades técnicas 8" [level=4] [ref=e566]:
+                  - generic [ref=e567]: Habilidades técnicas
+                  - generic [ref=e572]: "8"
+                - list [ref=e573]:
+                  - listitem [ref=e574]:
+                    - generic [ref=e575]: Python
+                  - listitem [ref=e576]:
+                    - generic [ref=e577]: SQL
+                  - listitem [ref=e578]:
+                    - generic [ref=e579]: Java
+                  - listitem [ref=e580]:
+                    - generic [ref=e581]: PostgreSQL
+                - group [ref=e582]:
+                  - generic "Ver 4 más" [ref=e583] [cursor=pointer]
+              - region "Habilidades blandas" [ref=e587]:
+                - heading "Habilidades blandas 4" [level=4] [ref=e588]:
+                  - generic [ref=e589]: Habilidades blandas
+                  - generic [ref=e595]: "4"
+                - list [ref=e596]:
+                  - listitem [ref=e597]:
+                    - generic [ref=e598]: Trabajo en equipo
+                  - listitem [ref=e599]:
+                    - generic [ref=e600]: Resolución de problemas
+                - group [ref=e601]:
+                  - generic "Ver 2 más" [ref=e602] [cursor=pointer]
+              - region "Certificaciones" [ref=e606]:
+                - heading "Certificaciones 2" [level=4] [ref=e607]:
+                  - generic [ref=e608]: Certificaciones
+                  - generic [ref=e612]: "2"
+                - list [ref=e613]:
+                  - listitem [ref=e614]:
+                    - generic [ref=e615]: Certificación profesional en análisis de datos
+                - group [ref=e616]:
+                  - generic "Ver 1 más" [ref=e617] [cursor=pointer]
+            - generic [ref=e621]:
+              - generic [ref=e622]:
+                - button "Ver detalles de Camila Rojas Fernández" [ref=e623] [cursor=pointer]:
+                  - generic [ref=e627]: Ver detalles
+                - link "Ver CV de Camila Rojas Fernández (abre en otra pestaña)" [ref=e630] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8011/rrhh/candidatos/1/cv
+                  - generic [ref=e634]: Ver CV original
+              - button "Eliminar postulación" [ref=e640] [cursor=pointer]
+      - generic [ref=e644]:
+        - generic [ref=e645]: Escanor · Recursos Humanos
+        - generic [ref=e649]: La revisión de cada postulación está a cargo de tu equipo.

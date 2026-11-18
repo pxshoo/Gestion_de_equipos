@@ -1,0 +1,338 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Escanor, inicio de Recursos Humanos" [ref=e8] [cursor=pointer]:
+          - /url: http://127.0.0.1:8017/rrhh
+          - img "Logo de Escanor" [ref=e9]
+          - generic [ref=e10]: Escanor
+        - generic [ref=e11]:
+          - link "Dashboard" [ref=e12] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/dashboard
+          - link "Recursos Humanos" [ref=e13] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh
+      - button "Cambiar tema" [ref=e14] [cursor=pointer]
+      - generic [ref=e15]:
+        - link "Gestión de equipos" [ref=e16] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Administrador" [ref=e19] [cursor=pointer]
+  - main [ref=e24]:
+    - generic [ref=e26]:
+      - region "Recursos Humanos" [ref=e27]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: Escanor · Selección de talento
+          - heading "Recursos Humanos" [level=1] [ref=e34]
+          - paragraph [ref=e35]: Conoce cada perfil y acompaña el próximo paso de tu equipo.
+          - generic [ref=e36]:
+            - link "Ver portal de postulaciones" [ref=e37] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/postular
+            - generic [ref=e40]:
+              - strong [ref=e41]: "4"
+              - text: postulaciones en total
+        - navigation "Filtrar por estado del candidato" [ref=e43]:
+          - link "Nuevo 4" [ref=e44] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=nuevo
+            - generic [ref=e45]: Nuevo
+            - generic [ref=e47]: "4"
+          - link "Entrevista 0" [ref=e50] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=entrevista
+            - generic [ref=e51]: Entrevista
+            - generic [ref=e53]: "0"
+          - link "Contratado 0" [ref=e56] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=contratado
+            - generic [ref=e57]: Contratado
+            - generic [ref=e59]: "0"
+          - link "Rechazado 0" [ref=e62] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=rechazado
+            - generic [ref=e63]: Rechazado
+            - generic [ref=e65]: "0"
+      - generic [ref=e68]:
+        - region "Postulaciones de los últimos 6 meses" [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e75]:
+              - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=e76]
+              - paragraph [ref=e77]: Resumen general. Los filtros se aplican al listado y al Excel.
+            - generic [ref=e78]: 4 CV en el período
+          - generic [ref=e79]:
+            - img "Postulaciones por mes. Consulta también la tabla de datos mensuales." [ref=e81]
+            - group [ref=e82]:
+              - generic "Ver datos mensuales" [ref=e83] [cursor=pointer]
+        - complementary "Estado de los CV" [ref=e86]:
+          - generic [ref=e87]:
+            - heading "Estado de los CV" [level=2] [ref=e88]
+            - paragraph [ref=e91]: Resumen general de la extracción.
+          - generic [ref=e92]:
+            - link "Listos para revisión 3" [ref=e93] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=completed
+              - generic [ref=e97]: Listos para revisión
+              - strong [ref=e98]: "3"
+            - link "En espera 0" [ref=e101] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=pending
+              - generic [ref=e106]: En espera
+              - strong [ref=e107]: "0"
+            - link "En proceso 0" [ref=e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=processing
+              - generic [ref=e114]: En proceso
+              - strong [ref=e115]: "0"
+            - link "Requieren atención 1" [ref=e118] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=failed
+              - generic [ref=e122]: Requieren atención
+              - strong [ref=e123]: "1"
+          - paragraph [ref=e126]: Revisa las postulaciones pendientes o abre el CV original para contrastar los datos.
+      - region "Candidatos 4 en total" [ref=e127]:
+        - generic [ref=e128]:
+          - generic [ref=e134]:
+            - heading "Candidatos 4 en total" [level=2] [ref=e135]:
+              - text: Candidatos
+              - generic [ref=e136]: 4 en total
+            - paragraph [ref=e137]: Revisa los CV y actualiza el estado de cada postulación.
+          - search "Filtrar candidatos" [ref=e138]:
+            - generic [ref=e139]: Buscar candidatos y habilidades
+            - generic [ref=e140]:
+              - textbox "Buscar candidatos y habilidades" [ref=e142]:
+                - /placeholder: Nombre, Python, Power BI, empatía…
+              - button "Aplicar filtros" [ref=e143] [cursor=pointer]
+            - paragraph [ref=e144]: Busca coincidencias parciales en nombres, formación, habilidades y certificaciones. Combina los filtros para precisar tu selección.
+            - group [ref=e145]:
+              - generic "Filtros avanzados Mostrar filtros" [ref=e146] [cursor=pointer]:
+                - generic [ref=e147]: Filtros avanzados
+                - generic [ref=e150]: Mostrar filtros
+              - option "Todas" [selected]
+              - option "Con certificaciones"
+              - option "Sin certificaciones informadas"
+              - option "Pendiente de extracción"
+              - option "Todos" [selected]
+              - option "Nuevo"
+              - option "Entrevista"
+              - option "Contratado"
+              - option "Rechazado"
+              - option "Todos" [selected]
+              - option "En espera"
+              - option "Procesando"
+              - option "Completada"
+              - option "Con error"
+          - generic [ref=e154]:
+            - generic "Filtros aplicados" [ref=e155]:
+              - paragraph [ref=e156]: Mostrando todas las postulaciones.
+            - generic [ref=e157]:
+              - link "Actualizar resultados" [ref=e158] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh
+              - link "Exportar a Excel" [ref=e161] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh/candidatos/export
+          - paragraph [ref=e164]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+        - region "Listado de candidatos" [ref=e165]:
+          - table "Candidatos, contacto, perfil, habilidades y estado de selección" [ref=e166]:
+            - caption [ref=e167]: Candidatos, contacto, perfil, habilidades y estado de selección
+            - rowgroup [ref=e175]:
+              - row [ref=e176]:
+                - columnheader "Candidato" [ref=e177]
+                - columnheader "Perfil" [ref=e178]
+                - columnheader "Habilidades técnicas" [ref=e179]
+                - columnheader "Habilidades blandas" [ref=e180]
+                - columnheader "Certificaciones" [ref=e181]
+                - columnheader "Seguimiento" [ref=e182]
+            - rowgroup [ref=e183]:
+              - row [ref=e184]:
+                - rowheader "ANA MARÍA GONZÁLEZ FERNÁNDEZ ana.gonzalez@example.com +56000000000 CV procesado 100%" [ref=e185]:
+                  - generic [ref=e186]:
+                    - generic [aria-hidden] [ref=e187]: AG
+                    - generic [ref=e188]: ANA MARÍA GONZÁLEZ FERNÁNDEZ
+                  - generic [ref=e189]:
+                    - paragraph [ref=e190]: ana.gonzalez@example.com
+                    - paragraph [ref=e191]: "+56000000000"
+                  - generic [ref=e193]:
+                    - generic [ref=e194]: CV procesado
+                    - strong [ref=e198]: 100%
+                - cell "1 año y 9 meses Ingeniería Eléctrica" [ref=e199]:
+                  - generic [ref=e200]:
+                    - paragraph [ref=e201]:
+                      - generic [ref=e205]: 1 año y 9 meses
+                    - paragraph [ref=e206]:
+                      - generic [ref=e209]: Ingeniería Eléctrica
+                    - group [ref=e210]:
+                      - generic "Ver experiencia" [ref=e211] [cursor=pointer]
+                - cell "Instalación y mantención de equipos eléctricos Diseño e interpretación de planos eléctricos Manejo de instrumentos de medición" [ref=e215]:
+                  - list [ref=e216]:
+                    - listitem [ref=e217]:
+                      - generic [ref=e218]: Instalación y mantención de equipos eléctricos
+                    - listitem [ref=e219]:
+                      - generic [ref=e220]: Diseño e interpretación de planos eléctricos
+                    - listitem [ref=e221]:
+                      - generic [ref=e222]: Manejo de instrumentos de medición
+                  - group [ref=e223]:
+                    - generic "Ver 2 más" [ref=e224] [cursor=pointer]
+                - cell "Rapidez de aprendizaje técnico Rigurosidad con las normas de seguridad Compromiso" [ref=e228]:
+                  - list [ref=e229]:
+                    - listitem [ref=e230]:
+                      - generic [ref=e231]: Rapidez de aprendizaje técnico
+                    - listitem [ref=e232]:
+                      - generic [ref=e233]: Rigurosidad con las normas de seguridad
+                    - listitem [ref=e234]:
+                      - generic [ref=e235]: Compromiso
+                - cell "Instituto Ejemplo - Mantenedor de medidas eléctricas Instituto Ejemplo - Mantenedor en redes y subestaciones eléctricas" [ref=e236]:
+                  - list [ref=e237]:
+                    - listitem [ref=e238]:
+                      - generic [ref=e239]: Instituto Ejemplo - Mantenedor de medidas eléctricas
+                    - listitem [ref=e240]:
+                      - generic [ref=e241]: Instituto Ejemplo - Mantenedor en redes y subestaciones eléctricas
+                  - group [ref=e242]:
+                    - generic "Ver 2 más" [ref=e243] [cursor=pointer]
+                - cell [ref=e247]:
+                  - generic [ref=e248]:
+                    - generic [ref=e249]: Estado de ANA MARÍA GONZÁLEZ FERNÁNDEZ
+                    - combobox "Estado de ANA MARÍA GONZÁLEZ FERNÁNDEZ" [ref=e250]:
+                      - option "Nuevo" [selected]
+                      - option "Entrevista"
+                      - option "Contratado"
+                      - option "Rechazado"
+                    - link "Ver CV de ANA MARÍA GONZÁLEZ FERNÁNDEZ (abre en otra pestaña)" [ref=e251] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8017/rrhh/candidatos/9001/cv
+                      - generic [ref=e254]: Ver Perfil/CV
+              - row [ref=e255]:
+                - rowheader "PABLO ANDRÉS LÓPEZ ÁLVAREZ pablo.lopez@example.com +56000000000 CV procesado 100%" [ref=e256]:
+                  - generic [ref=e257]:
+                    - generic [aria-hidden] [ref=e258]: PL
+                    - generic [ref=e259]: PABLO ANDRÉS LÓPEZ ÁLVAREZ
+                  - generic [ref=e260]:
+                    - paragraph [ref=e261]: pablo.lopez@example.com
+                    - paragraph [ref=e262]: "+56000000000"
+                  - generic [ref=e264]:
+                    - generic [ref=e265]: CV procesado
+                    - strong [ref=e269]: 100%
+                - cell "10 años y 8 meses Ingeniería Eléctrica" [ref=e270]:
+                  - generic [ref=e271]:
+                    - paragraph [ref=e272]:
+                      - generic [ref=e276]: 10 años y 8 meses
+                    - paragraph [ref=e277]:
+                      - generic [ref=e280]: Ingeniería Eléctrica
+                    - group [ref=e281]:
+                      - generic "Ver experiencia" [ref=e282] [cursor=pointer]
+                - cell "Diseño de proyectos eléctricos Media tensión Baja tensión" [ref=e286]:
+                  - list [ref=e287]:
+                    - listitem [ref=e288]:
+                      - generic [ref=e289]: Diseño de proyectos eléctricos
+                    - listitem [ref=e290]:
+                      - generic [ref=e291]: Media tensión
+                    - listitem [ref=e292]:
+                      - generic [ref=e293]: Baja tensión
+                  - group [ref=e294]:
+                    - generic "Ver 1 más" [ref=e295] [cursor=pointer]
+                - cell "Cumplimiento de objetivos Trabajo multidisciplinario Atención a los detalles" [ref=e299]:
+                  - list [ref=e300]:
+                    - listitem [ref=e301]:
+                      - generic [ref=e302]: Cumplimiento de objetivos
+                    - listitem [ref=e303]:
+                      - generic [ref=e304]: Trabajo multidisciplinario
+                    - listitem [ref=e305]:
+                      - generic [ref=e306]: Atención a los detalles
+                  - group [ref=e307]:
+                    - generic "Ver 1 más" [ref=e308] [cursor=pointer]
+                - cell [ref=e312]:
+                  - list [ref=e313]:
+                    - listitem [ref=e314]: No informadas
+                - cell [ref=e315]:
+                  - generic [ref=e316]:
+                    - generic [ref=e317]: Estado de PABLO ANDRÉS LÓPEZ ÁLVAREZ
+                    - combobox "Estado de PABLO ANDRÉS LÓPEZ ÁLVAREZ" [ref=e318]:
+                      - option "Nuevo" [selected]
+                      - option "Entrevista"
+                      - option "Contratado"
+                      - option "Rechazado"
+                    - link "Ver CV de PABLO ANDRÉS LÓPEZ ÁLVAREZ (abre en otra pestaña)" [ref=e319] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8017/rrhh/candidatos/9002/cv
+                      - generic [ref=e322]: Ver Perfil/CV
+              - row [ref=e323]:
+                - rowheader "Benjamín Vera ana.gonzalez@example.com +56000000000 CV procesado 100%" [ref=e324]:
+                  - generic [ref=e325]:
+                    - generic [aria-hidden] [ref=e326]: BV
+                    - generic [ref=e327]: Benjamín Vera
+                  - generic [ref=e328]:
+                    - paragraph [ref=e329]: ana.gonzalez@example.com
+                    - paragraph [ref=e330]: "+56000000000"
+                  - generic [ref=e332]:
+                    - generic [ref=e333]: CV procesado
+                    - strong [ref=e337]: 100%
+                - cell "9 meses Ingeniería Eléctrica" [ref=e338]:
+                  - generic [ref=e339]:
+                    - paragraph [ref=e340]:
+                      - generic [ref=e344]: 9 meses
+                    - paragraph [ref=e345]:
+                      - generic [ref=e348]: Ingeniería Eléctrica
+                    - group [ref=e349]:
+                      - generic "Ver experiencia" [ref=e350] [cursor=pointer]
+                - cell "QA Testing Pruebas manuales" [ref=e354]:
+                  - list [ref=e355]:
+                    - listitem [ref=e356]:
+                      - generic [ref=e357]: QA
+                    - listitem [ref=e358]:
+                      - generic [ref=e359]: Testing
+                    - listitem [ref=e360]:
+                      - generic [ref=e361]: Pruebas manuales
+                  - group [ref=e362]:
+                    - generic "Ver 1 más" [ref=e363] [cursor=pointer]
+                - cell "Responsabilidad" [ref=e367]:
+                  - list [ref=e368]:
+                    - listitem [ref=e369]:
+                      - generic [ref=e370]: Responsabilidad
+                - cell "QA Engineer - Institución Ejemplo" [ref=e371]:
+                  - list [ref=e372]:
+                    - listitem [ref=e373]:
+                      - generic [ref=e374]: QA Engineer - Institución Ejemplo
+                - cell [ref=e375]:
+                  - generic [ref=e376]:
+                    - generic [ref=e377]: Estado de Benjamín Vera
+                    - combobox "Estado de Benjamín Vera" [ref=e378]:
+                      - option "Nuevo" [selected]
+                      - option "Entrevista"
+                      - option "Contratado"
+                      - option "Rechazado"
+                    - link "Ver CV de Benjamín Vera (abre en otra pestaña)" [ref=e379] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8017/rrhh/candidatos/9003/cv
+                      - generic [ref=e382]: Ver Perfil/CV
+              - row [ref=e383]:
+                - rowheader "Sin nombre informado Sin correo informado +56000000000 Extracción detenida 75% Extracción detenida, 75% Avance por etapas Intento 3/3" [ref=e384]:
+                  - generic [ref=e385]:
+                    - generic [aria-hidden] [ref=e386]: "?"
+                    - generic [ref=e387]: Sin nombre informado
+                  - generic [ref=e388]:
+                    - paragraph [ref=e389]: Sin correo informado
+                    - paragraph [ref=e390]: "+56000000000"
+                  - generic [ref=e391]:
+                    - generic [ref=e392]:
+                      - generic [ref=e393]: Extracción detenida
+                      - strong [ref=e395]: 75%
+                    - progressbar "Avance por etapas del procesamiento del CV" [ref=e396]
+                    - paragraph [ref=e398]:
+                      - generic [ref=e399]: Avance por etapas
+                      - generic [ref=e400]: Intento 3/3
+                    - alert [ref=e401]:
+                      - paragraph [ref=e402]: Error al validar los datos
+                      - paragraph [ref=e403]: No se pudo validar una fecha laboral.
+                      - paragraph [ref=e404]: Revisa las fechas en el PDF original y reintenta la extracción.
+                      - paragraph [ref=e405]: "Código: employment_evidence"
+                - cell "1 año y 9 meses Ingeniería Eléctrica" [ref=e406]:
+                  - generic [ref=e407]:
+                    - paragraph [ref=e408]:
+                      - generic [ref=e412]: 1 año y 9 meses
+                    - paragraph [ref=e413]:
+                      - generic [ref=e416]: Ingeniería Eléctrica
+                    - group [ref=e417]:
+                      - generic "Ver experiencia" [ref=e418] [cursor=pointer]
+                - cell "Pendiente de extracción" [ref=e422]
+                - cell "Pendiente de extracción" [ref=e424]
+                - cell "Pendiente de extracción" [ref=e426]
+                - cell [ref=e428]:
+                  - generic [ref=e429]:
+                    - generic [ref=e430]: Estado de Sin nombre informado
+                    - combobox "Estado de Sin nombre informado" [ref=e431]:
+                      - option "Nuevo" [selected]
+                      - option "Entrevista"
+                      - option "Contratado"
+                      - option "Rechazado"
+                    - link "Ver CV de Sin nombre informado (abre en otra pestaña)" [ref=e432] [cursor=pointer]:
+                      - /url: http://127.0.0.1:8017/rrhh/candidatos/9004/cv
+                      - generic [ref=e435]: Ver Perfil/CV
+                    - button "Reintentar extracción" [ref=e437] [cursor=pointer]
+      - generic [ref=e438]:
+        - generic [ref=e439]: Escanor · Recursos Humanos
+        - generic [ref=e442]: La revisión de cada postulación está a cargo de tu equipo.

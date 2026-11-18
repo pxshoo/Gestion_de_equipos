@@ -22,11 +22,12 @@
         <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100">
             <div>
                 <a href="{{ route('login') }}" class="auth-brand block">
-                    <img src="{{ asset('images/pc-logo.png') }}" alt="PC Geek" />
+                    <img src="{{ asset('images/pc-logo.png') }}" alt="{{ config('app.name') }}" />
+                    <span class="block mt-3 text-center text-xl font-semibold tracking-tight">{{ config('app.name') }}</span>
                 </a>
             </div>
 
-            <div class="auth-card w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
+            <div data-motion-page class="auth-card w-full sm:max-w-md mt-6 px-6 py-4 bg-white shadow-md overflow-hidden sm:rounded-lg">
                 {{ $slot }}
                 <div class="mt-6 text-center text-sm">
                     <a href="{{ route('login') }}" class="underline text-gray-600">Volver al inicio de sesión</a>

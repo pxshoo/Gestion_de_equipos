@@ -1,0 +1,32 @@
+- generic [ref=f1e1]:
+  - button "Cambiar tema" [ref=f1e2] [cursor=pointer]:
+    - generic [ref=f1e4]:
+      - generic [ref=f1e5]: 
+      - generic [ref=f1e7]: 
+  - generic [ref=f1e10]:
+    - img "PC Geek" [ref=f1e12]
+    - generic [ref=f1e13]:
+      - heading "Bienvenido de nuevo" [level=1] [ref=f1e14]:  Bienvenido de nuevo
+      - paragraph [ref=f1e15]: Ingresa tus credenciales para acceder al panel de inventario de equipos.
+      - generic [ref=f1e16]:
+        - generic [ref=f1e17]:
+          - generic [ref=f1e18]: Correo electrónico
+          - generic [ref=f1e19]:
+            - generic: 
+            - textbox "Correo electrónico" [active] [ref=f1e20]:
+              - /placeholder: tucorreo@pcgeek.cl
+        - generic [ref=f1e21]:
+          - generic [ref=f1e22]: Contraseña
+          - generic [ref=f1e23]:
+            - generic: 
+            - textbox "Contraseña" [ref=f1e24]:
+              - /placeholder: ••••••••
+            - button "" [ref=f1e25] [cursor=pointer]
+        - generic [ref=f1e27]:
+          - generic [ref=f1e28]:
+            - checkbox "Recordarme" [ref=f1e29]
+            - generic [ref=f1e30]: Recordarme
+          - link "¿Olvidaste tu contraseña?" [ref=f1e31] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/forgot-password
+        - button "Iniciar sesión" [ref=f1e32] [cursor=pointer]
+      - paragraph [ref=f1e33]: Acceso exclusivo para personal autorizado de PC Geek.

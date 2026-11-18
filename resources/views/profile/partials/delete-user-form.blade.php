@@ -1,55 +1,45 @@
-<section class="space-y-6">
-    <header>
-        <h2 class="text-lg font-medium text-gray-900">
-            {{ __('Eliminar cuenta') }}
-        </h2>
-
-        <p class="mt-1 text-sm text-gray-600">
-            {{ __('La eliminación de tu cuenta es permanente. Guarda la información que necesites antes de continuar.') }}
-        </p>
-    </header>
-
-    <x-danger-button
-        x-data=""
-        x-on:click.prevent="$dispatch('open-modal', 'confirm-user-deletion')"
-    >{{ __('Eliminar cuenta') }}</x-danger-button>
-
-    <x-modal name="confirm-user-deletion" :show="$errors->userDeletion->isNotEmpty()" focusable>
-        <form method="post" action="{{ route('profile.destroy') }}" class="p-6">
+<section id="eliminar-cuenta" class="profile-panel profile-danger" aria-labelledby="profile-delete-title" tabindex="-1"
+    x-data="{
+        previousOverflow: null,
+        init() { if ({{ $errors->userDeletion->isNotEmpty() ? 'true' : 'false' }}) this.$nextTick(() => this.open()); },
+        open() {
+            if (this.$refs.dialog.open) return;
+            this.previousOverflow = document.documentElement.style.overflow;
+            this.$refs.dialog.showModal();
+            document.documentElement.style.overflow = 'hidden';
+            this.$refs.dialog.querySelector('input[name=password]').focus();
+        },
+        close() { this.$refs.dialog.close(); },
+        closed() {
+            if (this.previousOverflow !== null) document.documentElement.style.overflow = this.previousOverflow;
+            this.previousOverflow = null;
+            this.$refs.trigger.focus();
+        },
+        destroy() { if (this.previousOverflow !== null) document.documentElement.style.overflow = this.previousOverflow; }
+    }">
+    <div class="profile-danger-description">
+        <header class="profile-panel-heading">
+            <span class="profile-section-icon" aria-hidden="true"><x-rrhh.icon name="trash"/></span>
+            <div><h2 id="profile-delete-title">Eliminar cuenta</h2><p>Esta acción es permanente. Guarda la información que necesites antes de continuar.</p></div>
+        </header>
+        <button type="button" class="profile-button profile-button-danger-outline" x-ref="trigger" @click="open()" aria-haspopup="dialog" aria-controls="confirm-user-deletion"><x-rrhh.icon name="trash" class="h-4 w-4"/>Eliminar cuenta</button>
+    </div>
+    <dialog id="confirm-user-deletion" class="profile-delete-dialog" x-ref="dialog" aria-labelledby="profile-delete-dialog-title" aria-describedby="profile-delete-dialog-description" @cancel.prevent="close()" @close="closed()">
+        <form method="post" action="{{ route('profile.destroy') }}" class="profile-delete-form">
             @csrf
             @method('delete')
-
-            <h2 class="text-lg font-medium text-gray-900">
-                {{ __('¿Quieres eliminar tu cuenta?') }}
-            </h2>
-
-            <p class="mt-1 text-sm text-gray-600">
-                {{ __('Introduce tu contraseña para confirmar la eliminación permanente de tu cuenta.') }}
-            </p>
-
+            <span class="profile-section-icon" aria-hidden="true"><x-rrhh.icon name="trash"/></span>
+            <h2 id="profile-delete-dialog-title">¿Quieres eliminar tu cuenta?</h2>
+            <p id="profile-delete-dialog-description">Introduce tu contraseña para confirmar la eliminación permanente de tu cuenta.</p>
             <div class="mt-6">
-                <x-input-label for="password" value="{{ __('Contraseña') }}" class="sr-only" />
-
-                <x-text-input
-                    id="password"
-                    name="password"
-                    type="password"
-                    class="mt-1 block w-3/4"
-                    placeholder="{{ __('Contraseña') }}"
-                />
-
-                <x-input-error :messages="$errors->userDeletion->get('password')" class="mt-2" />
+                <x-input-label for="password" value="Contraseña actual"/>
+                <x-profile.password-input id="password" name="password" autocomplete="current-password" :invalid="$errors->userDeletion->has('password')" error-id="profile-delete-password-error"/>
+                <x-input-error id="profile-delete-password-error" class="profile-field-error" :messages="$errors->userDeletion->get('password')"/>
             </div>
-
-            <div class="mt-6 flex justify-end">
-                <x-secondary-button x-on:click="$dispatch('close')">
-                    {{ __('Cancelar') }}
-                </x-secondary-button>
-
-                <x-danger-button class="ms-3">
-                    {{ __('Eliminar cuenta') }}
-                </x-danger-button>
+            <div class="profile-dialog-actions">
+                <button type="button" class="profile-button profile-button-secondary" @click="close()">Cancelar</button>
+                <button type="submit" class="profile-button profile-button-danger">Eliminar mi cuenta</button>
             </div>
         </form>
-    </x-modal>
+    </dialog>
 </section>

@@ -1,0 +1,275 @@
+{
+  "checks": 45,
+  "passed": 45,
+  "failures": [],
+  "results": [
+    {
+      "name": "private path /.env",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "private path /.git/config",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "private path /storage/cvs/synthetic.pdf",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "private path /storage/../.env",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "private path /vendor/autoload.php",
+      "status": 404,
+      "expected": 404,
+      "passed": true
+    },
+    {
+      "name": "guest GET /rrhh",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /rrhh",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest GET /dashboard",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /dashboard",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest GET /rrhh/candidatos/1/cv",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /rrhh/candidatos/1/cv",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest GET /rrhh/candidatos/1/detalles",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /rrhh/candidatos/1/detalles",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest GET /rrhh/candidatos/export",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /rrhh/candidatos/export",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest GET /usuarios",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "guest HEAD /usuarios",
+      "status": 401,
+      "expected": 401,
+      "passed": true
+    },
+    {
+      "name": "host poisoning",
+      "status": 400,
+      "expected": 400,
+      "passed": true
+    },
+    {
+      "name": "public CSRF",
+      "status": 419,
+      "expected": 419,
+      "passed": true
+    },
+    {
+      "name": "cross-origin credentials not allowed",
+      "passed": true
+    },
+    {
+      "name": "hr login",
+      "status": 302,
+      "expected": 302,
+      "passed": true
+    },
+    {
+      "name": "hr HR access",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "hr equipment access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "hr user administration denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "hr forged CSRF",
+      "status": 419,
+      "expected": 419,
+      "passed": true
+    },
+    {
+      "name": "hr cannot change notification recipients",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "HR SQL injection",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "equipment login",
+      "status": 302,
+      "expected": 302,
+      "passed": true
+    },
+    {
+      "name": "equipment HR access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "equipment equipment access",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "equipment user administration denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "equipment forged CSRF",
+      "status": 419,
+      "expected": 419,
+      "passed": true
+    },
+    {
+      "name": "equipment cannot change notification recipients",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "none login",
+      "status": 302,
+      "expected": 302,
+      "passed": true
+    },
+    {
+      "name": "none HR access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "none equipment access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "none user administration denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "none forged CSRF",
+      "status": 419,
+      "expected": 419,
+      "passed": true
+    },
+    {
+      "name": "none cannot change notification recipients",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "reader login",
+      "status": 302,
+      "expected": 302,
+      "passed": true
+    },
+    {
+      "name": "reader HR access",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "reader equipment access",
+      "status": 200,
+      "expected": 200,
+      "passed": true
+    },
+    {
+      "name": "reader user administration denied",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    },
+    {
+      "name": "reader forged CSRF",
+      "status": 419,
+      "expected": 419,
+      "passed": true
+    },
+    {
+      "name": "reader cannot change notification recipients",
+      "status": 403,
+      "expected": 403,
+      "passed": true
+    }
+  ]
+}

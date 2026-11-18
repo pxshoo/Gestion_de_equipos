@@ -1,0 +1,158 @@
+/* Candidate dossiers inherit the Escanor palette; no fixed content heights. */
+@layer components {
+    body.hr-admin.hr-ui .hr-position-tabs { @apply grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4; }
+    body.hr-admin.hr-ui .hr-position-tab { @apply flex min-h-16 min-w-0 items-center justify-between gap-3 rounded-xl p-4 text-sm font-medium no-underline transition-colors duration-200; background: var(--app-bg); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-position-tab > span { @apply min-w-0 leading-6; }
+    body.hr-admin.hr-ui .hr-position-tab > strong { @apply shrink-0 text-lg; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-position-tab:hover { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-position-tab[aria-current="true"] { background: var(--hr-accent-soft); color: var(--hr-accent-ink); box-shadow: inset 0 0 0 1px currentColor; }
+    body.hr-admin.hr-ui .hr-position-tab:focus-visible { outline: 2px solid var(--escanor-blue); outline-offset: 3px; }
+    body.hr-admin.hr-ui .hr-position-heading { @apply flex flex-wrap items-center justify-between gap-3 px-4 pb-0 pt-6 sm:px-6; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-position-section + .hr-position-section { @apply mt-2; }
+    body.hr-admin.hr-ui .hr-candidate-grid { @apply items-stretch gap-4 p-4 sm:p-5; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-candidate-card {
+        --hr-card-header-bg: #06488f;
+        --hr-card-header-ink: #ffffff;
+        --hr-card-header-muted: #dbeafe;
+        --hr-card-avatar-bg: #ffdf85;
+        --hr-card-avatar-ink: #684600;
+        --hr-card-profile-bg: #edf4fe;
+        --hr-card-profile-ink: #153e6b;
+        --hr-card-profile-muted: #3b5f87;
+        --hr-card-border: #dce6f3;
+        @apply rounded-2xl p-4;
+        background: var(--surface-strong);
+        border-color: var(--hr-card-border);
+        box-shadow: 0 4px 16px rgb(6 72 143 / 0.06);
+        transition: box-shadow 200ms ease-out, border-color 200ms ease-out;
+    }
+    body.hr-admin.hr-ui .hr-card-header { @apply -mx-4 -mt-4 gap-2 p-4; background: var(--hr-card-header-bg); color: var(--hr-card-header-ink); }
+    body.hr-admin.hr-ui .hr-card-header .hr-candidate-identity { @apply gap-2; flex: 1 1 180px; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-candidate-avatar { @apply h-9 w-9 rounded-lg text-xs font-semibold; background: var(--hr-card-avatar-bg); color: var(--hr-card-avatar-ink); }
+    body.hr-admin.hr-ui .hr-candidate-name { @apply text-base font-semibold leading-5 tracking-tight; color: var(--hr-card-header-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-card-date { @apply mt-1.5 flex items-center gap-1.5 text-xs leading-5; color: var(--hr-card-header-muted); }
+    body.hr-admin.hr-ui .hr-card-status { @apply min-h-11; }
+    body.hr-admin.hr-ui .hr-candidate-card[data-status] .hr-status-badge { @apply gap-2 px-3 py-2 text-xs font-medium; background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-candidate-card[data-status="nuevo"] .hr-status-badge { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card[data-status="entrevista"] .hr-status-badge { background: var(--hr-purple-soft); color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card[data-status="contratado"] .hr-status-badge { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card[data-status="rechazado"] .hr-status-badge { background: var(--hr-error-soft); color: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .hr-status-dot { @apply h-1.5 w-1.5; background: currentColor; }
+    body.hr-admin.hr-ui .hr-card-status:focus-within { --tw-ring-color: #ffdf85; --tw-ring-offset-color: var(--hr-card-header-bg); }
+    body.hr-admin.hr-ui .hr-card-header select:focus-visible { outline-color: #ffdf85; }
+    body.hr-admin.hr-ui .hr-card-contact-block { @apply my-4; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-candidate-contact { @apply grid gap-1.5 text-sm leading-5; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-candidate-contact > p { @apply m-0 flex min-w-0 items-start gap-2; }
+    body.hr-admin.hr-ui .hr-candidate-contact > p > svg { @apply mt-0.5; }
+    body.hr-admin.hr-ui .hr-candidate-contact > p > span { @apply min-w-0; }
+    body.hr-admin.hr-ui .hr-card-contact-block .hr-cv-complete { @apply mt-3 text-xs; }
+    body.hr-admin.hr-ui .hr-cv-complete .hr-progress-heading { @apply items-center gap-2; }
+    body.hr-admin.hr-ui .hr-cv-complete .hr-progress-heading > strong { @apply font-medium; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-card-profile { @apply rounded-xl p-3; background: var(--hr-card-profile-bg); }
+    body.hr-admin.hr-ui .hr-experience-title { @apply text-base font-semibold leading-6; color: var(--hr-card-profile-ink); }
+    body.hr-admin.hr-ui .hr-card-profile .hr-muted { color: var(--hr-card-profile-muted); }
+    body.hr-admin.hr-ui .hr-card-profile .hr-experience > p + p { @apply mt-2 text-sm leading-5; color: var(--hr-card-profile-muted); }
+    body.hr-admin.hr-ui .hr-card-profile .hr-experience > details { @apply mt-2; }
+    body.hr-admin.hr-ui .hr-card-profile .hr-experience summary { @apply min-h-11 text-xs; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-card-skills { @apply grid grid-cols-1 gap-4 py-4; }
+    body.hr-admin.hr-ui .hr-card-skill-group:first-child { @apply col-span-1; }
+    body.hr-admin.hr-ui .hr-card-section-title { @apply mb-2 flex items-center justify-between gap-3 text-[13px] font-semibold leading-5; color: var(--ink); }
+    body.hr-admin.hr-ui .hr-card-section-label { @apply inline-flex min-w-0 items-center gap-2; }
+    body.hr-admin.hr-ui .hr-card-section-label > svg { color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-card-skill-group:first-child .hr-card-section-label > svg { color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-card-section-title .hr-card-skill-count { @apply text-xs font-medium tabular-nums; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-skill-list { @apply gap-1.5; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-skill-list .hr-pill { @apply rounded-md px-2.5 py-1 text-[13px] leading-5; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-pill-indigo { background: var(--hr-purple-soft); color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-pill-teal { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-card-certifications .hr-card-section-label > svg { color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-certificate-list { @apply grid gap-2; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-certificate { @apply inline-block rounded-lg border-0 px-3 py-2 text-[13px] leading-5; background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-skill-empty { @apply text-xs leading-5; }
+    body.hr-admin.hr-ui .hr-candidate-card .hr-skills-toggle { @apply min-h-11 gap-1.5 text-xs; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-card-disclosure > summary::-webkit-details-marker { display: none; }
+    body.hr-admin.hr-ui .hr-card-when-open { display: none; }
+    body.hr-admin.hr-ui .hr-card-disclosure[open] > summary > .hr-card-when-open { display: inline; }
+    body.hr-admin.hr-ui .hr-card-disclosure[open] > summary > .hr-card-when-closed { display: none; }
+    body.hr-admin.hr-ui .hr-card-footer { @apply mt-auto border-t pt-4; border-color: var(--hr-card-border); }
+    body.hr-admin.hr-ui .hr-card-buttons { @apply gap-2; }
+    body.hr-admin.hr-ui .hr-card-primary { @apply min-h-11 rounded-lg px-3 py-2.5 text-sm font-semibold; background: #06488f; color: #fff; box-shadow: none; }
+    body.hr-admin.hr-ui .hr-card-primary:hover { background: #04356c; box-shadow: 0 4px 12px rgb(6 72 143 / 0.18); }
+    body.hr-admin.hr-ui .hr-card-action-arrow { @apply ml-auto; transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
+    body.hr-admin.hr-ui .hr-card-primary:hover .hr-card-action-arrow { transform: translateX(3px); }
+    body.hr-admin.hr-ui .hr-card-secondary { @apply min-h-11 rounded-lg border-0 px-3 py-2.5 text-sm font-medium; color: var(--muted); background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-card-secondary:hover { color: var(--escanor-blue); background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-card-secondary-actions { @apply mt-2 flex-wrap gap-x-4 gap-y-0; }
+    body.hr-admin.hr-ui :is(.hr-card-delete, .hr-card-retry) { @apply inline-flex min-h-11 items-center gap-1.5 rounded text-xs font-medium no-underline; }
+    body.hr-admin.hr-ui .hr-card-delete { color: #b94a53; }
+    body.hr-admin.hr-ui .hr-card-delete:hover { color: #9f1239; text-decoration: underline; }
+    body.hr-admin.hr-ui .hr-card-retry { color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-card-retry:hover { text-decoration: underline; text-underline-offset: 4px; }
+    body.hr-admin.hr-ui .hr-candidate-card ::selection { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-candidate-card summary { text-underline-offset: 4px; }
+    body.hr-admin.hr-ui .hr-candidate-card summary:hover { text-decoration: underline; }
+    body.hr-admin.hr-ui.theme-dark .hr-card-primary { background: #9cc9ff; color: #0f172a; }
+    body.hr-admin.hr-ui.theme-dark .hr-card-primary:hover { background: #bfdbfe; }
+    body.hr-admin.hr-ui.theme-dark .hr-candidate-card {
+        --hr-card-header-bg: #10345b;
+        --hr-card-header-ink: #f1f5f9;
+        --hr-card-header-muted: #c9dffa;
+        --hr-card-avatar-bg: #f9cd67;
+        --hr-card-avatar-ink: #513400;
+        --hr-card-profile-bg: #132b48;
+        --hr-card-profile-ink: #d8e9ff;
+        --hr-card-profile-muted: #a9c8e8;
+        --hr-card-border: #263c57;
+    }
+    @media (min-width: 420px) {
+        body.hr-admin.hr-ui .hr-card-skill-group { @apply relative; }
+        body.hr-admin.hr-ui .hr-card-skill-group:has(> details) .hr-card-section-title { @apply pr-24; }
+        body.hr-admin.hr-ui .hr-card-skill-group:has(> details) .hr-card-skill-count { display: none; }
+        body.hr-admin.hr-ui .hr-card-skill-group > details > summary { @apply absolute right-0 -top-3; }
+    }
+    @media (min-width: 1280px) {
+        body.hr-admin.hr-ui .hr-candidate-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        body.hr-admin.hr-ui .hr-candidate-card .hr-card-buttons { grid-template-columns: minmax(0, 1fr); }
+    }
+    @supports (grid-template-rows: subgrid) {
+        @media (min-width: 1024px) {
+            /* Each desktop row shares content-sized tracks, including nested skills. */
+            body.hr-admin.hr-ui .hr-candidate-grid { row-gap: 16px; }
+            body.hr-admin.hr-ui .hr-candidate-card {
+                display: grid;
+                grid-template-rows: subgrid;
+                grid-row: span 7;
+                row-gap: 16px;
+            }
+            body.hr-admin.hr-ui .hr-card-header {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) max-content;
+            }
+            body.hr-admin.hr-ui .hr-card-header .hr-candidate-identity { align-self: stretch; }
+            body.hr-admin.hr-ui .hr-candidate-identity > div { @apply flex flex-col self-stretch; }
+            body.hr-admin.hr-ui .hr-candidate-card .hr-card-date { @apply mt-auto pt-1.5; }
+            body.hr-admin.hr-ui .hr-card-contact-block { @apply m-0; }
+            body.hr-admin.hr-ui .hr-card-profile .hr-experience { @apply flex h-full flex-col; }
+            body.hr-admin.hr-ui .hr-card-profile .hr-experience > details:not([open]) { @apply mt-auto pt-2; }
+            body.hr-admin.hr-ui .hr-card-skills {
+                grid-template-rows: subgrid;
+                grid-row: span 3;
+                row-gap: 16px;
+                align-content: normal;
+                padding-block: 0;
+            }
+            body.hr-admin.hr-ui .hr-card-footer { @apply mt-0 flex flex-col self-stretch; }
+            body.hr-admin.hr-ui .hr-card-secondary-actions { @apply mt-auto pt-2; }
+        }
+    }
+    @media (hover: hover) {
+        body.hr-admin.hr-ui .hr-candidate-card:hover { transform: none; box-shadow: 0 8px 24px rgb(15 23 42 / 0.08); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        body.hr-admin.hr-ui .hr-card-saving { animation: hr-card-saving 800ms linear infinite; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        body.hr-admin.hr-ui .hr-card-primary:hover .hr-card-action-arrow { transform: none; }
+    }
+}
+@keyframes hr-card-saving { to { transform: rotate(360deg); } }

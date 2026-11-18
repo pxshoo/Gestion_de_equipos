@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventario TI - Gestión de Equipos</title>
+    <title>Gestión de equipos | {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg?v=2') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     @php
         $assetVersion = '11';
     @endphp
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('css/dashboard.css?v=' . $assetVersion) }}">
     <!-- Chart.js para Gráficos -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('vendor/chart.js/chart.umd.js') }}"></script>
+    <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Gridstack: layout de widgets arrastrables/redimensionables para el panel personalizable -->
-    <link href="https://cdn.jsdelivr.net/npm/gridstack@10.1.2/dist/gridstack.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/gridstack@10.1.2/dist/gridstack-all.js"></script>
+    <link href="{{ asset('vendor/gridstack/gridstack.min.css') }}" rel="stylesheet">
+    <script src="{{ asset('vendor/gridstack/gridstack-all.js') }}"></script>
     <style>
         :root {
             --bg: #eef6f5;
@@ -1026,7 +1026,7 @@
     <div id="pageLoader" aria-live="polite" aria-busy="true">
         <div class="loader-card">
             <div class="loader-orb" aria-hidden="true">
-                <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="PC logo">
+                <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="{{ config('app.name') }}">
             </div>
             <div class="loader-copy">
                 <div class="loader-title">Cargando inventario</div>
@@ -1051,7 +1051,7 @@
         ];
     @endphp
 
-    <div class="container-fluid py-4 app-shell">
+    <div data-motion-page class="container-fluid py-4 app-shell">
         @if (session('status'))
             <div class="alert alert-success border-0 shadow-sm rounded-4 mb-4">{{ session('status') }}</div>
         @endif
@@ -1063,17 +1063,21 @@
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div class="d-flex align-items-center gap-3">
                     <div class="brand-logo-wrap">
-                        <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="PC logo" class="brand-mark">
+                        <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="{{ config('app.name') }}" class="brand-mark">
                     </div>
                     <div>
-                        <div class="fw-semibold">Panel de inventario</div>
+                        <div class="fw-semibold">{{ config('app.name') }}</div>
                         <div class="topbar-subtitle">Gestión de equipos y control de reasignaciones</div>
                     </div>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <nav class="top-nav-links">
+                        @if(auth()->user()->puedeElegirPlataforma())<a href="{{ route('plataformas.index') }}" class="top-nav-link"><i class="bi bi-grid"></i> Plataformas</a>@endif
                         <a href="{{ route('dashboard') }}" class="top-nav-link active"><i class="bi bi-speedometer2"></i> Dashboard</a>
                         <a href="{{ route('reasignaciones.index') }}" class="top-nav-link"><i class="bi bi-arrow-repeat"></i> Reasignaciones</a>
+                        @if (auth()->user()?->puedeGestionarRRHH())
+                            <a href="{{ route('rrhh.index') }}" class="top-nav-link"><i class="bi bi-people"></i> RRHH</a>
+                        @endif
                         @if (auth()->user()?->isSuperAdmin())
                             <a href="{{ route('usuarios.index') }}" class="top-nav-link"><i class="bi bi-shield-lock"></i> Accesos</a>
                         @endif
@@ -1086,6 +1090,7 @@
                             </span>
                         </span>
                     </button>
+                    @if (auth()->user()?->isSuperAdmin())
                     <button
                         type="button"
                         class="btn btn-outline-primary btn-sm"
@@ -1093,6 +1098,7 @@
                         data-bs-target="#notificationEmailsModal">
                         <i class="bi bi-envelope"></i> Correos de notificación ({{ $notificationEmails->count() }})
                     </button>
+                    @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button type="submit" class="btn btn-outline-danger btn-sm"><i class="bi bi-power"></i> Cerrar sesión</button>
@@ -1124,7 +1130,7 @@
                     </div>
                 </div>
                 <p class="visually-hidden" id="metricKeyboardHelp">Usa Control y las flechas para mover un panel. Usa Control, Mayús y las flechas para cambiar su tamaño.</p>
-                <div class="grid-stack" id="metricsGrid" aria-label="Panel de métricas personalizable"></div>
+                <div class="grid-stack" id="metricsGrid" data-motion-list aria-label="Panel de métricas personalizable"></div>
             </div>
         </section>
 
@@ -1405,6 +1411,7 @@
         @method('DELETE')
     </form>
 
+    @if (auth()->user()?->isSuperAdmin())
     <div class="modal fade" id="notificationEmailsModal" tabindex="-1" aria-labelledby="notificationEmailsModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4">
@@ -1443,7 +1450,7 @@
                                         <td class="fw-semibold">{{ $notifEmail->email }}</td>
                                         <td class="text-muted">{{ $notifEmail->descripcion ?: '—' }}</td>
                                         <td class="text-end">
-                                            <form method="POST" action="{{ route('notificacion-correos.destroy', $notifEmail->id) }}" onsubmit="return confirm('¿Eliminar el correo {{ $notifEmail->email }} de la lista de notificaciones?');">
+                                            <form method="POST" action="{{ route('notificacion-correos.destroy', $notifEmail->id) }}" data-confirm="¿Eliminar el correo {{ $notifEmail->email }} de la lista de notificaciones?" onsubmit="return confirm(this.dataset.confirm);">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-sm btn-outline-danger">Quitar</button>
@@ -1481,6 +1488,7 @@
         </div>
     </div>
 
+    @endif
     <div class="modal fade" id="equipoDetailModal" tabindex="-1" aria-labelledby="equipoDetailModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl modal-dialog-scrollable">
             <div class="modal-content border-0 shadow-lg rounded-4">
@@ -2013,8 +2021,8 @@
             }
         };
 
-        window.addEventListener('load', () => {
-            setTimeout(hidePageLoader, 220);
+        document.addEventListener('DOMContentLoaded', () => {
+            hidePageLoader();
         });
 
         window.addEventListener('pageshow', (event) => {
@@ -2618,6 +2626,7 @@
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 250 },
                     cutout: '76%',
                     plugins: { legend: { position: 'right', labels: { usePointStyle: true, boxWidth: 8, padding: 16, color: document.body.classList.contains('theme-dark') ? '#bccbda' : '#53647a' } } },
                 },

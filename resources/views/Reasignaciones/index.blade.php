@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reasignaciones - Inventario TI</title>
+    <title>Reasignaciones | {{ config('app.name') }}</title>
     <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg?v=2') }}">
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     <!-- Bootstrap 5 CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('vendor/bootstrap-icons/bootstrap-icons.min.css') }}" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ asset('vendor/bootstrap/bootstrap.bundle.min.js') }}"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
     <div id="pageLoader" aria-live="polite" aria-busy="true">
         <div class="loader-card">
             <div class="loader-orb" aria-hidden="true">
-                <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="PC logo">
+                <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="{{ config('app.name') }}">
             </div>
             <div class="loader-copy">
                 <div class="loader-title">Cargando reasignaciones</div>
@@ -58,20 +58,21 @@
         $formatValue = fn ($value) => filled($value) ? $value : '—';
     @endphp
 
-    <div class="container-fluid py-4 app-shell">
+    <div data-motion-page class="container-fluid py-4 app-shell">
         <div class="topbar rounded-4 p-3 mb-4">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div class="d-flex align-items-center gap-3">
                     <div class="brand-logo-wrap">
-                        <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="PC logo" class="brand-mark">
+                        <img src="{{ asset('images/pc-logo.png?v=' . $assetVersion) }}" alt="{{ config('app.name') }}" class="brand-mark">
                     </div>
                     <div>
-                        <div class="fw-semibold">Historial de reasignaciones</div>
+                        <div class="fw-semibold">{{ config('app.name') }}</div>
                         <div class="topbar-subtitle">Seguimiento de cambios de asignación de equipos</div>
                     </div>
                 </div>
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <nav class="top-nav-links">
+                        @if(auth()->user()->puedeElegirPlataforma())<a href="{{ route('plataformas.index') }}" class="top-nav-link"><i class="bi bi-grid"></i> Plataformas</a>@endif
                         <a href="{{ route('dashboard') }}" class="top-nav-link"><i class="bi bi-speedometer2"></i> Dashboard</a>
                         <a href="{{ route('reasignaciones.index') }}" class="top-nav-link active"><i class="bi bi-arrow-repeat"></i> Reasignaciones</a>
                         @if (auth()->user()?->isSuperAdmin())
@@ -96,7 +97,7 @@
 
         <section class="inventory-overview" aria-labelledby="historyTitle">
             <div class="overview-content">
-                <div class="overview-eyebrow"><span class="overview-mark" aria-hidden="true"></span> PC Geek <span class="overview-divider">/</span> Historial de equipos</div>
+                <div class="overview-eyebrow"><span class="overview-mark" aria-hidden="true"></span> {{ config('app.name') }} <span class="overview-divider">/</span> Historial de equipos</div>
                 <h1 id="historyTitle">Cada equipo tiene<br><span>una historia.</span></h1>
                 <p>Consulta quién recibió cada equipo, de quién venía y cuándo cambió de responsable.</p>
                 <a href="{{ route('dashboard') }}" class="history-dashboard-link"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al inventario</a>
@@ -285,8 +286,8 @@
             }
         };
 
-        window.addEventListener('load', () => {
-            setTimeout(hidePageLoader, 220);
+        document.addEventListener('DOMContentLoaded', () => {
+            hidePageLoader();
         });
 
         window.addEventListener('pageshow', (event) => {

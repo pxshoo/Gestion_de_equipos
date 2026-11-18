@@ -1,0 +1,61 @@
+- generic [active] [ref=e1]:
+  - link "Ir al formulario de postulación" [ref=e2] [cursor=pointer]:
+    - /url: "#postulacion"
+  - banner [ref=e10]:
+    - generic [ref=e11]:
+      - link "Escanor, Grupo Avanze, portal de postulaciones" [ref=e12] [cursor=pointer]:
+        - /url: http://127.0.0.1:8017/postular
+        - img "Isotipo de Grupo Avanze" [ref=e13]
+        - generic [ref=e14]:
+          - generic [ref=e15]: Escanor
+          - generic [ref=e16]: Grupo Avanze
+      - generic [ref=e17]:
+        - generic [ref=e18]: Portal de postulaciones
+        - button "Cambiar tema" [ref=e19] [cursor=pointer]
+  - main [ref=e20]:
+    - generic [ref=e21]:
+      - generic [ref=e22]:
+        - generic [ref=e23]: Trabaja con nosotros
+        - heading "Postula a nuestro equipo" [level=1] [ref=e28]
+        - paragraph [ref=e29]: Tu experiencia tiene un lugar aquí. Comparte tu currículum para que nuestro equipo de Recursos Humanos conozca tus habilidades y trayectoria.
+        - generic [ref=e30]:
+          - heading "¿Qué pasa después?" [level=2] [ref=e31]
+          - list [ref=e33]:
+            - listitem [ref=e34]:
+              - generic [ref=e35]: "1"
+              - generic [ref=e36]:
+                - paragraph [ref=e37]: Envía tu currículum
+                - paragraph [ref=e38]: Selecciona un PDF con tu experiencia actualizada.
+            - listitem [ref=e39]:
+              - generic [ref=e40]: "2"
+              - generic [ref=e41]:
+                - paragraph [ref=e42]: Organizamos tu información
+                - paragraph [ref=e43]: Extraemos tu formación, habilidades y experiencia.
+            - listitem [ref=e44]:
+              - generic [ref=e45]: "3"
+              - generic [ref=e46]:
+                - paragraph [ref=e47]: El equipo revisa tu perfil
+                - paragraph [ref=e48]: Recursos Humanos evalúa tu postulación.
+      - region "Comparte tu currículum" [ref=e50]:
+        - generic [ref=e55]:
+          - heading "Comparte tu currículum" [level=2] [ref=e56]
+          - paragraph [ref=e57]: Un archivo es suficiente para comenzar.
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]:
+              - generic [ref=e62]: Currículum en PDF
+              - generic [ref=e63]: Máximo 2 MB
+            - generic [ref=e64]:
+              - paragraph [ref=e68]: Tu próxima oportunidad empieza aquí
+              - paragraph [ref=e69]: Selecciona tu CV actualizado desde tu dispositivo.
+              - button "Currículum en PDF" [ref=e70] [cursor=pointer]
+            - paragraph [ref=e71]: Usa un PDF con texto seleccionable. Las imágenes escaneadas no se pueden procesar.
+          - generic [ref=e77]:
+            - heading "Una postulación, revisada por personas" [level=3] [ref=e78]
+            - paragraph [ref=e79]: El texto de tu CV se enviará a Google Gemini para organizar tu contacto, formación, habilidades y experiencia. El equipo de Recursos Humanos revisará tu postulación.
+          - button "Subir CV" [ref=e80] [cursor=pointer]
+          - status [ref=e84]: Recibirás una confirmación aquí al enviar tu archivo.
+  - contentinfo [ref=e85]:
+    - paragraph [ref=e86]: Escanor · Grupo Avanze
+    - link "Acceso del equipo" [ref=e87] [cursor=pointer]:
+      - /url: http://127.0.0.1:8017/login

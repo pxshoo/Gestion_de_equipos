@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "selector loads with both modules",
+      "passed": true
+    },
+    {
+      "name": "HR uses Escanor",
+      "passed": true
+    },
+    {
+      "name": "stored XSS never executes in cards",
+      "passed": true
+    },
+    {
+      "name": "local chart library loads",
+      "passed": true
+    },
+    {
+      "name": "chart instance renders",
+      "passed": true
+    },
+    {
+      "name": "stored XSS never executes in details",
+      "passed": true
+    },
+    {
+      "name": "local Bootstrap loads",
+      "passed": true
+    },
+    {
+      "name": "local GridStack loads",
+      "passed": true
+    },
+    {
+      "name": "inventory XSS never executes",
+      "passed": true
+    },
+    {
+      "name": "notification confirmation uses data instead of JS interpolation",
+      "passed": true
+    },
+    {
+      "name": "notification modal still opens for superadmin",
+      "passed": true
+    },
+    {
+      "name": "public form remains readable",
+      "passed": true
+    },
+    {
+      "name": "public mobile has no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "no JavaScript exceptions",
+      "passed": true
+    }
+  ],
+  "failures": [],
+  "errors": []
+}

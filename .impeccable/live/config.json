@@ -1,0 +1,16 @@
+{
+  "files": [
+    "resources/views/layouts/app.blade.php",
+    "resources/views/layouts/guest.blade.php",
+    "resources/views/components/rrhh/guest-layout.blade.php",
+    "resources/views/auth/login.blade.php",
+    "resources/views/Equipos/index.blade.php",
+    "resources/views/Reasignaciones/index.blade.php",
+    "resources/views/usuarios/index.blade.php",
+    "resources/views/welcome.blade.php"
+  ],
+  "exclude": ["resources/views/emails/**"],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

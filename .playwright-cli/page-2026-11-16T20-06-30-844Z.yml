@@ -1,0 +1,62 @@
+- generic [active] [ref=e1]:
+  - link "Ir al formulario de postulación" [ref=e2] [cursor=pointer]:
+    - /url: "#postulacion"
+  - banner [ref=e10]:
+    - generic [ref=e11]:
+      - link "Escanor, portal de postulaciones" [ref=e12] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/postular
+        - img "Logo de Escanor" [ref=e13]
+        - generic [ref=e14]: Escanor
+      - generic [ref=e15]:
+        - generic [ref=e16]: Portal de postulaciones
+        - button "Cambiar tema" [ref=e17] [cursor=pointer]
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "Postula a nuestro equipo" [level=1] [ref=e22]
+        - paragraph [ref=e23]: Tu experiencia tiene un lugar aquí. Comparte tu currículum para que nuestro equipo de Recursos Humanos conozca tus habilidades y trayectoria.
+        - generic [ref=e24]:
+          - heading "¿Qué pasa después?" [level=2] [ref=e25]
+          - list [ref=e27]:
+            - listitem [ref=e28]:
+              - generic [ref=e29]: "1"
+              - generic [ref=e30]:
+                - paragraph [ref=e31]: Envía tu currículum
+                - paragraph [ref=e32]: Selecciona un PDF o una foto nítida de tu CV actualizado.
+            - listitem [ref=e33]:
+              - generic [ref=e34]: "2"
+              - generic [ref=e35]:
+                - paragraph [ref=e36]: Organizamos tu información
+                - paragraph [ref=e37]: Extraemos tu formación, habilidades y experiencia.
+            - listitem [ref=e38]:
+              - generic [ref=e39]: "3"
+              - generic [ref=e40]:
+                - paragraph [ref=e41]: El equipo revisa tu perfil
+                - paragraph [ref=e42]: Recursos Humanos evalúa tu postulación.
+      - region "Comparte tu currículum" [ref=e44]:
+        - generic [ref=e49]:
+          - heading "Comparte tu currículum" [level=2] [ref=e50]
+          - paragraph [ref=e51]: Un archivo es suficiente para comenzar.
+        - generic [ref=e53]:
+          - generic [ref=e54]:
+            - generic [ref=e55]:
+              - generic [ref=e56]: Currículum en PDF o imagen
+              - generic [ref=e57]: Máximo 2 MB
+            - generic [ref=e58]:
+              - generic [ref=e63]:
+                - paragraph [ref=e64]: Tu próxima oportunidad empieza aquí
+                - paragraph [ref=e65]: Selecciona tu CV actualizado desde tu dispositivo.
+              - generic [ref=e66]:
+                - generic [ref=e67] [cursor=pointer]: Seleccionar archivo
+                - paragraph [ref=e69]: Ningún archivo seleccionado
+              - button "Currículum en PDF o imagen Seleccionar archivo" [ref=e70]
+            - paragraph [ref=e71]: Aceptamos PDF, JPG y PNG. Si es una foto, muestra la página completa, enfocada y sin sombras. Para varias páginas, usa un solo PDF.
+          - generic [ref=e77]:
+            - heading "Una postulación, revisada por personas" [level=3] [ref=e78]
+            - paragraph [ref=e79]: El contenido de tu CV se enviará a Google Gemini para organizar tu contacto, formación, habilidades y experiencia. En imágenes y PDF escaneados también se reconocerá el texto. El equipo de Recursos Humanos revisará tu postulación.
+          - button "Subir CV" [ref=e80] [cursor=pointer]
+          - paragraph [ref=e84]: Recibirás una confirmación aquí al enviar tu archivo.
+  - contentinfo [ref=e85]:
+    - paragraph [ref=e86]: Escanor · Trabaja con nosotros
+    - link "Acceso del equipo" [ref=e87] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/login

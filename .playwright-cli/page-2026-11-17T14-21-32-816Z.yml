@@ -1,0 +1,81 @@
+- generic [active] [ref=f6e1]:
+  - generic:
+    - status:
+      - generic: Escanor
+      - generic: Cargando tu espacio…
+  - generic [ref=f6e2]:
+    - navigation "Navegación principal" [ref=f6e3]:
+      - generic [ref=f6e5]:
+        - link "Escanor, inicio" [ref=f6e6] [cursor=pointer]:
+          - /url: http://127.0.0.1:8011/rrhh
+          - generic [ref=f6e7]: Escanor
+        - generic "Secciones principales" [ref=f6e8]:
+          - link "Dashboard" [ref=f6e9] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/dashboard
+          - link "Recursos Humanos" [ref=f6e16] [cursor=pointer]:
+            - /url: http://127.0.0.1:8011/rrhh
+        - generic [ref=f6e23]:
+          - link "Gestión de equipos" [ref=f6e24] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+          - button "Cambiar tema" [ref=f6e28] [cursor=pointer]
+          - button "Francisco González" [ref=f6e34] [cursor=pointer]
+    - main [ref=f6e42]:
+      - generic [ref=f6e43]:
+        - generic [ref=f6e44]:
+          - heading "Mi perfil" [level=1] [ref=f6e45]
+          - paragraph [ref=f6e46]: Tu información y la seguridad de tu cuenta, en un solo lugar.
+        - generic [ref=f6e47]:
+          - complementary "Tu cuenta" [ref=f6e48]:
+            - generic [ref=f6e49]:
+              - generic [aria-hidden] [ref=f6e50]: FG
+              - heading "Francisco González" [level=2] [ref=f6e51]
+              - paragraph [ref=f6e52]: francisco@example.com
+            - navigation "Secciones de tu perfil" [ref=f6e53]:
+              - link "Datos personales" [ref=f6e54] [cursor=pointer]:
+                - /url: "#personal"
+              - link "Seguridad" [ref=f6e61] [cursor=pointer]:
+                - /url: "#seguridad"
+              - link "Eliminar cuenta" [ref=f6e68] [cursor=pointer]:
+                - /url: "#eliminar-cuenta"
+          - generic [ref=f6e75]:
+            - region "Datos personales" [ref=f6e76]:
+              - generic [ref=f6e82]:
+                - heading "Datos personales" [level=2] [ref=f6e83]
+                - paragraph [ref=f6e84]: Así te identificas en Escanor. Mantén tu nombre y correo actualizados.
+              - generic [ref=f6e85]:
+                - generic [ref=f6e86]:
+                  - generic [ref=f6e87]:
+                    - generic [ref=f6e88]: Nombre
+                    - textbox "Nombre" [ref=f6e89]: Francisco González
+                  - generic [ref=f6e90]:
+                    - generic [ref=f6e91]: Correo electrónico
+                    - textbox "Correo electrónico" [ref=f6e92]: francisco@example.com
+                - button "Guardar datos" [ref=f6e94] [cursor=pointer]
+            - region "Cambiar contraseña" [ref=f6e97]:
+              - generic [ref=f6e103]:
+                - heading "Cambiar contraseña" [level=2] [ref=f6e104]
+                - paragraph [ref=f6e105]: Utiliza una contraseña larga y exclusiva para proteger tu cuenta.
+              - generic [ref=f6e106]:
+                - generic [ref=f6e107]:
+                  - generic [ref=f6e108]: Contraseña actual
+                  - generic [ref=f6e109]:
+                    - textbox "Contraseña actual" [ref=f6e110]
+                    - button "Mostrar contraseña" [ref=f6e111] [cursor=pointer]
+                - generic [ref=f6e115]:
+                  - generic [ref=f6e116]:
+                    - generic [ref=f6e117]: Nueva contraseña
+                    - generic [ref=f6e118]:
+                      - textbox "Nueva contraseña" [ref=f6e119]
+                      - button "Mostrar contraseña" [ref=f6e120] [cursor=pointer]
+                  - generic [ref=f6e124]:
+                    - generic [ref=f6e125]: Confirmar contraseña
+                    - generic [ref=f6e126]:
+                      - textbox "Confirmar contraseña" [ref=f6e127]
+                      - button "Mostrar contraseña" [ref=f6e128] [cursor=pointer]
+                - button "Actualizar contraseña" [ref=f6e133] [cursor=pointer]
+            - region "Eliminar cuenta" [ref=f6e137]:
+              - generic [ref=f6e138]:
+                - generic [ref=f6e144]:
+                  - heading "Eliminar cuenta" [level=2] [ref=f6e145]
+                  - paragraph [ref=f6e146]: Esta acción es permanente. Guarda la información que necesites antes de continuar.
+                - button "Eliminar cuenta" [ref=f6e147] [cursor=pointer]

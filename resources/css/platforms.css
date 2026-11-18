@@ -1,0 +1,26 @@
+@layer components {
+    body.hr-admin.hr-ui .platform-hub-heading { @apply mb-8; }
+    body.hr-admin.hr-ui .platform-hub-heading h1,
+    body.hr-admin.hr-ui .platform-empty h1 { @apply text-3xl font-semibold leading-tight tracking-tight sm:text-4xl; color: var(--ink); }
+    body.hr-admin.hr-ui .platform-hub-heading h1 + p { @apply mt-4 max-w-prose text-base leading-7; color: var(--muted); }
+    body.hr-admin.hr-ui .platform-options { @apply grid gap-6 md:grid-cols-2; }
+    body.hr-admin.hr-ui .platform-option { @apply flex min-w-0 flex-col items-start gap-6 rounded-2xl border p-6 no-underline sm:p-8; border-color: var(--panel-border); background: var(--surface-strong); color: var(--ink); transition: border-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out; }
+    body.hr-admin.hr-ui .platform-option:hover { border-color: var(--hr-accent-ink); box-shadow: 0 8px 24px rgb(6 72 143 / .08); transform: translateY(-2px); }
+    body.hr-admin.hr-ui .platform-option-icon { @apply inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl; color: var(--hr-accent-ink); background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui [data-platform="hr"] .platform-option-icon { color: var(--hr-gold-ink); background: var(--hr-gold-soft); }
+    body.hr-admin.hr-ui .platform-option h2 { @apply text-xl font-semibold leading-7 tracking-tight; }
+    body.hr-admin.hr-ui .platform-option p { @apply mt-3 text-sm leading-6; color: var(--muted); }
+    body.hr-admin.hr-ui .platform-option-action { @apply mt-auto flex w-full items-center justify-between gap-4 pt-2 text-sm font-semibold leading-6; color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .platform-option-action svg { @apply shrink-0; }
+    body.hr-admin.hr-ui .platform-admin-link { @apply mt-8 inline-flex min-h-11 items-center gap-3 rounded-lg text-sm font-medium underline-offset-4; color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .platform-admin-link:hover { text-decoration: underline; }
+    body.hr-admin.hr-ui .platform-empty { @apply max-w-2xl rounded-2xl border p-6 sm:p-8; border-color: var(--panel-border); background: var(--surface-strong); }
+    body.hr-admin.hr-ui .platform-empty h1 { @apply mt-6; }
+    body.hr-admin.hr-ui .platform-empty > p { @apply mt-4 text-base leading-7; color: var(--muted); }
+    body.hr-admin.hr-ui .platform-denied-actions { @apply mt-8 flex flex-wrap items-center gap-x-6 gap-y-3; }
+    body.hr-admin.hr-ui .platform-return-link { @apply inline-flex min-h-12 items-center justify-center gap-3 rounded-lg px-4 py-3 text-sm font-semibold no-underline; background: var(--hr-accent-ink); color: var(--surface-strong); }
+    body.hr-admin.hr-ui .platform-return-link:hover { opacity: .9; }
+    body.hr-admin.hr-ui .platform-signout-link { @apply min-h-12 rounded-lg px-1 py-3 text-sm font-medium underline-offset-4; color: var(--muted); }
+    body.hr-admin.hr-ui .platform-signout-link:hover { text-decoration: underline; }
+    body.hr-admin.hr-ui .platform-hub :focus-visible { outline: 2px solid var(--escanor-blue); outline-offset: 4px; }
+}

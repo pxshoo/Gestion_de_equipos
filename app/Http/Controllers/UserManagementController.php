@@ -9,6 +9,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Password;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class UserManagementController extends Controller
@@ -25,22 +27,26 @@ class UserManagementController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8'],
+            'password' => ['required', 'string', 'min:8', new \App\Rules\PasswordByteLength],
+            'can_manage_hr' => ['nullable', 'boolean'],
+            'can_manage_equipment' => ['nullable', 'boolean'],
             'can_crear' => ['nullable', 'boolean'],
             'can_editar' => ['nullable', 'boolean'],
             'can_eliminar' => ['nullable', 'boolean'],
-        ]);
+        ], $this->validationMessages(), ['name' => 'nombre', 'email' => 'correo electrónico', 'password' => 'contraseña']);
 
         $usuario = User::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+            'can_manage_hr' => $request->boolean('can_manage_hr'),
+            'can_manage_equipment' => $request->boolean('can_manage_equipment'),
             'can_crear' => $request->boolean('can_crear'),
             'can_editar' => $request->boolean('can_editar'),
             'can_eliminar' => $request->boolean('can_eliminar'),
         ]);
 
-        $this->enviarBienvenida($usuario, $data['password']);
+        $this->enviarBienvenida($usuario);
 
         return redirect()
             ->route('usuarios.index')
@@ -52,18 +58,22 @@ class UserManagementController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', Rule::unique('users', 'email')->ignore($usuario->id)],
-            'password' => ['nullable', 'string', 'min:8'],
+            'password' => ['nullable', 'string', 'min:8', new \App\Rules\PasswordByteLength],
+            'can_manage_hr' => ['nullable', 'boolean'],
+            'can_manage_equipment' => ['nullable', 'boolean'],
             'can_crear' => ['nullable', 'boolean'],
             'can_editar' => ['nullable', 'boolean'],
             'can_eliminar' => ['nullable', 'boolean'],
-        ]);
+        ], $this->validationMessages(), ['name' => 'nombre', 'email' => 'correo electrónico', 'password' => 'contraseña']);
 
-        $original = $usuario->only(['name', 'email', 'can_crear', 'can_editar', 'can_eliminar']);
+        $original = $usuario->only(['name', 'email', 'can_crear', 'can_editar', 'can_eliminar', 'can_manage_hr', 'can_manage_equipment']);
 
         $usuario->name = $data['name'];
         $usuario->email = $data['email'];
 
         if (! $usuario->isSuperAdmin()) {
+            $usuario->can_manage_hr = $request->boolean('can_manage_hr');
+            $usuario->can_manage_equipment = $request->boolean('can_manage_equipment');
             $usuario->can_crear = $request->boolean('can_crear');
             $usuario->can_editar = $request->boolean('can_editar');
             $usuario->can_eliminar = $request->boolean('can_eliminar');
@@ -73,11 +83,16 @@ class UserManagementController extends Controller
 
         if ($passwordCambiada) {
             $usuario->password = Hash::make($data['password']);
+            $usuario->remember_token = Str::random(60);
         }
 
         $usuario->save();
+        if ($passwordCambiada) {
+            app(\App\Services\RevokeUserSessions::class)->revoke($usuario,
+                $usuario->id === $request->user()->id ? $request->session()->getId() : null);
+        }
 
-        $cambios = $this->buildCambiosUsuario($original, $usuario->only(['name', 'email', 'can_crear', 'can_editar', 'can_eliminar']));
+        $cambios = $this->buildCambiosUsuario($original, $usuario->only(['name', 'email', 'can_crear', 'can_editar', 'can_eliminar', 'can_manage_hr', 'can_manage_equipment']));
 
         if ($passwordCambiada) {
             $cambios[] = ['label' => 'Contraseña', 'before' => '••••••••', 'after' => 'Actualizada'];
@@ -117,6 +132,19 @@ class UserManagementController extends Controller
             ->with('status', 'Usuario eliminado correctamente.');
     }
 
+    private function validationMessages(): array
+    {
+        return [
+            'required' => 'Completa el campo :attribute.',
+            'string' => 'El campo :attribute debe ser texto.',
+            'max.string' => 'El campo :attribute no puede superar :max caracteres.',
+            'email' => 'Introduce un correo electrónico válido.',
+            'email.unique' => 'Este correo electrónico ya está en uso.',
+            'password.min' => 'La contraseña debe tener al menos :min caracteres.',
+            'boolean' => 'Selecciona un valor de permiso válido.',
+        ];
+    }
+
     private function buildCambiosUsuario(array $original, array $actual): array
     {
         $labels = [
@@ -125,9 +153,11 @@ class UserManagementController extends Controller
             'can_crear' => 'Puede crear',
             'can_editar' => 'Puede editar',
             'can_eliminar' => 'Puede eliminar',
+            'can_manage_hr' => 'Puede gestionar RRHH',
+            'can_manage_equipment' => 'Acceso a Gestión de equipos',
         ];
 
-        $boolCampos = ['can_crear', 'can_editar', 'can_eliminar'];
+        $boolCampos = ['can_crear', 'can_editar', 'can_eliminar', 'can_manage_hr', 'can_manage_equipment'];
         $cambios = [];
 
         foreach ($actual as $campo => $valor) {
@@ -152,10 +182,12 @@ class UserManagementController extends Controller
         return $cambios;
     }
 
-    private function enviarBienvenida(User $usuario, string $passwordPlano): void
+    private function enviarBienvenida(User $usuario): void
     {
         try {
-            Mail::to($usuario->email)->send(new WelcomeUserMail($usuario->name, $usuario->email, $passwordPlano));
+            $token = Password::createToken($usuario);
+            $resetUrl = rtrim(config('app.url'), '/').route('password.reset', ['token' => $token, 'email' => $usuario->email], false);
+            Mail::to($usuario->email)->send(new WelcomeUserMail($usuario->name, $usuario->email, $resetUrl));
         } catch (\Throwable $e) {
             Log::error('No se pudo enviar el correo de bienvenida al usuario: ' . $e->getMessage());
         }

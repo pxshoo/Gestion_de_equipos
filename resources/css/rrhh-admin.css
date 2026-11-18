@@ -1,0 +1,263 @@
+/* Panel RRHH: superficies claras y colores de Escanor y su león. */
+@layer components {
+    body.hr-admin.hr-ui .hr-navigation { background: var(--surface-strong); }
+    body.hr-admin.hr-ui .hr-navigation-brand { @apply inline-flex min-h-11 items-center gap-3 rounded-lg no-underline; color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-link { @apply min-h-11 items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium no-underline; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-navigation-link > svg { @apply h-5 w-5 shrink-0; }
+    body.hr-admin.hr-ui .hr-navigation-link:hover { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-link[aria-current="page"] { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-navigation-icon-button { @apply h-11 w-11 shrink-0 items-center justify-center rounded-lg border-0; background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-icon-button:hover { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-navigation-account { @apply inline-flex min-h-11 max-w-full items-center gap-2 rounded-lg border-0 py-1.5 pl-2 pr-3 text-sm font-medium; background: transparent; color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-account:hover { background: var(--app-soft); }
+    body.hr-admin.hr-ui .hr-navigation-avatar { @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-navigation-dropdown { @apply absolute right-0 z-50 mt-3 w-60 rounded-xl p-2; background: var(--surface-strong); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12); }
+    body.hr-admin.hr-ui .hr-navigation-account-name { @apply break-words px-3 py-2 text-sm font-semibold; color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-menu-link { @apply flex min-h-11 w-full items-center gap-3 rounded-lg border-0 px-3 py-2 text-left text-sm no-underline; background: transparent; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-navigation-menu-link:hover { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-navigation-menu-link > svg { @apply h-5 w-5 shrink-0; }
+    body.hr-admin.hr-ui .hr-navigation-mobile { @apply pb-4; }
+    body.hr-admin.hr-ui .hr-navigation-mobile .hr-navigation-link { @apply flex w-full; }
+    body.hr-admin.hr-ui .hr-navigation-mobile-account { @apply rounded-xl p-2; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-chart-periods { @apply inline-flex max-w-full gap-1 rounded-xl p-1; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-chart-periods a { @apply inline-flex min-h-11 min-w-16 items-center justify-center rounded-lg px-4 py-2 text-sm font-medium no-underline transition-colors; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-chart-periods a:hover { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-chart-periods a[aria-current="page"] { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.app-page.hr-ui.hr-admin {
+        --ink: #0f172a;
+        --muted: #64748b;
+        --surface-strong: #ffffff;
+        --app-bg: #f8fafc;
+        --hr-canvas: #fff8e6;
+        --app-soft: #f1f5f9;
+        --panel-border: #f1f5f9;
+        --escanor-blue: #06488f;
+        --escanor-purple: #6b408e;
+        --escanor-yellow: #efb400;
+        --hr-link-hover: #04356c;
+        --hr-accent-soft: #e8f0fc;
+        --hr-accent-ink: #06488f;
+        --hr-purple-soft: #eee7f6;
+        --hr-purple-ink: #613681;
+        --hr-gold-soft: #fff2c7;
+        --hr-gold-ink: #795400;
+        --hr-error-soft: #fff0f1;
+        --hr-error-ink: #8d202d;
+        --hr-primary-bg: #efb400;
+        --hr-primary-hover: #ffd05a;
+        --hr-primary-ink: #15294c;
+        --hr-chart-hover: #6b408e;
+        --hr-elevation: 0 2px 8px rgb(0 0 0 / 0.04);
+        background: var(--hr-canvas);
+    }
+    body.app-page.hr-ui.hr-admin.theme-dark {
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --surface-strong: #0f172a;
+        --app-bg: #020617;
+        --hr-canvas: #020617;
+        --app-soft: #1e293b;
+        --panel-border: #1e293b;
+        --escanor-blue: #9cc9ff;
+        --escanor-purple: #d3b5f0;
+        --hr-accent-soft: #253f65;
+        --hr-accent-ink: #b4d3ff;
+        --hr-purple-soft: #403055;
+        --hr-purple-ink: #dfc7f7;
+        --hr-gold-soft: #483c20;
+        --hr-gold-ink: #ffdc7b;
+        --hr-error-soft: #482b39;
+        --hr-error-ink: #ffd2d9;
+        --hr-chart-hover: #d3b5f0;
+        --hr-link-hover: #bfdbfe;
+        color-scheme: dark;
+    }
+    body.hr-admin.hr-ui, body.hr-admin .hr-ui {
+        --hr-ink: var(--ink);
+        --hr-muted: var(--muted);
+        --hr-surface: var(--surface-strong);
+        --hr-border: var(--panel-border);
+        --hr-soft: var(--app-soft);
+        color: var(--ink);
+    }
+    body.hr-admin.hr-ui .min-h-screen { background: var(--hr-canvas); }
+    body.hr-admin.hr-ui .hr-heading, body.hr-admin.hr-ui :is(h1, h2, h3) { color: var(--ink); }
+    body.hr-admin.hr-ui .hr-muted, body.hr-admin.hr-ui .hr-dashboard-footer { color: var(--muted); }
+    body.hr-admin.hr-ui .hr-accent { color: var(--escanor-blue); }
+    body.hr-admin.hr-ui nav a[aria-current="page"] { color: var(--escanor-blue); border-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui :is(a, button, summary, .hr-candidate-card) { @apply transition-all duration-200 ease-in-out; }
+    body.hr-admin.hr-ui :is(a, button, summary):focus-visible { outline: 2px solid var(--escanor-blue); outline-offset: 4px; --tw-ring-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-surface, body.hr-admin.hr-ui .hr-admin-hero, body.hr-admin.hr-ui .hr-candidate-card {
+        @apply rounded-2xl border;
+        color: var(--ink);
+        background: var(--surface-strong);
+        border-color: var(--panel-border);
+        box-shadow: var(--hr-elevation);
+    }
+    body.hr-admin.hr-ui .hr-section-heading { @apply border-0 p-6 sm:p-8; }
+    body.hr-admin.hr-ui .hr-admin-hero {
+        @apply overflow-hidden;
+        --ink: #ffffff;
+        --muted: #dbeafe;
+        color: #ffffff;
+        background: #06488f;
+        border-color: #06488f;
+    }
+    body.hr-admin.hr-ui .hr-admin-hero .hr-button-secondary { background: var(--hr-primary-bg); color: var(--hr-primary-ink); border-color: transparent; }
+    body.hr-admin.hr-ui .hr-admin-hero .hr-button-secondary:hover { background: var(--hr-primary-hover); border-color: transparent; }
+    body.hr-admin.hr-ui .hr-admin-hero :is(a, button):focus-visible { outline-color: #fff2c7; }
+    body.hr-admin.hr-ui .hr-stage-nav { @apply grid grid-cols-2 gap-4 px-6 pb-6 sm:grid-cols-4 sm:px-8 sm:pb-8; }
+    body.hr-admin.hr-ui .hr-admin-hero .hr-stage-nav { background: transparent; }
+    body.hr-admin.hr-ui .hr-stage-link {
+        @apply flex min-h-20 flex-wrap items-center justify-between gap-4 rounded-xl border border-transparent p-4 no-underline;
+        background: var(--hr-stage-soft, var(--hr-accent-soft));
+        color: var(--hr-stage-ink, var(--hr-accent-ink));
+    }
+    body.hr-admin.hr-ui .hr-stage-link > span:last-child { color: inherit; }
+    body.hr-admin.hr-ui .hr-stage-link:hover, body.hr-admin.hr-ui .hr-stage-link[aria-current="page"] { border-color: currentColor; }
+    body.hr-admin.hr-ui .hr-stage-entrevista { --hr-stage-soft: var(--hr-purple-soft); --hr-stage-ink: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-stage-contratado { --hr-stage-soft: var(--hr-gold-soft); --hr-stage-ink: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-stage-rechazado { --hr-stage-soft: var(--hr-error-soft); --hr-stage-ink: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .hr-processing-link { @apply flex min-h-12 items-center gap-4 rounded-xl px-0 py-2 no-underline; color: var(--ink); }
+    body.hr-admin.hr-ui .hr-processing-link:hover, body.hr-admin.hr-ui .hr-processing-link[aria-current="page"] { background: var(--app-bg); color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-processing-symbol { @apply inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg; background: var(--app-bg); color: var(--muted); }
+    body.hr-admin.hr-ui .hr-processing-completed { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-processing-pending { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-processing-processing { background: var(--hr-purple-soft); color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-processing-failed { background: var(--hr-error-soft); color: var(--hr-error-ink); }
+    body.hr-admin.hr-ui .hr-button-primary, body.hr-admin.hr-ui .hr-card-primary {
+        @apply min-h-12 rounded-xl px-4 py-3 text-sm font-semibold;
+        color: var(--hr-primary-ink);
+        background: var(--hr-primary-bg);
+        box-shadow: 0 2px 4px rgb(15 23 42 / 0.06);
+    }
+    body.hr-admin.hr-ui .hr-button-primary:hover, body.hr-admin.hr-ui .hr-card-primary:hover { background: var(--hr-primary-hover); box-shadow: 0 4px 8px rgb(15 23 42 / 0.10); }
+    body.hr-admin.hr-ui :is(.hr-button-secondary, .hr-button-export, .hr-card-secondary) {
+        @apply min-h-12 rounded-xl border px-4 py-3 text-sm font-medium;
+        color: var(--ink);
+        background: var(--surface-strong);
+        border-color: var(--panel-border);
+        box-shadow: none;
+    }
+    body.hr-admin.hr-ui :is(.hr-button-secondary, .hr-button-export, .hr-card-secondary):hover { background: var(--app-bg); border-color: var(--muted); }
+    body.hr-admin.hr-ui .hr-inline-link { @apply inline-flex min-h-11 items-center rounded-lg text-sm font-medium underline underline-offset-4; color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-inline-link:hover { color: var(--hr-link-hover); }
+    body.hr-admin.hr-ui :is(.hr-pill-indigo, .hr-pill-teal, .hr-pill-amber, .hr-results-count, .hr-certificate) { background: var(--app-soft); color: var(--muted); }
+    body.hr-admin.hr-ui .hr-results-count { @apply px-4 py-2 text-sm font-medium tabular-nums; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-filter-panel { @apply rounded-xl border-0; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-filter-summary { @apply min-h-16 gap-4 px-6 py-4 text-sm; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-filter-summary:hover { background: var(--app-soft); }
+    body.hr-admin.hr-ui .hr-filter-body { @apply px-6; }
+    body.hr-admin.hr-ui .hr-filter-body > fieldset { @apply border-0 py-6; }
+    body.hr-admin.hr-ui .hr-filter-footer { @apply gap-4 border-0 p-6; background: var(--app-soft); }
+    body.hr-admin.hr-ui :is(.hr-filter-body label, form[role="search"] > label) { color: var(--ink); }
+    body.hr-admin.hr-ui .hr-field { @apply min-h-12 rounded-xl border px-4 py-3 text-base shadow-none sm:text-sm; background: var(--app-bg); border-color: var(--panel-border); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-field::placeholder { color: var(--muted); opacity: 1; }
+    body.hr-admin.hr-ui .hr-field:focus { border-color: var(--escanor-blue); --tw-ring-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-data-toggle { @apply flex min-h-11 w-fit cursor-pointer list-none items-center gap-2 rounded-lg font-medium; }
+    body.hr-admin.hr-ui .hr-data-toggle:hover { color: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-skills-toggle { @apply text-sm; }
+    body.hr-admin.hr-ui .hr-cards-empty { @apply mx-auto max-w-xl border-0 py-12; }
+    body.hr-admin.hr-ui .hr-cv-progress { @apply w-full min-w-0 rounded-xl border-0 p-4; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-progress-heading { @apply flex items-start justify-between gap-4 leading-5; }
+    body.hr-admin.hr-ui .hr-progress-meta { @apply flex flex-wrap justify-between gap-2; }
+    body.hr-admin.hr-ui .hr-cv-progress.hr-cv-complete { @apply p-0; background: transparent; color: var(--muted); }
+    body.hr-admin.hr-ui .hr-cv-complete .hr-progress-heading { @apply justify-start gap-2; }
+    body.hr-admin.hr-ui .hr-cv-complete :is(.hr-progress-track, .hr-progress-meta) { display: none; }
+    body.hr-admin.hr-ui .hr-progress-track { @apply h-2 overflow-hidden rounded-full; background: var(--app-soft); }
+    body.hr-admin.hr-ui :is(.hr-progress-fill, .hr-progress-completed) { @apply h-full rounded-full; background: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-progress-completed { background: var(--escanor-purple); }
+    body.hr-admin.hr-ui .hr-progress-failed { background: #b91c1c; }
+    body.hr-admin.hr-ui.theme-dark .hr-progress-failed { background: #f87171; }
+    body.hr-admin.hr-ui.theme-dark .hr-card-delete { color: #fca5a5; }
+    body.hr-admin.hr-ui.theme-dark .hr-card-delete:hover { color: #fecaca; }
+    body.hr-admin.hr-ui .hr-progress-error { @apply rounded-lg border-0 p-4; background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-notice-success { background: var(--hr-accent-soft); color: var(--hr-accent-ink); border-color: transparent; }
+    body.hr-admin.hr-ui .hr-pagination { background: var(--surface-strong); }
+    body.hr-admin.hr-ui .hr-timeline li::before { background: var(--escanor-blue); }
+    body.hr-admin.hr-ui .hr-details-avatar { background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-details-heading > svg { color: var(--muted); }
+    body.hr-admin.hr-ui .hr-details-skills .hr-pill { color: var(--ink); }
+    body.hr-admin.hr-ui .hr-details-skills .hr-pill-indigo { background: var(--hr-purple-soft); color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-details-skills .hr-pill-teal { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-details-skills .hr-pill-amber { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        body.hr-admin.hr-ui .hr-candidate-card:hover { @apply -translate-y-0.5 shadow-md; }
+    }
+}
+
+/* Search and publishing workspace: Escanor blue for orientation, gold for action. */
+@layer components {
+    body.hr-admin.hr-ui .hr-dashboard {
+        --hr-tool-muted: #4b617e;
+        --hr-control-border: #7085a1;
+    }
+    body.hr-admin.hr-ui.theme-dark .hr-dashboard {
+        --hr-tool-muted: #bacce3;
+        --hr-control-border: #7890b0;
+    }
+    body.hr-admin.hr-ui .hr-section-intro { @apply flex min-w-0 items-center gap-4; }
+    body.hr-admin.hr-ui .hr-section-icon { @apply inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-positions-panel { @apply overflow-hidden; }
+    body.hr-admin.hr-ui .hr-positions-header { @apply flex flex-wrap items-center justify-between gap-4 p-6 sm:px-8; --ink: #ffffff; background: #06488f; color: #ffffff; }
+    body.hr-admin.hr-ui .hr-positions-header p { color: #dbeafe; }
+    body.hr-admin.hr-ui .hr-positions-header .hr-section-icon { background: #ffdf85; color: #684600; }
+    body.hr-admin.hr-ui .hr-portal-link { @apply inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium no-underline; background: #ffffff; color: #06488f; }
+    body.hr-admin.hr-ui .hr-portal-link:hover { background: #fff2c7; }
+    body.hr-admin.hr-ui .hr-portal-link:focus-visible { outline-color: #ffdf85; }
+    body.hr-admin.hr-ui .hr-position-create { @apply flex flex-col gap-4 sm:flex-row sm:items-end; }
+    body.hr-admin.hr-ui .hr-control-label { @apply block text-sm font-semibold; color: var(--ink); }
+    body.hr-admin.hr-ui :is(.hr-filters-section, .hr-positions-panel) .hr-field { background: var(--surface-strong); border-color: var(--hr-control-border); caret-color: var(--escanor-blue); }
+    body.hr-admin.hr-ui :is(.hr-filters-section, .hr-positions-panel) .hr-field::placeholder { color: var(--hr-tool-muted); }
+    body.hr-admin.hr-ui .hr-position-manager { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-position-manager > .hr-filter-summary { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-position-count { @apply rounded-md px-2 py-1 text-xs font-semibold; background: var(--surface-strong); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-position-count-paused { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-position-list { @apply grid gap-x-6 px-4 sm:px-6 lg:grid-cols-2; background: var(--surface-strong); }
+    body.hr-admin.hr-ui .hr-managed-position { @apply flex min-w-0 items-center gap-3 border-b py-4; border-color: var(--panel-border); }
+    body.hr-admin.hr-ui .hr-position-symbol { @apply inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-position-symbol-paused { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-position-action { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold; background: var(--app-soft); color: var(--ink); }
+    body.hr-admin.hr-ui .hr-position-action:hover { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-position-action-publish { background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-position-manager-help { @apply flex items-start gap-2 p-4 text-xs leading-5 sm:px-6; background: var(--surface-strong); color: var(--muted); }
+    body.hr-admin.hr-ui .hr-search-form { @apply mt-6; }
+    body.hr-admin.hr-ui .hr-search-main { @apply rounded-xl p-4 sm:p-5; background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-search-main .hr-muted { color: var(--hr-tool-muted); }
+    body.hr-admin.hr-ui .hr-search-grid { @apply grid min-w-0 items-end gap-4 md:grid-cols-2; }
+    body.hr-admin.hr-ui .hr-search-submit { @apply w-full; }
+    body.hr-admin.hr-ui .hr-advanced-panel { @apply overflow-hidden; background: var(--app-bg); }
+    body.hr-admin.hr-ui .hr-advanced-panel > .hr-filter-summary { @apply px-4 sm:px-5; background: var(--app-soft); }
+    body.hr-admin.hr-ui .hr-advanced-panel[open] > .hr-filter-summary { background: var(--hr-purple-soft); color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-advanced-panel .hr-filter-body { @apply px-4 sm:px-5; }
+    body.hr-admin.hr-ui .hr-filter-group { --hr-group-soft: var(--hr-accent-soft); --hr-group-ink: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .hr-filter-group-purple { --hr-group-soft: var(--hr-purple-soft); --hr-group-ink: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-filter-group-gold { --hr-group-soft: var(--hr-gold-soft); --hr-group-ink: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-filter-group > legend { @apply mb-3 rounded-lg px-3 py-2; background: var(--hr-group-soft); color: var(--hr-group-ink); }
+    body.hr-admin.hr-ui .hr-filter-group > legend svg { color: inherit; }
+    body.hr-admin.hr-ui .hr-filter-results { @apply mt-5 flex flex-col justify-between gap-4 border-t pt-5 lg:flex-row lg:items-center; border-color: var(--panel-border); }
+    body.hr-admin.hr-ui .hr-results-actions { @apply flex flex-wrap items-center gap-3; }
+    body.hr-admin.hr-ui .hr-filters-section .hr-button-export { background: #06488f; border-color: transparent; color: #ffffff; }
+    body.hr-admin.hr-ui .hr-filters-section .hr-button-export:hover { background: #04356c; }
+    body.hr-admin.hr-ui .hr-export-help { @apply mt-4 flex items-start gap-2 rounded-lg px-3 py-2 text-xs leading-5; background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .hr-postulants-heading { @apply rounded-t-2xl; background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-postulants-heading .hr-muted { color: var(--hr-tool-muted); }
+    body.hr-admin.hr-ui .hr-processing-panel { background: var(--hr-purple-soft); }
+    body.hr-admin.hr-ui .hr-processing-panel .hr-section-heading :is(h2, svg) { color: var(--hr-purple-ink); }
+    body.hr-admin.hr-ui .hr-processing-panel .hr-muted { color: var(--hr-tool-muted); }
+    body.hr-admin.hr-ui .hr-processing-panel .hr-processing-link { @apply px-3; background: var(--surface-strong); }
+    body.hr-admin.hr-ui .hr-activity-panel .hr-chart-periods { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-dashboard ::selection { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    @media (min-width: 1280px) {
+        body.hr-admin.hr-ui .hr-search-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .85fr) auto; }
+    }
+    @media (max-width: 639px) {
+        body.hr-admin.hr-ui .hr-section-intro { @apply items-start gap-3; }
+        body.hr-admin.hr-ui .hr-positions-header { @apply p-5; }
+        body.hr-admin.hr-ui .hr-position-manager > .hr-filter-summary { @apply flex-wrap gap-3 p-4; }
+        body.hr-admin.hr-ui .hr-advanced-panel > .hr-filter-summary { @apply flex-wrap gap-2; }
+        body.hr-admin.hr-ui .hr-results-actions { @apply grid w-full grid-cols-1; }
+        body.hr-admin.hr-ui .hr-managed-position { @apply flex-wrap; }
+        body.hr-admin.hr-ui .hr-managed-position > form { margin-left: 3rem; }
+    }
+}

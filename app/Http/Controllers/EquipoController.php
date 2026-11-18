@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Exports\EquiposExport;
+use App\Http\Requests\FiltrarEquiposRequest;
 use App\Mail\EquipoNotificationMail;
 use App\Models\Equipo;
 use App\Models\Departamento;
@@ -144,7 +145,7 @@ class EquipoController extends Controller
             ->with('status', 'Equipo eliminado correctamente.');
     }
 
-    public function index(Request $request)
+    public function index(FiltrarEquiposRequest $request)
     {
         $search = trim((string) $request->query('search', ''));
         $estado = $request->query('estado', '');
@@ -229,14 +230,14 @@ class EquipoController extends Controller
     /**
      * Métricas del dashboard en JSON, respetando los mismos filtros que index(), para el polling en tiempo real.
      */
-    public function metrics(Request $request)
+    public function metrics(FiltrarEquiposRequest $request)
     {
         $equipos = $this->buildFilteredQuery($request)->get();
 
         return response()->json($this->computeMetrics($equipos));
     }
 
-    public function export(Request $request)
+    public function export(FiltrarEquiposRequest $request)
     {
         $available = array_keys(self::exportableColumns());
         $requested = array_filter((array) $request->query('columns', $available));
@@ -359,6 +360,7 @@ class EquipoController extends Controller
             'fotos.*.mimes' => 'Usa fotos JPG, PNG o WebP.',
             'fotos.*.max' => 'Cada foto debe pesar como máximo 5 MB.',
         ]);
+        $request->validateWithBag('equipo', ['pantalla_externa' => ['nullable', 'string', 'max:20']]);
         if ($request->has('pantalla_externa')) {
             $request->merge([
                 'pantalla_externa' => $this->normalizePantallaExterna($request->input('pantalla_externa')),
@@ -397,7 +399,7 @@ class EquipoController extends Controller
             'estado' => ['required', 'in:Excelente,Bueno,Regular,Malo,De Baja'],
             'ubicacion' => ['nullable', 'string', 'max:255'],
             'mantencion_realizada' => ['nullable', 'in:SI,NO'],
-            'observaciones' => ['nullable', 'string'],
+            'observaciones' => ['nullable', 'string', 'max:10000'],
         ]);
     }
 

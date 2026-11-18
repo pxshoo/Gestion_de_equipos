@@ -1,0 +1,58 @@
+- generic [active] [ref=e1]:
+  - link "Ir al formulario de postulación" [ref=e2] [cursor=pointer]:
+    - /url: "#postulacion"
+  - banner [ref=e3]:
+    - generic [ref=e4]:
+      - link "PC Geek, portal de postulaciones" [ref=e5] [cursor=pointer]:
+        - /url: http://127.0.0.1:8017/postular
+        - img "PC Geek" [ref=e6]
+      - generic [ref=e7]:
+        - generic [ref=e8]: Portal de postulaciones
+        - button "Cambiar tema" [ref=e9] [cursor=pointer]
+  - main [ref=e10]:
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - generic [ref=e13]: Trabaja con nosotros
+        - heading "Postula a nuestro equipo" [level=1] [ref=e17]
+        - paragraph [ref=e18]: Tu experiencia tiene un lugar aquí. Comparte tu currículum para que nuestro equipo de Recursos Humanos conozca tus habilidades y trayectoria.
+        - generic [ref=e19]:
+          - heading "¿Qué pasa después?" [level=2] [ref=e20]
+          - list [ref=e21]:
+            - listitem [ref=e22]:
+              - generic [ref=e23]: "1"
+              - generic [ref=e24]:
+                - paragraph [ref=e25]: Envía tu currículum
+                - paragraph [ref=e26]: Selecciona un PDF con tu experiencia actualizada.
+            - listitem [ref=e27]:
+              - generic [ref=e28]: "2"
+              - generic [ref=e29]:
+                - paragraph [ref=e30]: Organizamos tu información
+                - paragraph [ref=e31]: Extraemos tu formación, habilidades y experiencia.
+            - listitem [ref=e32]:
+              - generic [ref=e33]: "3"
+              - generic [ref=e34]:
+                - paragraph [ref=e35]: El equipo revisa tu perfil
+                - paragraph [ref=e36]: Recursos Humanos evalúa tu postulación.
+      - region "Comparte tu currículum" [ref=e37]:
+        - generic [ref=e42]:
+          - heading "Comparte tu currículum" [level=2] [ref=e43]
+          - paragraph [ref=e44]: Un archivo es suficiente para comenzar.
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - generic [ref=e48]:
+              - generic [ref=e49]: Currículum en PDF
+              - generic [ref=e50]: Máximo 2 MB
+            - generic [ref=e51]:
+              - paragraph [ref=e55]: Tu próxima oportunidad empieza aquí
+              - paragraph [ref=e56]: Selecciona tu CV actualizado desde tu dispositivo.
+              - button "Currículum en PDF" [ref=e57] [cursor=pointer]
+            - paragraph [ref=e58]: Usa un PDF con texto seleccionable. Las imágenes escaneadas no se pueden procesar.
+          - generic [ref=e64]:
+            - heading "Una postulación, revisada por personas" [level=3] [ref=e65]
+            - paragraph [ref=e66]: El texto de tu CV se enviará a Google Gemini para organizar tu contacto, formación, habilidades y experiencia. El equipo de Recursos Humanos revisará tu postulación.
+          - button "Subir CV" [ref=e67] [cursor=pointer]
+          - status [ref=e71]: Recibirás una confirmación aquí al enviar tu archivo.
+  - contentinfo [ref=e72]:
+    - paragraph [ref=e73]: PC Geek · Soporte y asesoría informática
+    - link "Acceso del equipo" [ref=e74] [cursor=pointer]:
+      - /url: http://127.0.0.1:8017/login

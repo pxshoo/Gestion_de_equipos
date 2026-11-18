@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-17",
+  "full_suite": {
+    "tests": 309,
+    "assertions": 1800,
+    "failed": 0
+  },
+  "security_suite": {
+    "tests": 31,
+    "failed": 0
+  },
+  "http": {
+    "checks": 45,
+    "failed": 0
+  },
+  "browser": {
+    "checks": 14,
+    "failed": 0,
+    "javascript_errors": []
+  },
+  "build": "passed",
+  "known_dependency_advisories": {
+    "composer_before": 31,
+    "composer_after": 0,
+    "npm_before": 18,
+    "npm_after": 13,
+    "npm_production_after": 0
+  },
+  "remaining": [
+    "Rotate the existing example account password; known example login combinations are blocked.",
+    "Picomatch advisory has no patched npm version available at audit time; 13 development dependency entries remain affected.",
+    "Local PHP 8.5.8 is outside PhpSpreadsheet 1.30.8 supported PHP range; deployment requires supported PHP 8.2-8.4.",
+    "Production infrastructure and OS/native PDF parser security are outside this local audit."
+  ],
+  "isolation": "In-memory and disposable SQLite, synthetic files/accounts, no real mail or AI calls, no changes to habitual database credentials or permissions."
+}

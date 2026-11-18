@@ -1,6 +1,16 @@
 <?php
 
 return [
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.1-flash-lite'),
+        'timeout' => (int) env('GEMINI_TIMEOUT', 25),
+    ],
+
+    'pdftotext' => [
+        'binary' => env('PDFTOTEXT_BINARY'),
+    ],
+
     'escaleon' => [
         'url' => env('ESCALEON_URL'),
     ],

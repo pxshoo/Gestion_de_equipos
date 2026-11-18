@@ -1,0 +1,273 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - link "Escanor, inicio de Recursos Humanos" [ref=e8] [cursor=pointer]:
+          - /url: http://127.0.0.1:8017/rrhh
+          - img "Logo de Escanor" [ref=e9]
+          - generic [ref=e10]: Escanor
+        - generic [ref=e11]:
+          - link "Dashboard" [ref=e12] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/dashboard
+          - link "Recursos Humanos" [ref=e13] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh
+      - button "Cambiar tema" [ref=e14] [cursor=pointer]
+      - generic [ref=e15]:
+        - link "Gestión de equipos" [ref=e16] [cursor=pointer]:
+          - /url: http://localhost:8000/login
+        - button "Gestora RRHH" [ref=e19] [cursor=pointer]
+  - main [ref=e24]:
+    - generic [ref=e26]:
+      - region "Recursos Humanos" [ref=e27]:
+        - generic [ref=e29]:
+          - generic [ref=e30]: Escanor · Selección de talento
+          - heading "Recursos Humanos" [level=1] [ref=e34]
+          - paragraph [ref=e35]: Conoce cada perfil y acompaña el próximo paso de tu equipo.
+          - generic [ref=e36]:
+            - link "Ver portal de postulaciones" [ref=e37] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/postular
+            - generic [ref=e40]:
+              - strong [ref=e41]: "2"
+              - text: postulaciones en total
+        - navigation "Filtrar por estado del candidato" [ref=e43]:
+          - link "Nuevo 1" [ref=e44] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=nuevo
+            - generic [ref=e45]: Nuevo
+            - generic [ref=e47]: "1"
+          - link "Entrevista 1" [ref=e50] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=entrevista
+            - generic [ref=e51]: Entrevista
+            - generic [ref=e53]: "1"
+          - link "Contratado 0" [ref=e56] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=contratado
+            - generic [ref=e57]: Contratado
+            - generic [ref=e59]: "0"
+          - link "Rechazado 0" [ref=e62] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh?status=rechazado
+            - generic [ref=e63]: Rechazado
+            - generic [ref=e65]: "0"
+      - generic [ref=e68]:
+        - region "Postulaciones de los últimos 6 meses" [ref=e69]:
+          - generic [ref=e70]:
+            - generic [ref=e75]:
+              - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=e76]
+              - paragraph [ref=e77]: Resumen general. Los filtros se aplican al listado y al Excel.
+            - generic [ref=e78]: 2 CV en el período
+          - generic [ref=e79]:
+            - img "Postulaciones por mes. Consulta también la tabla de datos mensuales." [ref=e81]
+            - group [ref=e82]:
+              - generic "Ver datos mensuales" [ref=e83] [cursor=pointer]
+        - complementary "Estado de los CV" [ref=e86]:
+          - generic [ref=e87]:
+            - heading "Estado de los CV" [level=2] [ref=e88]
+            - paragraph [ref=e91]: Resumen general de la extracción.
+          - generic [ref=e92]:
+            - link "Listos para revisión 2" [ref=e93] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=completed
+              - generic [ref=e97]: Listos para revisión
+              - strong [ref=e98]: "2"
+            - link "En espera 0" [ref=e101] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=pending
+              - generic [ref=e106]: En espera
+              - strong [ref=e107]: "0"
+            - link "En proceso 0" [ref=e110] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=processing
+              - generic [ref=e114]: En proceso
+              - strong [ref=e115]: "0"
+            - link "Requieren atención 0" [ref=e118] [cursor=pointer]:
+              - /url: http://127.0.0.1:8017/rrhh?processing=failed
+              - generic [ref=e122]: Requieren atención
+              - strong [ref=e123]: "0"
+          - paragraph [ref=e126]: Revisa las postulaciones pendientes o abre el CV original para contrastar los datos.
+      - region "Candidatos 2 en total" [ref=e127]:
+        - generic [ref=e128]:
+          - generic [ref=e134]:
+            - heading "Candidatos 2 en total" [level=2] [ref=e135]:
+              - text: Candidatos
+              - generic [ref=e136]: 2 en total
+            - paragraph [ref=e137]: Revisa los CV y actualiza el estado de cada postulación.
+          - search "Filtrar candidatos" [ref=e138]:
+            - generic [ref=e139]: Buscar candidatos y habilidades
+            - generic [ref=e140]:
+              - textbox "Buscar candidatos y habilidades" [ref=e142]:
+                - /placeholder: Nombre, Python, Power BI, empatía…
+              - button "Aplicar filtros" [ref=e143] [cursor=pointer]
+            - paragraph [ref=e144]: Busca coincidencias parciales en nombres, formación, habilidades y certificaciones. Combina los filtros para precisar tu selección.
+            - group [ref=e145]:
+              - generic "Filtros avanzados Mostrar filtros" [ref=e146] [cursor=pointer]:
+                - generic [ref=e147]: Filtros avanzados
+                - generic [ref=e150]: Mostrar filtros
+              - option "Todas" [selected]
+              - option "Con certificaciones"
+              - option "Sin certificaciones informadas"
+              - option "Pendiente de extracción"
+              - option "Todos" [selected]
+              - option "Nuevo"
+              - option "Entrevista"
+              - option "Contratado"
+              - option "Rechazado"
+              - option "Todos" [selected]
+              - option "En espera"
+              - option "Procesando"
+              - option "Completada"
+              - option "Con error"
+          - generic [ref=e154]:
+            - generic "Filtros aplicados" [ref=e155]:
+              - paragraph [ref=e156]: Mostrando todas las postulaciones.
+            - generic [ref=e157]:
+              - link "Actualizar resultados" [ref=e158] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh
+              - link "Exportar a Excel" [ref=e161] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh/candidatos/export
+          - paragraph [ref=e164]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+        - region "Listado de candidatos" [ref=e165]:
+          - article [ref=e166]:
+            - generic [ref=e167]:
+              - generic [ref=e168]:
+                - generic [aria-hidden] [ref=e169]: SR
+                - generic [ref=e170]:
+                  - heading "Sebastián Rivera Casin" [level=3] [ref=e171]
+                  - paragraph [ref=e172]: Postulación del 13/11/2026
+              - generic [ref=e173]:
+                - generic [ref=e174]: Estado de Sebastián Rivera Casin
+                - generic [ref=e177]: Nuevo
+                - combobox "Estado de Sebastián Rivera Casin" [ref=e180] [cursor=pointer]:
+                  - option "Nuevo" [selected]
+                  - option "Entrevista"
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e181]:
+              - generic [ref=e182]:
+                - paragraph [ref=e183]: sebastian.rivera@example.com
+                - paragraph [ref=e184]: +56 9 1234 5678
+              - generic [ref=e186]:
+                - generic [ref=e187]: CV procesado
+                - strong [ref=e191]: 100%
+            - region "Perfil de Sebastián Rivera Casin" [ref=e192]:
+              - generic [ref=e193]:
+                - paragraph [ref=e194]:
+                  - generic [ref=e198]: 2 años y 5 meses
+                - paragraph [ref=e199]:
+                  - generic "Ingeniería en Informática (Titulado)" [ref=e202]
+                - group [ref=e203]:
+                  - generic "Ver experiencia" [ref=e204] [cursor=pointer]
+            - generic [ref=e208]:
+              - region "Habilidades técnicas" [ref=e209]:
+                - heading "Habilidades técnicas 5" [level=4] [ref=e210]:
+                  - text: Habilidades técnicas
+                  - generic [ref=e211]: "5"
+                - list [ref=e212]:
+                  - listitem [ref=e213]:
+                    - generic [ref=e214]: PHP
+                  - listitem [ref=e215]:
+                    - generic [ref=e216]: Laravel
+                  - listitem [ref=e217]:
+                    - generic [ref=e218]: PostgreSQL
+                - group [ref=e219]:
+                  - generic "Ver 2 más" [ref=e220] [cursor=pointer]
+              - region "Habilidades blandas" [ref=e224]:
+                - heading "Habilidades blandas 4" [level=4] [ref=e225]:
+                  - text: Habilidades blandas
+                  - generic [ref=e226]: "4"
+                - list [ref=e227]:
+                  - listitem [ref=e228]:
+                    - generic [ref=e229]: Comunicación efectiva
+                  - listitem [ref=e230]:
+                    - generic [ref=e231]: Trabajo en equipo
+                  - listitem [ref=e232]:
+                    - generic [ref=e233]: Resolución de problemas
+                - group [ref=e234]:
+                  - generic "Ver 1 más" [ref=e235] [cursor=pointer]
+              - region "Certificaciones" [ref=e239]:
+                - heading "Certificaciones 3" [level=4] [ref=e240]:
+                  - text: Certificaciones
+                  - generic [ref=e241]: "3"
+                - list [ref=e242]:
+                  - listitem [ref=e243]:
+                    - generic [ref=e244]: AWS Certified Cloud Practitioner
+                  - listitem [ref=e245]:
+                    - generic [ref=e246]: Scrum Foundation Professional Certificate
+                - group [ref=e247]:
+                  - generic "Ver 1 más" [ref=e248] [cursor=pointer]
+            - generic [ref=e252]:
+              - generic [ref=e253]:
+                - button "Ver detalles de Sebastián Rivera Casin" [ref=e254] [cursor=pointer]:
+                  - generic [ref=e258]: Ver detalles
+                - link "Ver CV de Sebastián Rivera Casin (abre en otra pestaña)" [ref=e259] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8017/rrhh/candidatos/9001/cv
+                  - generic [ref=e262]: Ver CV original
+              - button "Eliminar postulación" [ref=e265] [cursor=pointer]
+          - article [ref=e266]:
+            - generic [ref=e267]:
+              - generic [ref=e268]:
+                - generic [aria-hidden] [ref=e269]: MF
+                - generic [ref=e270]:
+                  - heading "María José Fernández de los Ríos" [level=3] [ref=e271]
+                  - paragraph [ref=e272]: Postulación del 13/11/2026
+              - generic [ref=e273]:
+                - generic [ref=e274]: Estado de María José Fernández de los Ríos
+                - generic [ref=e277]: Entrevista
+                - combobox "Estado de María José Fernández de los Ríos" [ref=e280] [cursor=pointer]:
+                  - option "Nuevo"
+                  - option "Entrevista" [selected]
+                  - option "Contratado"
+                  - option "Rechazado"
+            - generic [ref=e281]:
+              - generic [ref=e282]:
+                - paragraph [ref=e283]: maria.jose.fernandez.desarrollo@example.com
+                - paragraph [ref=e284]: +56 9 1234 5678
+              - generic [ref=e286]:
+                - generic [ref=e287]: CV procesado
+                - strong [ref=e291]: 100%
+            - region "Perfil de María José Fernández de los Ríos" [ref=e292]:
+              - generic [ref=e293]:
+                - paragraph [ref=e294]:
+                  - generic [ref=e298]: 1 año y 5 meses
+                - paragraph [ref=e299]:
+                  - generic "Ingeniería en Informática (Titulado)" [ref=e302]
+                - group [ref=e303]:
+                  - generic "Ver experiencia" [ref=e304] [cursor=pointer]
+            - generic [ref=e308]:
+              - region "Habilidades técnicas" [ref=e309]:
+                - heading "Habilidades técnicas 5" [level=4] [ref=e310]:
+                  - text: Habilidades técnicas
+                  - generic [ref=e311]: "5"
+                - list [ref=e312]:
+                  - listitem [ref=e313]:
+                    - generic [ref=e314]: PHP
+                  - listitem [ref=e315]:
+                    - generic [ref=e316]: Laravel
+                  - listitem [ref=e317]:
+                    - generic [ref=e318]: PostgreSQL
+                - group [ref=e319]:
+                  - generic "Ver 2 más" [ref=e320] [cursor=pointer]
+              - region "Habilidades blandas" [ref=e324]:
+                - heading "Habilidades blandas 4" [level=4] [ref=e325]:
+                  - text: Habilidades blandas
+                  - generic [ref=e326]: "4"
+                - list [ref=e327]:
+                  - listitem [ref=e328]:
+                    - generic [ref=e329]: Comunicación efectiva
+                  - listitem [ref=e330]:
+                    - generic [ref=e331]: Trabajo en equipo
+                  - listitem [ref=e332]:
+                    - generic [ref=e333]: Resolución de problemas
+                - group [ref=e334]:
+                  - generic "Ver 1 más" [ref=e335] [cursor=pointer]
+              - region "Certificaciones" [ref=e339]:
+                - heading "Certificaciones 0" [level=4] [ref=e340]:
+                  - text: Certificaciones
+                  - generic [ref=e341]: "0"
+                - list [ref=e342]:
+                  - listitem [ref=e343]: No informadas
+            - generic [ref=e344]:
+              - generic [ref=e345]:
+                - button "Ver detalles de María José Fernández de los Ríos" [ref=e346] [cursor=pointer]:
+                  - generic [ref=e350]: Ver detalles
+                - link "Ver CV de María José Fernández de los Ríos (abre en otra pestaña)" [ref=e351] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8017/rrhh/candidatos/9002/cv
+                  - generic [ref=e354]: Ver CV original
+              - button "Eliminar postulación" [ref=e357] [cursor=pointer]
+      - generic [ref=e358]:
+        - generic [ref=e359]: Escanor · Recursos Humanos
+        - generic [ref=e362]: La revisión de cada postulación está a cargo de tu equipo.

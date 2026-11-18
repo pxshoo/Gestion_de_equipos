@@ -1,0 +1,223 @@
+- generic [ref=f3e2]:
+  - navigation [ref=f3e3]:
+    - generic [ref=f3e5]:
+      - generic [ref=f3e6]:
+        - link [ref=f3e8] [cursor=pointer]:
+          - /url: http://127.0.0.1:8017/dashboard
+          - img "PC Geek" [ref=f3e9]
+        - generic [ref=f3e10]:
+          - link "Dashboard" [ref=f3e11] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/dashboard
+          - link "Escaleon" [ref=f3e12] [cursor=pointer]:
+            - /url: http://localhost:8000/login
+          - link "Recursos Humanos" [ref=f3e13] [cursor=pointer]:
+            - /url: http://127.0.0.1:8017/rrhh
+      - button "Cambiar tema" [ref=f3e14] [cursor=pointer]
+      - button "Equipo RRHH" [ref=f3e18] [cursor=pointer]
+  - banner [ref=f3e23]:
+    - generic [ref=f3e25]:
+      - generic [ref=f3e31]:
+        - heading "Dashboard de Recursos Humanos - ATS" [level=1] [ref=f3e32]
+        - paragraph [ref=f3e33]: Postulaciones, experiencia y talento en un solo lugar.
+      - link "Ver portal de postulaciones" [ref=f3e34] [cursor=pointer]:
+        - /url: http://127.0.0.1:8017/postular
+  - main [ref=f3e37]:
+    - generic [ref=f3e39]:
+      - region "Postulaciones de los últimos 6 meses" [ref=f3e40]:
+        - generic [ref=f3e41]:
+          - generic [ref=f3e46]:
+            - heading "Postulaciones de los últimos 6 meses" [level=2] [ref=f3e47]
+            - paragraph [ref=f3e48]: Resumen general. Los filtros se aplican al listado y al Excel.
+          - generic [ref=f3e49]:
+            - generic [ref=f3e50]: "29"
+            - generic [ref=f3e51]: CV recibidos en el período
+        - generic [ref=f3e52]:
+          - img "Postulaciones por mes. Consulta también la tabla de datos mensuales." [ref=f3e54]
+          - group [ref=f3e55]:
+            - generic "Ver datos mensuales" [ref=f3e56] [cursor=pointer]
+      - region "Candidatos 2 resultados" [ref=f3e59]:
+        - generic [ref=f3e60]:
+          - generic [ref=f3e66]:
+            - heading "Candidatos 2 resultados" [level=2] [ref=f3e67]:
+              - text: Candidatos
+              - generic [ref=f3e68]: 2 resultados
+            - paragraph [ref=f3e69]: Revisa los CV y actualiza el estado de cada postulación.
+          - search "Filtrar candidatos" [ref=f3e70]:
+            - generic [ref=f3e71]: Buscar candidatos y habilidades
+            - generic [ref=f3e72]:
+              - textbox "Buscar candidatos y habilidades" [ref=f3e74]:
+                - /placeholder: Nombre, Python, Power BI, empatía…
+              - button "Aplicar filtros" [ref=f3e75] [cursor=pointer]
+            - paragraph [ref=f3e76]: Busca coincidencias parciales en nombres, formación, habilidades y certificaciones. Combina los filtros para precisar tu selección.
+            - group [ref=f3e77]:
+              - generic "Filtros avanzados 2 activos Desplegar / plegar" [ref=f3e78] [cursor=pointer]:
+                - generic [ref=f3e79]:
+                  - text: Filtros avanzados
+                  - generic [ref=f3e82]: 2 activos
+                - generic [ref=f3e83]: Desplegar / plegar
+              - generic [ref=f3e87]:
+                - group "Habilidades y certificaciones" [ref=f3e88]:
+                  - paragraph [ref=f3e92]: "Separa habilidades con comas para exigir todas: Python, SQL. Cada campo busca solo en su categoría."
+                  - paragraph [ref=f3e93]: Las habilidades aún no extraídas no aparecen al filtrar por categoría.
+                  - generic [ref=f3e94]:
+                    - generic [ref=f3e95]:
+                      - text: Habilidades técnicas
+                      - textbox "Habilidades técnicas" [ref=f3e96]:
+                        - /placeholder: Python, SQL
+                        - text: Python
+                    - generic [ref=f3e97]:
+                      - text: Habilidades blandas
+                      - textbox "Habilidades blandas" [ref=f3e98]:
+                        - /placeholder: Empatía, colaboración
+                    - generic [ref=f3e99]:
+                      - text: Nombre de certificación
+                      - textbox "Nombre de certificación" [ref=f3e100]:
+                        - /placeholder: AWS, Scrum
+                    - generic [ref=f3e101]:
+                      - text: Certificaciones
+                      - combobox "Certificaciones" [ref=f3e102]:
+                        - option "Todas" [selected]
+                        - option "Con certificaciones"
+                        - option "Sin certificaciones informadas"
+                        - option "Pendiente de extracción"
+                - group "Formación y experiencia" [ref=f3e103]:
+                  - paragraph [ref=f3e107]: Los rangos de experiencia incluyen ambos extremos. Los CV sin ese dato quedan fuera del rango.
+                  - generic [ref=f3e108]:
+                    - generic [ref=f3e109]:
+                      - text: Nivel educativo
+                      - textbox "Nivel educativo" [ref=f3e110]:
+                        - /placeholder: Ingeniería, técnico…
+                    - generic [ref=f3e111]:
+                      - text: Años mínimos
+                      - spinbutton "Años mínimos" [ref=f3e112]
+                    - generic [ref=f3e113]:
+                      - text: Años máximos
+                      - spinbutton "Años máximos" [ref=f3e114]
+                - group "Proceso de selección" [ref=f3e115]:
+                  - paragraph [ref=f3e120]: Consulta también los CV en espera o con errores de extracción mientras recibes postulaciones.
+                  - generic [ref=f3e121]:
+                    - generic [ref=f3e122]:
+                      - text: Estado del candidato
+                      - combobox "Estado del candidato" [ref=f3e123]:
+                        - option "Todos"
+                        - option "Nuevo"
+                        - option "Entrevista" [selected]
+                        - option "Contratado"
+                        - option "Rechazado"
+                    - generic [ref=f3e124]:
+                      - text: Extracción del CV
+                      - combobox "Extracción del CV" [ref=f3e125]:
+                        - option "Todos" [selected]
+                        - option "En espera"
+                        - option "Procesando"
+                        - option "Completada"
+                        - option "Con error"
+                    - generic [ref=f3e126]:
+                      - text: Postulaciones desde
+                      - textbox "Postulaciones desde" [ref=f3e127]
+                    - generic [ref=f3e128]:
+                      - text: Postulaciones hasta
+                      - textbox "Postulaciones hasta" [ref=f3e129]
+              - generic [ref=f3e130]:
+                - button "Aplicar filtros" [ref=f3e131] [cursor=pointer]
+                - link "Limpiar todo" [ref=f3e132] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8017/rrhh
+          - generic [ref=f3e133]:
+            - generic "Filtros aplicados" [ref=f3e134]:
+              - 'link "Quitar filtro Técnicas: Python" [ref=f3e135] [cursor=pointer]':
+                - /url: http://127.0.0.1:8017/rrhh?status=entrevista
+                - text: "Técnicas: Python"
+                - generic [aria-hidden] [ref=f3e136]: ×
+              - 'link "Quitar filtro Estado: Entrevista" [ref=f3e137] [cursor=pointer]':
+                - /url: http://127.0.0.1:8017/rrhh?technical=Python
+                - text: "Estado: Entrevista"
+                - generic [aria-hidden] [ref=f3e138]: ×
+              - link "Limpiar todo" [ref=f3e139] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh
+            - generic [ref=f3e140]:
+              - link "Actualizar resultados" [ref=f3e141] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh?technical=Python&status=entrevista
+              - link "Exportar a Excel" [ref=f3e144] [cursor=pointer]:
+                - /url: http://127.0.0.1:8017/rrhh/candidatos/export?technical=Python&status=entrevista
+          - paragraph [ref=f3e147]: El Excel incluye todos los resultados de los filtros aplicados, aunque ocupen varias páginas.
+        - region "Listado de candidatos" [ref=f3e148]:
+          - table "Candidatos, contacto, perfil, habilidades y estado de selección" [ref=f3e149]:
+            - caption [ref=f3e150]: Candidatos, contacto, perfil, habilidades y estado de selección
+            - rowgroup [ref=f3e151]:
+              - row [ref=f3e152]:
+                - columnheader "Candidato" [ref=f3e153]
+                - columnheader "Contacto" [ref=f3e154]
+                - columnheader "Perfil" [ref=f3e155]
+                - columnheader "Habilidades técnicas" [ref=f3e156]
+                - columnheader "Habilidades blandas" [ref=f3e157]
+                - columnheader "Certificaciones" [ref=f3e158]
+                - columnheader "Estado" [ref=f3e159]
+                - columnheader "Acciones" [ref=f3e160]
+            - rowgroup [ref=f3e161]:
+              - row [ref=f3e162]:
+                - rowheader "Ana Ejemplo" [ref=f3e163]:
+                  - generic [ref=f3e164]:
+                    - generic [aria-hidden] [ref=f3e165]: AE
+                    - generic [ref=f3e166]: Ana Ejemplo
+                - cell [ref=f3e167]:
+                  - paragraph [ref=f3e168]: ana@example.com
+                  - paragraph [ref=f3e169]: +56 9 1234 5678
+                - cell [ref=f3e170]:
+                  - generic [ref=f3e171]:
+                    - paragraph [ref=f3e172]: 5 años y 3 meses
+                    - paragraph [ref=f3e176]: Estimación por fechas, sin duplicar meses simultáneos.
+                    - group [ref=f3e177]:
+                      - generic "Ver experiencia extraída" [ref=f3e178] [cursor=pointer]
+                  - paragraph [ref=f3e181]: Ingeniería en Informática
+                - cell "Python SQL Power BI Git" [ref=f3e184]:
+                  - generic [ref=f3e185]:
+                    - generic [ref=f3e186]: Python
+                    - generic [ref=f3e187]: SQL
+                    - generic [ref=f3e188]: Power BI
+                    - generic [ref=f3e189]: Git
+                  - group [ref=f3e190]:
+                    - generic "Ver 2 más" [ref=f3e191] [cursor=pointer]
+                - cell "Empatía Trabajo en equipo" [ref=f3e192]:
+                  - generic [ref=f3e193]:
+                    - generic [ref=f3e194]: Empatía
+                    - generic [ref=f3e195]: Trabajo en equipo
+                - cell "AWS Cloud Practitioner" [ref=f3e196]
+                - cell [ref=f3e199]:
+                  - generic [ref=f3e200]: Estado de Ana Ejemplo
+                  - combobox "Estado de Ana Ejemplo" [ref=f3e201]:
+                    - option "Nuevo"
+                    - option "Entrevista" [selected]
+                    - option "Contratado"
+                    - option "Rechazado"
+                  - status
+                - cell [ref=f3e202]:
+                  - link "Ver CV de Ana Ejemplo (abre en otra pestaña)" [ref=f3e203] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8017/rrhh/candidatos/999/cv
+                    - text: Ver Perfil/CV
+              - row [ref=f3e206]:
+                - rowheader "Sin nombre informado CV recibido · Extracción pendiente" [ref=f3e207]:
+                  - generic [ref=f3e208]:
+                    - generic [aria-hidden] [ref=f3e209]: "?"
+                    - generic [ref=f3e210]: Sin nombre informado
+                  - paragraph [ref=f3e211]: CV recibido · Extracción pendiente
+                - cell [ref=f3e215]:
+                  - paragraph [ref=f3e216]: Sin correo informado
+                  - paragraph [ref=f3e217]: Sin teléfono informado
+                - cell [ref=f3e218]:
+                  - paragraph [ref=f3e220]: Experiencia no informada
+                  - paragraph [ref=f3e224]: Nivel educativo no informado
+                - cell "Pendiente de extracción" [ref=f3e227]
+                - cell "Pendiente de extracción" [ref=f3e228]
+                - cell "Pendiente de extracción" [ref=f3e229]
+                - cell [ref=f3e230]:
+                  - generic [ref=f3e231]: Estado de Sin nombre informado
+                  - combobox "Estado de Sin nombre informado" [ref=f3e232]:
+                    - option "Nuevo" [selected]
+                    - option "Entrevista"
+                    - option "Contratado"
+                    - option "Rechazado"
+                  - status
+                - cell [ref=f3e233]:
+                  - link "Ver CV de Sin nombre informado (abre en otra pestaña)" [ref=f3e234] [cursor=pointer]:
+                    - /url: http://127.0.0.1:8017/rrhh/candidatos/998/cv
+                    - text: Ver Perfil/CV

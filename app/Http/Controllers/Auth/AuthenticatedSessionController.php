@@ -28,7 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        // The assigned platforms decide the landing page, even after a deep link.
+        $request->session()->forget('url.intended');
+
+        return redirect()->to(route($request->user()->rutaDeInicio(), absolute: false));
     }
 
     /**

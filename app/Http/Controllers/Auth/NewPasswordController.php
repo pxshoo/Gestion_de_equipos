@@ -32,9 +32,9 @@ class NewPasswordController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'token' => ['required'],
-            'email' => ['required', 'email'],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'token' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'string', 'email', 'max:255'],
+            'password' => ['required', 'string', 'confirmed', Rules\Password::defaults(), new \App\Rules\PasswordByteLength],
         ]);
 
         // Here we will attempt to reset the user's password. If it is successful we
@@ -47,6 +47,7 @@ class NewPasswordController extends Controller
                     'password' => Hash::make($request->password),
                     'remember_token' => Str::random(60),
                 ])->save();
+                app(\App\Services\RevokeUserSessions::class)->revoke($user);
 
                 event(new PasswordReset($user));
             }

@@ -1,3 +1,7 @@
+@php($escanorNavigation = ($brand ?? 'default') === 'escanor')
+@if($escanorNavigation)
+    @include('layouts.rrhh-navigation')
+@else
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -5,25 +9,33 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <img class="account-logo" src="{{ asset('images/pc-logo.png') }}" alt="PC Geek">
-                    </a>
+                    @if($escanorNavigation)
+                        <a href="{{ route('rrhh.index') }}" data-motion-brand="escanor" class="flex items-center gap-2.5 rounded-lg" aria-label="{{ config('rrhh.brand_name', 'Escanor') }}, inicio de Recursos Humanos">
+                            <img data-motion-brand-mark src="{{ asset('images/rrhh/grupo-avanze-isotipo.png') }}" alt="Logo de {{ config('rrhh.brand_name', 'Escanor') }}" width="242" height="210" class="h-10 w-auto rounded-md bg-white p-1">
+                            <span data-motion-brand-name class="text-xl font-bold tracking-tight">{{ config('rrhh.brand_name', 'Escanor') }}</span>
+                        </a>
+                    @else
+                        <a href="{{ route(auth()->user()->rutaDeInicio()) }}" class="inline-flex items-center gap-3"><img class="account-logo" src="{{ asset('images/pc-logo.png') }}" alt=""><span class="text-lg font-semibold tracking-tight">{{ config('app.name') }}</span></a>
+                    @endif
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                <div @class(['hidden space-x-8', 'lg:-my-px lg:ms-8 lg:flex' => $escanorNavigation, 'sm:-my-px sm:ms-10 sm:flex' => ! $escanorNavigation])>
+                    @if(auth()->user()->puedeGestionarEquipos())<x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
-                    </x-nav-link>
-                    @if(config('services.escaleon.url'))
-                        <x-nav-link :href="config('services.escaleon.url')" :active="false">Escaleon</x-nav-link>
+                    </x-nav-link>@endif
+                    @if (auth()->user()->puedeGestionarRRHH())
+                        <x-nav-link :href="route('rrhh.index')" :active="request()->routeIs('rrhh.*')" :aria-current="request()->routeIs('rrhh.*') ? 'page' : null">Recursos Humanos</x-nav-link>
                     @endif
                 </div>
             </div>
 
             <button type="button" class="app-theme-switch my-3" data-theme-switch aria-label="Cambiar tema">Cambiar tema</button>
             <!-- Settings Dropdown -->
-            <div class="hidden sm:flex sm:items-center sm:ms-6">
+            <div @class(['hidden items-center gap-5', 'lg:flex lg:ms-6' => $escanorNavigation, 'sm:flex sm:ms-6' => ! $escanorNavigation])>
+                @if(auth()->user()->puedeElegirPlataforma())
+                    <x-nav-link :href="route('plataformas.index')" :active="request()->routeIs('plataformas.index')" class="self-stretch whitespace-nowrap">Cambiar plataforma</x-nav-link>
+                @endif
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
@@ -57,8 +69,8 @@
             </div>
 
             <!-- Hamburger -->
-            <div class="-me-2 flex items-center sm:hidden">
-                <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+            <div @class(['-me-2 flex items-center', 'lg:hidden' => $escanorNavigation, 'sm:hidden' => ! $escanorNavigation])>
+                <button @click="open = ! open" :aria-expanded="open" aria-controls="account-mobile-navigation" aria-label="Abrir menú de navegación" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                         <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -69,13 +81,23 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
+    <div id="account-mobile-navigation" x-show="open" x-cloak data-motion-overlay
+        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-1"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-100"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-1"
+        class="{{ $escanorNavigation ? 'lg:hidden' : 'sm:hidden' }}">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+            @if(auth()->user()->puedeGestionarEquipos())<x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-            @if(config('services.escaleon.url'))
-                <x-responsive-nav-link :href="config('services.escaleon.url')" :active="false">Escaleon</x-responsive-nav-link>
+            </x-responsive-nav-link>@endif
+            @if (auth()->user()->puedeGestionarRRHH())
+                <x-responsive-nav-link :href="route('rrhh.index')" :active="request()->routeIs('rrhh.*')">Recursos Humanos</x-responsive-nav-link>
+            @endif
+            @if(auth()->user()->puedeElegirPlataforma())
+                <x-responsive-nav-link :href="route('plataformas.index')" :active="request()->routeIs('plataformas.index')">Cambiar plataforma</x-responsive-nav-link>
             @endif
         </div>
 
@@ -105,3 +127,4 @@
         </div>
     </div>
 </nav>
+@endif

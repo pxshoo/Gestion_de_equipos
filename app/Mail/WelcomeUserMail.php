@@ -19,14 +19,14 @@ class WelcomeUserMail extends Mailable
     public function __construct(
         public string $nombre,
         public string $email,
-        public string $passwordTemporal,
+        public string $resetUrl,
     ) {
     }
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Bienvenido a ' . config('app.name') . ' — Tus credenciales de acceso',
+            subject: 'Bienvenido a ' . config('app.name') . ' — Configura tu acceso',
         );
     }
 

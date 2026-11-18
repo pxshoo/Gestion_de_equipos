@@ -13,7 +13,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'is_super_admin', 'can_crear', 'can_editar', 'can_eliminar'];
+    protected $fillable = ['name', 'email', 'password', 'is_super_admin', 'can_crear', 'can_editar', 'can_eliminar', 'can_manage_hr', 'can_manage_equipment'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -31,6 +31,8 @@ class User extends Authenticatable
             'can_crear' => 'boolean',
             'can_editar' => 'boolean',
             'can_eliminar' => 'boolean',
+            'can_manage_hr' => 'boolean',
+            'can_manage_equipment' => 'boolean',
         ];
     }
 
@@ -41,16 +43,44 @@ class User extends Authenticatable
 
     public function puedeCrear(): bool
     {
-        return $this->isSuperAdmin() || (bool) $this->can_crear;
+        return $this->puedeGestionarEquipos() && ($this->isSuperAdmin() || (bool) $this->can_crear);
     }
 
     public function puedeEditar(): bool
     {
-        return $this->isSuperAdmin() || (bool) $this->can_editar;
+        return $this->puedeGestionarEquipos() && ($this->isSuperAdmin() || (bool) $this->can_editar);
     }
 
     public function puedeEliminar(): bool
     {
-        return $this->isSuperAdmin() || (bool) $this->can_eliminar;
+        return $this->puedeGestionarEquipos() && ($this->isSuperAdmin() || (bool) $this->can_eliminar);
+    }
+
+    public function puedeGestionarRRHH(): bool
+    {
+        return $this->isSuperAdmin() || (bool) $this->can_manage_hr;
+    }
+
+    public function puedeGestionarEquipos(): bool
+    {
+        return $this->isSuperAdmin() || (bool) $this->can_manage_equipment;
+    }
+
+    public function puedeElegirPlataforma(): bool
+    {
+        return $this->puedeGestionarEquipos() && $this->puedeGestionarRRHH();
+    }
+
+    public function rutaDeInicio(): string
+    {
+        if ($this->puedeGestionarEquipos() && ! $this->puedeGestionarRRHH()) {
+            return 'dashboard';
+        }
+
+        if ($this->puedeGestionarRRHH() && ! $this->puedeGestionarEquipos()) {
+            return 'rrhh.index';
+        }
+
+        return 'plataformas.index';
     }
 }
