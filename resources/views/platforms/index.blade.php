@@ -18,6 +18,7 @@
                     <span class="platform-option-action">Ir a Recursos Humanos <x-rrhh.icon name="arrow" class="h-5 w-5"/></span>
                 </a>
             </div>
+            <x-platform-features />
             @if($user->isSuperAdmin())
                 <a href="{{ route('usuarios.index') }}" class="platform-admin-link"><x-rrhh.icon name="shield" class="h-5 w-5"/>Administrar usuarios y accesos<x-rrhh.icon name="arrow" class="h-4 w-4"/></a>
             @endif

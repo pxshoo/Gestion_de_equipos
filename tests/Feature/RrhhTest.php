@@ -149,24 +149,24 @@ class RrhhTest extends TestCase
             ->get(route('rrhh.index'))->assertOk();
     }
 
-    public function test_rrhh_usa_escanor_y_las_paginas_generales_usan_escanleon(): void
+    public function test_rrhh_usa_escanor_y_las_paginas_generales_usan_escaleon(): void
     {
-        config(['app.name' => 'Escanleon', 'rrhh.brand_name' => 'Escanor']);
+        config(['app.name' => 'Escaleon', 'rrhh.brand_name' => 'Escanor']);
         $this->get(route('rrhh.postular'))->assertOk()
             ->assertSee('Postula a nuestro equipo | Escanor')
             ->assertSee('Logo de Escanor')->assertSee('Escanor · Trabaja con nosotros')
-            ->assertDontSee('Escanleon');
+            ->assertDontSee('Escaleon');
         $this->actingAs(User::factory()->create(['is_super_admin' => true]));
         $this->get(route('rrhh.index'))->assertOk()
             ->assertSee('Recursos Humanos | Escanor')
             ->assertSee('aria-label="Escanor, inicio"', false)
-            ->assertSee('Escanor · Recursos Humanos')->assertDontSee('Escanleon');
+            ->assertSee('Escanor · Recursos Humanos')->assertDontSee('Escaleon');
         $this->get(route('plataformas.index'))->assertOk()
-            ->assertSee('Tus plataformas | Escanleon')
-            ->assertSee('aria-label="Escanleon, inicio"', false);
+            ->assertSee('Tus plataformas | Escaleon')
+            ->assertSee('aria-label="Escaleon, inicio"', false);
         $this->get(route('profile.edit'))->assertOk()
-            ->assertSee('Mi perfil | Escanleon')
-            ->assertSee('aria-label="Escanleon, inicio"', false);
+            ->assertSee('Mi perfil | Escaleon')
+            ->assertSee('aria-label="Escaleon, inicio"', false);
     }
 
     public function test_dashboard_pagina_y_cuenta_seis_meses_incluido_cambio_de_ano(): void
@@ -180,7 +180,7 @@ class RrhhTest extends TestCase
         }
         $this->candidato(['created_at' => '2026-03-01 00:00:00']);
         $this->actingAs(User::factory()->create(['can_manage_hr' => true]))
-            ->get(route('rrhh.index'))->assertOk()
+            ->get(route('rrhh.index', ['chart_period' => 'month']))->assertOk()
             ->assertViewHas('chartData', fn ($data) => count($data['labels']) === 6 && $data['values'] === [1, 0, 0, 0, 1, 16])
             ->assertViewHas('candidatos', fn ($items) => $items->count() === 10 && $items->total() === 20);
     }
@@ -219,12 +219,11 @@ class RrhhTest extends TestCase
         $expected[28] = 1;
         $expected[29] = 2;
         $this->actingAs(User::factory()->create(['can_manage_hr' => true]))
-            ->get(route('rrhh.index', ['chart_period' => 'day', 'status' => 'nuevo']))->assertOk()
+            ->get(route('rrhh.index', ['status' => 'nuevo']))->assertOk()
             ->assertViewHas('chartPeriod', 'day')
             ->assertViewHas('chartData', fn ($data) => $data['values'] === $expected && $data['labels'][0] === '01/02/2028' && $data['labels'][29] === '01/03/2028')
             ->assertViewHas('filters', ['status' => 'nuevo'])
             ->assertSee('Postulaciones de los últimos 30 días')->assertSee('Ver datos diarios')
-            ->assertSee('name="chart_period" value="day"', false)
             ->assertSee(route('rrhh.index', ['status' => 'nuevo', 'chart_period' => 'year']));
     }
 

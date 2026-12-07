@@ -247,6 +247,8 @@
     body.hr-admin.hr-ui .hr-processing-panel .hr-muted { color: var(--hr-tool-muted); }
     body.hr-admin.hr-ui .hr-processing-panel .hr-processing-link { @apply px-3; background: var(--surface-strong); }
     body.hr-admin.hr-ui .hr-activity-panel .hr-chart-periods { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .hr-activity-panel .hr-chart-periods a[aria-current="page"] { background: var(--surface-strong); color: var(--hr-accent-ink); box-shadow: 0 2px 6px rgb(6 72 143 / .12); }
+    body.hr-admin.hr-ui .hr-chart-frame { padding-top: .5rem; }
     body.hr-admin.hr-ui .hr-dashboard ::selection { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
     @media (min-width: 1280px) {
         body.hr-admin.hr-ui .hr-search-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, .85fr) auto; }

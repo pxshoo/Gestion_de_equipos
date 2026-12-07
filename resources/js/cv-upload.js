@@ -1,3 +1,33 @@
+const MAX_UPLOAD_SIZE = 2 * 1024 * 1024;
+const MAX_IMAGE_SIZE = 30 * 1024 * 1024;
+
+async function optimizeCvImage(file) {
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image' });
+    try {
+        if (bitmap.width * bitmap.height > 40000000 || Math.max(bitmap.width, bitmap.height) > 12000) {
+            throw new Error('La imagen es demasiado grande. Usa una foto de hasta 40 megapíxeles.');
+        }
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height));
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('No se pudo preparar la imagen en este dispositivo.');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        for (const quality of [0.88, 0.78, 0.68, 0.58]) {
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
+            if (blob && blob.size <= MAX_UPLOAD_SIZE) {
+                return new File([blob], file.name.replace(/\.(jpe?g|png)$/i, '') + '.jpg', { type: 'image/jpeg' });
+            }
+        }
+        throw new Error('No pudimos reducir la foto a 2 MB sin perder demasiada calidad. Prueba una imagen más pequeña.');
+    } finally {
+        bitmap.close();
+    }
+}
+
 export default (initial = {}) => ({
     state: initial.success ? 'success' : 'idle',
     successMessage: initial.message || '',
@@ -11,7 +41,7 @@ export default (initial = {}) => ({
     controller: null,
     disposed: false,
 
-    get isSubmitting() { return this.state === 'uploading'; },
+    get isSubmitting() { return this.state === 'uploading' || this.state === 'optimizing'; },
     get succeeded() { return this.state === 'success'; },
     get showReceipt() { return this.isSubmitting || this.succeeded; },
 
@@ -25,7 +55,8 @@ export default (initial = {}) => ({
         if (!formats.some(([extension, type]) => extension.test(file.name) && (!file.type || file.type === type))) {
             return 'Selecciona un archivo PDF, JPG o PNG para enviar tu currículum.';
         }
-        if (file.size > 2097152) return 'El archivo supera los 2 MB. Selecciona un CV más pequeño.';
+        const isImage = /\.(jpe?g|png)$/i.test(file.name);
+        if (file.size > (isImage ? MAX_IMAGE_SIZE : MAX_UPLOAD_SIZE)) return isImage ? 'La foto supera los 30 MB. Selecciona una imagen más pequeña.' : 'El PDF supera los 2 MB. Selecciona un archivo más pequeño.';
         return '';
     },
 
@@ -40,7 +71,7 @@ export default (initial = {}) => ({
         this.fileError = this.fileProblem(file);
         if (this.fileError) { event.target.value = ''; return; }
         this.fileName = file.name;
-        this.fileSize = Math.max(1, Math.round(file.size / 1024)) + ' KB';
+        this.fileSize = Math.max(1, Math.round(file.size / 1024)) + ' KB' + (file.size > MAX_UPLOAD_SIZE ? ' · Se optimizará antes de enviar' : '');
     },
 
     failure(messages, { uncertain = false, reload = false } = {}) {
@@ -63,8 +94,22 @@ export default (initial = {}) => ({
         this.fileError = this.fileProblem(this.$refs.file.files[0]);
         if (this.fileError) { this.$refs.file.focus(); return; }
 
-        // Capture the file before the submitting state disables the input.
+        // Preserve the selected file before disabling the form during processing.
+        const file = this.$refs.file.files[0];
         const body = new FormData(form);
+        if (file.size > MAX_UPLOAD_SIZE && /\.(jpe?g|png)$/i.test(file.name)) {
+            this.state = 'optimizing';
+            this.errors = [];
+            try {
+                const optimized = await optimizeCvImage(file);
+                if (this.disposed) return;
+                body.set('cv', optimized, optimized.name);
+            } catch (error) {
+                this.failure([error.message || 'No pudimos optimizar la foto. Prueba con una imagen más pequeña.']);
+                return;
+            }
+        }
+
         const controller = new AbortController();
         this.controller = controller;
         this.errors = [];

@@ -43,6 +43,6 @@ class FiltrarCandidatosRequest extends FormRequest
 
     public function chartPeriod(): string
     {
-        return $this->validated('chart_period') ?: 'month';
+        return $this->validated('chart_period') ?: 'day';
     }
 }

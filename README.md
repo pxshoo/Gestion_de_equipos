@@ -1,4 +1,4 @@
-# Escanleon
+# Escaleon
 
 Plataforma Laravel con login y permisos compartidos para Equipos y RRHH.
 RRHH conserva la marca Escanor.

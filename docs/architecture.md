@@ -1,4 +1,4 @@
-# Arquitectura de Escanleon
+# Arquitectura de Escaleon
 
 Una plataforma, usuarios y login compartidos. Equipos y RRHH son modulos.
 El selector /plataformas muestra las opciones autorizadas; con un solo permiso
@@ -18,16 +18,9 @@ servicios, trabajos y exportaciones mantienen las convenciones de Laravel.
 
 ## Carpeta y cPanel
 
-Nombre de carpeta previsto: Escanleon. Windows bloqueo el traslado local porque
-la carpeta estaba abierta en otros procesos. Para completarlo, cerrar el editor,
-los servidores y trabajadores y ejecutar desde C:\Users\panch:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\gestion_equipos\scripts\rename-project.ps1
-```
-
-El script valida origen y destino, no sobrescribe carpetas y mueve todo el
-proyecto conservando .env y archivos. Abrir luego C:\Users\panch\Escanleon.
+La carpeta local del proyecto es `C:\Users\panch\Escaleon`.
+El script `scripts/rename-project.ps1` conserva su utilidad para instalaciones
+que todavia se encuentren en la carpeta anterior.
 
 Este cambio no renombra bases de datos ni tablas y no
 necesita migraciones. Solo cambia APP_NAME; conservar APP_KEY, DB, SMTP,
@@ -37,8 +30,8 @@ No reemplazar el .env de produccion por el local ni compartir sus secretos.
 Antes de mover la instalacion del hosting, guardar archivos y base de datos,
 detener trabajadores y actualizar las rutas reales de:
 
-- Document root del dominio: /home/USUARIO/Escanleon/public.
-- Cron y trabajadores: /home/USUARIO/Escanleon/artisan.
+- Document root del dominio: /home/USUARIO/Escaleon/public.
+- Cron y trabajadores: /home/USUARIO/Escaleon/artisan.
 - Enlaces y rutas absolutas personalizadas.
 - APP_URL debe contener el dominio, no la ruta del disco.
 
@@ -68,4 +61,4 @@ La configuracion de cPanel no se modifica automaticamente desde este equipo.
 - Suite completa: 309 pruebas correctas, 1800 aserciones.
 - npm run build correcto.
 - En .env solo se cambio APP_NAME; los demas bytes permanecen iguales.
-- Traslado fisico pendiente por bloqueo de archivos de Windows.
+- Carpeta local actual: C:\Users\panch\Escaleon.

@@ -49,7 +49,7 @@
                         <p id="position-help" class="mt-2 text-xs leading-5 hr-muted" x-text="positionLabel ? 'Postularás como ' + positionLabel + '.' : 'Elige el área de práctica a la que enviarás tu currículum.'">Elige el área de práctica a la que enviarás tu currículum.</p>
                     </div>
                     <div class="hr-upload-field">
-                        <div class="mb-2 flex items-center justify-between gap-3"><label for="cv" class="text-sm font-semibold">Currículum en PDF o imagen</label><span class="text-xs hr-muted">Máximo 2 MB</span></div>
+                        <div class="mb-2 flex items-center justify-between gap-3"><label for="cv" class="text-sm font-semibold">Currículum en PDF o imagen</label><span class="text-xs hr-muted">PDF: 2 MB · Fotos: 30 MB</span></div>
                         <div class="hr-upload-zone" :class="{ 'hr-upload-selected': fileName, 'hr-upload-sending': isSubmitting }">
                             <div class="flex items-center gap-3 text-left">
                                 <span class="hr-upload-symbol"><x-rrhh.icon name="upload" class="hr-upload-arrow h-5 w-5"/></span>
@@ -61,7 +61,7 @@
                             </div>
                             <input x-ref="file" id="cv" name="cv" type="file" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" required :disabled="isSubmitting" @change="selectFile($event)" aria-describedby="cv-help cv-client-error" :aria-invalid="fileError ? 'true' : 'false'" class="sr-only">
                         </div>
-                        <p id="cv-help" class="mt-2 flex items-start gap-2 text-xs leading-5 hr-muted"><x-rrhh.icon name="document" class="mt-0.5 h-4 w-4 shrink-0"/>Aceptamos PDF, JPG y PNG. Si es una foto, muestra la página completa, enfocada y sin sombras. Para varias páginas, usa un solo PDF.</p>
+                        <p id="cv-help" class="mt-2 flex items-start gap-2 text-xs leading-5 hr-muted"><x-rrhh.icon name="document" class="mt-0.5 h-4 w-4 shrink-0"/>Aceptamos PDF, JPG y PNG. Las fotos de más de 2 MB se optimizan antes del envío; se guardará la versión optimizada. Muestra la página completa, enfocada y sin sombras. Para varias páginas, usa un solo PDF.</p>
                         <p id="cv-client-error" role="alert" class="hr-error-text mt-2 text-sm" x-text="fileError" x-show="fileError" x-cloak></p>
                     </div>
                     <div class="hr-privacy flex gap-3 rounded-xl p-3"><x-rrhh.icon name="shield" class="mt-0.5 h-5 w-5 shrink-0 hr-accent"/><div><h3 class="text-xs font-semibold">Una postulación, revisada por personas</h3><p class="mt-1 text-xs leading-5 hr-muted">El contenido de tu CV se enviará a Google Gemini para organizar tu contacto, formación, habilidades y experiencia. En imágenes y PDF escaneados también se reconocerá el texto. El equipo de Recursos Humanos revisará tu postulación.</p></div></div>

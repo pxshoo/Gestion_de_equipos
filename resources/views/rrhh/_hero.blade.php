@@ -16,7 +16,7 @@
 
     <nav aria-label="Filtrar por estado del candidato" class="hr-stage-nav">
         @foreach(\App\Models\Candidato::ESTADOS as $status => $label)
-            <a href="{{ route('rrhh.index', array_merge(['status' => $status], $chartPeriod === 'month' ? [] : ['chart_period' => $chartPeriod])) }}" class="hr-stage-link hr-stage-{{ $status }}" @if(($filters['status'] ?? '') === $status) aria-current="page" @endif>
+            <a href="{{ route('rrhh.index', array_merge(['status' => $status], $chartPeriod === 'day' ? [] : ['chart_period' => $chartPeriod])) }}" class="hr-stage-link hr-stage-{{ $status }}" @if(($filters['status'] ?? '') === $status) aria-current="page" @endif>
                 <span class="min-w-0 text-sm font-medium">{{ $label }}</span>
                 <span class="text-2xl font-semibold tabular-nums leading-none" x-text="counts['{{ $status }}']">{{ $hrSummary['statuses'][$status] }}</span>
             </a>

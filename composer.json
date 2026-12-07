@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "escanleon/platform",
+    "name": "escaleon/platform",
     "type": "project",
-    "description": "Escanleon: plataforma modular de equipos y recursos humanos",
+    "description": "Escaleon: plataforma modular de equipos y recursos humanos",
     "keywords": [
         "laravel",
         "framework"

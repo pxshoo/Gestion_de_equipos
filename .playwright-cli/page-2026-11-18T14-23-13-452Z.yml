@@ -1,0 +1,74 @@
+- generic [active] [ref=f2e1]:
+  - generic:
+    - status:
+      - generic: Escaleon
+      - generic: Cargando tu espacio…
+  - generic [ref=f2e2]:
+    - navigation "Navegación principal" [ref=f2e3]:
+      - generic [ref=f2e5]:
+        - link "Escaleon, inicio" [ref=f2e6] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/plataformas
+          - generic [ref=f2e7]: Escaleon
+        - generic "Secciones principales" [ref=f2e8]:
+          - link "Plataformas" [ref=f2e9] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/plataformas
+          - link "Recursos Humanos" [ref=f2e16] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/rrhh
+        - generic [ref=f2e23]:
+          - link "Gestión de equipos" [ref=f2e24] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/dashboard
+          - button "Cambiar tema" [ref=f2e28] [cursor=pointer]
+          - button "Administrador" [ref=f2e34] [cursor=pointer]
+    - main [ref=f2e42]:
+      - generic [ref=f2e43]:
+        - generic [ref=f2e44]:
+          - heading "¿Dónde quieres trabajar?" [level=1] [ref=f2e45]
+          - paragraph [ref=f2e46]: Hola, Administrador. Elige una plataforma para continuar. Puedes cambiar cuando lo necesites.
+        - generic [ref=f2e47]:
+          - link [ref=f2e48] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/dashboard
+            - generic [ref=f2e52]:
+              - heading "Gestión de equipos" [level=2] [ref=f2e53]
+              - paragraph [ref=f2e54]: Consulta el inventario, administra equipos y revisa sus asignaciones.
+            - generic [ref=f2e55]: Ir a Gestión de equipos
+          - link [ref=f2e58] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/rrhh
+            - generic [ref=f2e65]:
+              - heading "Reclutamiento y selección" [level=2] [ref=f2e66]
+              - paragraph [ref=f2e67]: Revisa postulaciones, conoce a los candidatos y da seguimiento a la selección.
+            - generic [ref=f2e68]: Ir a Recursos Humanos
+        - region "Conoce tus herramientas" [ref=f2e71]:
+          - generic [ref=f2e72]:
+            - generic [ref=f2e73]:
+              - heading "Conoce tus herramientas" [level=2] [ref=f2e74]
+              - paragraph [ref=f2e75]: Descubre lo que puedes hacer en cada módulo de Escaleon.
+            - generic "Controles del carrusel" [ref=f2e76]:
+              - button "Funcionalidad anterior" [disabled] [ref=f2e77]
+              - button "Funcionalidad siguiente" [ref=f2e80] [cursor=pointer]
+          - region "Funcionalidades de Escaleon" [ref=f2e83]:
+            - article [ref=f2e84]:
+              - paragraph [ref=f2e88]: Gestión de equipos
+              - heading "Control de inventario" [level=3] [ref=f2e89]
+              - paragraph [ref=f2e90]: Consulta los equipos, sus datos técnicos y su ubicación en un solo lugar.
+            - article [ref=f2e91]:
+              - paragraph [ref=f2e96]: Gestión de equipos
+              - heading "Asignación de hardware" [level=3] [ref=f2e97]
+              - paragraph [ref=f2e98]: Registra responsables y mantén actualizada la asignación de cada equipo.
+            - article [ref=f2e99]:
+              - paragraph [ref=f2e106]: Gestión de equipos
+              - heading "Historial de reasignaciones" [level=3] [ref=f2e107]
+              - paragraph [ref=f2e108]: Revisa los cambios de responsable y conserva la trazabilidad de los equipos.
+            - article [ref=f2e109]:
+              - paragraph [ref=f2e116]: Recursos Humanos
+              - heading "Seguimiento de candidatos" [level=3] [ref=f2e117]
+              - paragraph [ref=f2e118]: Organiza las postulaciones y acompaña cada etapa del proceso de selección.
+            - article [ref=f2e119]:
+              - paragraph [ref=f2e124]: Recursos Humanos
+              - heading "Revisión de currículums" [level=3] [ref=f2e125]
+              - paragraph [ref=f2e126]: Consulta la información de los postulantes y accede a sus CV originales.
+            - article [ref=f2e127]:
+              - paragraph [ref=f2e132]: Recursos Humanos
+              - heading "Búsqueda de postulaciones" [level=3] [ref=f2e133]
+              - paragraph [ref=f2e134]: Filtra candidatos por cargo, habilidades y otros datos para facilitar la revisión.
+        - link "Administrar usuarios y accesos" [ref=f2e135] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000/usuarios

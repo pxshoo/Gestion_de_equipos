@@ -1,9 +1,9 @@
-param([string]$NewName = 'Escanleon')
+param([string]$NewName = 'Escaleon')
 
 $ErrorActionPreference = 'Stop'
 $source = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $parent = Split-Path -Parent $source
-if ($NewName -ne 'Escanleon') { throw 'This script only renames the project to Escanleon.' }
+if ($NewName -ne 'Escaleon') { throw 'This script only renames the project to Escaleon.' }
 $target = [IO.Path]::GetFullPath((Join-Path $parent $NewName))
 if ((Split-Path -Leaf $source) -eq $NewName) {
     Write-Host "The project is already at $source"

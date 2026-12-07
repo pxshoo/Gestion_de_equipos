@@ -23,4 +23,18 @@
     body.hr-admin.hr-ui .platform-signout-link { @apply min-h-12 rounded-lg px-1 py-3 text-sm font-medium underline-offset-4; color: var(--muted); }
     body.hr-admin.hr-ui .platform-signout-link:hover { text-decoration: underline; }
     body.hr-admin.hr-ui .platform-hub :focus-visible { outline: 2px solid var(--escanor-blue); outline-offset: 4px; }
+    body.hr-admin.hr-ui .platform-features { color: var(--ink); }
+    body.hr-admin.hr-ui .platform-features-intro { color: var(--muted); }
+    body.hr-admin.hr-ui .platform-features-track { scrollbar-width: none; scroll-padding-inline: 0; }
+    body.hr-admin.hr-ui .platform-features-track::-webkit-scrollbar { display: none; }
+    body.hr-admin.hr-ui .platform-feature-card { background: var(--surface-strong); border-color: var(--panel-border); }
+    body.hr-admin.hr-ui .platform-feature-title { color: var(--ink); }
+    body.hr-admin.hr-ui .platform-feature-description { color: var(--muted); }
+    body.hr-admin.hr-ui .platform-feature-module { color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .platform-feature-icon { @apply inline-flex h-12 w-12 items-center justify-center rounded-xl; background: var(--hr-accent-soft); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .platform-feature-icon[data-tone="gold"] { background: var(--hr-gold-soft); color: var(--hr-gold-ink); }
+    body.hr-admin.hr-ui .platform-carousel-button { @apply inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors; border-color: var(--panel-border); background: var(--surface-strong); color: var(--hr-accent-ink); }
+    body.hr-admin.hr-ui .platform-carousel-button:hover:not(:disabled) { background: var(--hr-accent-soft); }
+    body.hr-admin.hr-ui .platform-carousel-button:disabled { opacity: .4; cursor: not-allowed; }
+    @media (prefers-reduced-motion: reduce) { body.hr-admin.hr-ui .platform-feature-card { transition: none; } }
 }

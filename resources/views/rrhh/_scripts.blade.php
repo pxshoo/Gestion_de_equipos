@@ -25,8 +25,6 @@
                         this.loading = true;
                         this.error = '';
                         this.content = '';
-                        const started = performance.now();
-                        const minimum = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 100 : 260;
                         const timeout = setTimeout(() => controller.abort(), 10000);
                         try {
                             const response = await fetch(this.url, { credentials: 'same-origin', cache: 'no-store', signal: controller.signal, headers: { Accept: 'text/html', 'X-Requested-With': 'XMLHttpRequest' } });
@@ -39,10 +37,6 @@
                             if (this.controller === controller && this.$refs.dialog.open) this.error = error.name === 'AbortError' ? 'La ficha tardó demasiado en responder. Inténtalo nuevamente.' : error.message;
                         } finally {
                             clearTimeout(timeout);
-                            if (this.controller === controller && this.$refs.dialog.open) {
-                                const remaining = minimum - (performance.now() - started);
-                                if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
-                            }
                             if (this.controller === controller) this.loading = false;
                         }
                     },
@@ -200,16 +194,17 @@
                     type: 'bar',
                     data: {
                         labels: chartData.labels,
-                        datasets: [{ label: 'Postulaciones', data: chartData.values, backgroundColor: chartData.values.map((_, index) => index === chartData.values.length - 1 ? colors().current : colors().blue), borderColor: chartData.values.map((_, index) => index === chartData.values.length - 1 ? colors().currentStroke : colors().blue), borderWidth: 1, borderSkipped: false, hoverBackgroundColor: colors().hover, borderRadius: 8, maxBarThickness: 32 }],
+                        datasets: [{ label: 'Postulaciones', data: chartData.values, backgroundColor: chartData.values.map((_, index) => index === chartData.values.length - 1 ? colors().current : colors().blue), borderColor: chartData.values.map((_, index) => index === chartData.values.length - 1 ? colors().currentStroke : colors().blue), borderWidth: 0, borderSkipped: false, hoverBackgroundColor: colors().hover, borderRadius: { topLeft: 5, topRight: 5 }, maxBarThickness: 24, categoryPercentage: 0.72, barPercentage: 0.85 }],
                     },
                     options: {
                         responsive: true,
                         maintainAspectRatio: false,
                         animation: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : { duration: 400 },
-                        plugins: { legend: { display: false } },
+                        interaction: { mode: 'index', intersect: false },
+                        plugins: { legend: { display: false }, tooltip: { displayColors: false, padding: 12, cornerRadius: 8, titleFont: { family: 'Inter', weight: '600' }, bodyFont: { family: 'Inter' }, callbacks: { label: context => `${context.parsed.y} ${context.parsed.y === 1 ? 'postulaci?n' : 'postulaciones'}` } } },
                         scales: {
-                            x: { grid: { display: false }, ticks: { autoSkip: true, maxTicksLimit: 6, maxRotation: 0, color: colors().muted, font: { family: 'Inter', size: 12 } } },
-                            y: { beginAtZero: true, ticks: { precision: 0, color: colors().muted, font: { family: 'Inter', size: 12 } }, grid: { color: colors().border } },
+                            x: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: true, maxTicksLimit: 6, maxRotation: 0, padding: 10, color: colors().muted, font: { family: 'Inter', size: 11 }, callback: function(value) { const label = this.getLabelForValue(value); return @json($chartPeriod) === 'day' ? label.slice(0, 5) : label; } } },
+                            y: { beginAtZero: true, border: { display: false }, ticks: { precision: 0, maxTicksLimit: 5, padding: 10, color: colors().muted, font: { family: 'Inter', size: 11 } }, grid: { color: colors().border, drawTicks: false } },
                         },
                     },
                 });

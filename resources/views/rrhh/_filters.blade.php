@@ -6,7 +6,7 @@
     $positionLabels = $positionOptions + ['sin_cargo' => 'Sin cargo indicado'];
     $controlClass = 'hr-field mt-2';
     $advancedCount = count(\Illuminate\Support\Arr::except($filters, ['search', 'applied_position', 'status']));
-    $chartQuery = ($chartPeriod ?? 'month') === 'month' ? [] : ['chart_period' => $chartPeriod];
+    $chartQuery = ($chartPeriod ?? 'day') === 'day' ? [] : ['chart_period' => $chartPeriod];
 @endphp
 <form method="GET" action="{{ route('rrhh.index') }}" role="search" aria-label="Filtrar candidatos" class="hr-search-form">
     @if($chartQuery)<input type="hidden" name="chart_period" value="{{ $chartPeriod }}">@endif

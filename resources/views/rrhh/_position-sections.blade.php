@@ -1,6 +1,6 @@
 @php
     $positionLabels = $positionOptions + ['sin_cargo' => 'Sin cargo indicado'];
-    $positionQuery = array_merge($filters, ($chartPeriod ?? 'month') === 'month' ? [] : ['chart_period' => $chartPeriod]);
+    $positionQuery = array_merge($filters, ($chartPeriod ?? 'day') === 'day' ? [] : ['chart_period' => $chartPeriod]);
     $selectedPosition = $filters['applied_position'] ?? '';
     $pageGroups = $candidatos->getCollection()->groupBy(fn ($candidate) => $candidate->applied_position ?? 'sin_cargo');
 @endphp
